@@ -49,6 +49,7 @@ Every call goes through `Service.handle(envelope)` in [`persona_memory/app/servi
    - **Effect**: Persists the immutable evidence turn (anchored for quote verification) and advances the 3-turn hot-memory cooldown transactionally.
 3. **`memory.query`** — *On-demand explicit recall (tool call)*
    - **Required payload**: `user_event_ref`, `query` (`intent`, `asked_key`, `topics`, `scene_cues`, etc.).
+   - **Security invariant**: Must be called for a `user_event_ref` already authorized by `turn.prepare` in that turn (prevents unauthorized ad-hoc DB probing).
    - **Returns**: Verified `public_items` packed strictly within the **600-byte UTF-8** budget (`token_count <= 600`).
 4. **`job.prepare` + `job.complete`** — *Async background consolidation (`origin="worker"`)*
    - `job.prepare` (`{"purpose": "extract", "source_session_id": "..."}`) returns unextracted turns and evidence refs.
@@ -97,8 +98,13 @@ with Service(Path("./my_agent.sqlite3"), Path("./my_workspace"), clock=lambda: n
         "assistant_event_ref": "s1/t1-reply", "assistant_text": "记住了，以后会严格避开花生油。",
         "completed_at": now.isoformat(),
     })
-    # 3. Query on demand in any later session (600B UTF-8 core cap)
-    recall = rpc(svc, "r3", "memory.query", {**ctx, "session_id": "s2", "turn_id": "s2/t1"}, {
+    # 3. Query on demand in a later session (prepare first to authorize the turn's user_event_ref)
+    ctx_s2 = {**ctx, "session_id": "s2", "turn_id": "s2/t1"}
+    rpc(svc, "r3", "turn.prepare", ctx_s2, {
+        "user_event_ref": "s2/t1", "user_text": "今晚点外卖要注意什么？",
+        "recent_public": [], "with_inner_state": True, "defer_emotion": True,
+    })
+    recall = rpc(svc, "r4", "memory.query", ctx_s2, {
         "user_event_ref": "s2/t1",
         "query": {"intent": "exact", "asked_key": "allergy", "topics": ["饮食"], "scene_cues": ["过敏"]},
     })
