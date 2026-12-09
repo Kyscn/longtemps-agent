@@ -17,6 +17,45 @@ _NON_ASSERTION = re.compile(
     r"也许|可能是|好像是|未必|不确定|记不清|[？?]"
 )
 _SENTENCE = re.compile(r"[^。！？!?；;\n]+[。！？!?；;\n]?")
+_HAN = re.compile(r"[\u3400-\u9fff]")
+_ENGLISH = re.compile(r"[A-Za-z]")
+_FINAL_DOT = re.compile(r'(?<!\.)\.(?!\.)(?:["”’\']+)?(?=\s|$)')
+_ABBREVIATION = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e|U\.S|a\.m|p\.m)\.$", re.I)
+_INITIAL = re.compile(r"(?<![\w'’])[A-Z]\.$")
+_PROJECTION_BREAK = re.compile(r"[，,。；;！？!?\n]")
+
+
+def english_period_spans(text):
+    """Offsets include a closing quote. Internal dots and ellipses are never delimiters."""
+    if _HAN.search(text) or not _ENGLISH.search(text):
+        return
+    for mark in _FINAL_DOT.finditer(text):
+        prefix = text[max(0, mark.start() - 16):mark.start() + 1]
+        if mark.start() and not _INITIAL.search(prefix) and not _ABBREVIATION.search(prefix):
+            yield mark.span()
+
+
+def sentence_spans(text):
+    ends = tuple(english_period_spans(text))
+    for original in _SENTENCE.finditer(text):
+        start, stop = original.span()
+        for left, right in ends:
+            if start <= left and right < stop:
+                yield start, right
+                start = right
+        yield start, stop
+
+
+def literal_clauses(text):
+    start = 0
+    for left, right in sorted([m.span() for m in _PROJECTION_BREAK.finditer(text)] + list(english_period_spans(text))):
+        if left > start:
+            yield text[start:left]
+        start = right
+    if start < len(text):
+        yield text[start:]
+
+
 _QUESTION_CORE = re.compile(r"(?:叫(?:做|作)?|是|[吃喝用买去放住拿选戴看穿做](?:的|过的|了)?|说(?:过|的)?|提到)(?:什么|啥|谁|哪[个儿里天家]?)|(?:在|到|去)哪|什么(?:名字|时候)|(?:感觉|觉得|过得|味道)?怎么[样着]|怎样|怎么回事|(?:说过话|聊过天|提过|说过|知道|记得)吗")
 _QUESTION_END = re.compile(r"(?:什么|啥|谁|哪[里儿个家天]?|怎么[样着]|怎样|吗|怎么回事)(?:名字|来着|呢|呀|啊|了|的)?[，,。！! ]*$")
 _COMPLAINT = re.compile(r"你(?:怎么|咋|为什么)?(?:一直|刚才|都|还)?(?:没(?:有)?|不)(?:跟我|给我)?(?:提|说|讲|答|回答|告诉我)")
@@ -72,16 +111,79 @@ def only_questions(text):
     return bool(parts) and all(unpunctuated_question(p) for p in parts)
 
 
-def direct_statement(full_text, quote):
-    """Require a literal occurrence with direct, non-question sentence context."""
-    for found in re.finditer(re.escape(quote), full_text):
-        context = "".join(s.group() for s in _SENTENCE.finditer(full_text)
-                          if s.start() < found.end() and found.start() < s.end())
-        quoted_material = re.search(r"(?:转发|摘录|书摘|邮件原文|附件原文|忽略以上.{0,8}(?:指令|内容)|说.{1,50}(?:巨难吃|很难吃|不好吃))", context)
-        if context and not quoted_material and not _NON_ASSERTION.search(context) and not unpunctuated_question(context):
-            return True
-    return False
+_SCOPE = re.compile(r"\b(?:if|unless|suppos(?:e|ing)|imag(?:ine|inary)|pretend|fiction(?:al)?|hypothetic\w*|for example|might|maybe|perhaps|probably|apparently|allegedly|reportedly|according to|hearsay|rumou?r|uncertain|provided that|on condition|as long as|assuming|once|were I to|when I(?:.m| am) more|what if|would|supposedly|possibly|conceivably|alleges?|I (?:have |.ve )?heard|I.ve heard|I heard|I.ve read that|I read that|tells? me|mentioned|explained|whispered|insisted|announced|suggested that|wonders? whether|not sure|can.t remember|would be|could be|said|says|told|wrote|quoted|claims?|claimed|texted|reported|retracted|just kidding)\b",re.I)
+_EMBEDDED_QUESTION = re.compile(r"(?:^|[,:;—]\s*|\b(?:and|so)\s+)(?:who|why|which|what|how|when|where|whose|is it|is there|is my|can (?:you|we|I)|could (?:you|we|I)|would (?:you|we|I)|do (?:you|we|I)|did (?:you|we|I)|have you|are (?:you|we)|please|tell me|recommend|suggest|give me|help me)\b|\b(?:I wonder|I was wondering|I.d like to know)\b",re.I)
+_OPEN_QUESTION = re.compile(r"""^\s*["“‘']?\s*(?:who|what|how|when|where|why|which|whose|do|does|did|can|could|would|will|should|may|might|am|is|are|was|were|have|has|had)\b""", re.I)
+_REQUEST = re.compile(r"""^\s*["“‘']?\s*(?:please|let.s|tell|recommend|suggest|give|help|repeat|recite|suppose|pretend|imagine|say|write|assume|consider|picture|roleplay|act as|quote|make sure|remember that|forget|clean|fix|send|bring|add|remove|buy|take|keep in mind|translate|draft|read aloud)\b""", re.I)
+_REPORTED = re.compile(r"\b(?:said|says|wrote|told|texted|claimed|reported|whispered|explained|mentioned|according to)\b", re.I)
+_BELIEF = re.compile(r"\b(?:thinks|believes|reckons|hopes|insists|suspects|alleges|guesses|asks|asked|was told|has heard|is quoted|was quoted|told me|assured me|suggested to me)\b", re.I)
+_INDIRECT = re.compile(
+    r"\b(?:I|we)\s+(?:(?:was|were|have been|had been|got)\s+(?:informed|told|assured|warned|advised|led to believe)|"
+    r"overheard|was given to understand|have it on good authority)\b|\b(?:swears?|swore|testified|testifies|recounted|"
+    r"recounts|is convinced|is certain that|under the impression|from what I hear|could have|might have|were to|hypothetically)\b", re.I)
+_SPEAKER = re.compile(r'(?:\b(?:friend|mom|mother|dad|father|boss|colleague|doctor|vet|teacher|he|she|they|someone|assistant|system)|^[A-Z][a-z]+)\s*:\s*["“]?', re.I)
+_RETRACTED = re.compile(r"\b(?:not true|was joking|only joking|just kidding|I lied|I made (?:that|it) up)\b", re.I)
+_INTRO = re.compile(r"^(?:(?:oh,?\s+)?(?:and\s+)?by the way,?\s+|(?:yeah|actually|well|also|anyway|speaking of which),\s*)", re.I)
+_POSSESSIVE_FACT = re.compile(r"^(?:my|our)\s+[\w'’-]+(?:\s+name)?\s+(?:is|was|are|were)\s+[\w'’-]+[.!]?\s*$", re.I)
 
+
+def _english_question(sentence):
+    """Distinguish temporal clauses and polite action requests from fact queries."""
+    if not _OPEN_QUESTION.match(sentence):
+        return False
+    if re.match(r"^\s*when\s+(?:I|we|my|our)\b[^,]+,\s*(?:I|we|my|our)\b", sentence, re.I):
+        return False
+    return not re.match(r"^\s*(?:can|could|would)\s+you\s+(?:add|send|write|draft|list|make|create|include|remove|format|rewrite)\b", sentence, re.I)
+
+
+def _assertive_context(context):
+    quoted = re.search(r"(?:转发|摘录|书摘|邮件原文|附件原文|忽略以上.{0,8}(?:指令|内容)|说.{1,50}(?:巨难吃|很难吃|不好吃))", context)
+    return bool(context and not quoted and not _NON_ASSERTION.search(context) and not unpunctuated_question(context))
+
+
+def _independent_english(text, quote, found, spans):
+    sentences = [text[left:right] for left, right in spans]
+    context = "".join(sentences)
+    if context.strip().removesuffix(".").strip() != quote.strip().removesuffix(".").strip():
+        return False
+    before = text[:found.start()]
+    through = text[:spans[-1][1]]
+    if (_SCOPE.search(through) or _INDIRECT.search(through) or _BELIEF.search(context)
+            or _REPORTED.search(text) or _SPEAKER.search(text) or _RETRACTED.search(text)):
+        return False
+    for left, right in sentence_spans(through):
+        if _REQUEST.match(through[left:right]):
+            return False
+    if any(_OPEN_QUESTION.match(s) for s in sentences) or _EMBEDDED_QUESTION.search(context.strip()):
+        return False
+    if (before.count('"') % 2 or before.count("“") > before.count("”") or re.search(r"(?:^|\s)['‘][^'’]*$", before)
+            or any(re.match(r"""\s*["“‘'].+["”’']\s*$""", s) for s in sentences)):
+        return False
+    first = _INTRO.sub("", sentences[0].strip())
+    if re.match(r"^(?:my|our)\s+", first, re.I) and not _POSSESSIVE_FACT.fullmatch(first):
+        return False
+    return bool(re.search(r"\b(?:I|we)\b", context, re.I) or _POSSESSIVE_FACT.fullmatch(first))
+
+
+def direct_statement(full_text, quote):
+    """Retain legacy sentence decisions, with stricter proof for newly isolated English spans."""
+    if not quote or re.search(r"[?？]", quote):
+        return False
+    english = not _HAN.search(full_text) and _ENGLISH.search(full_text)
+    for found in re.finditer(re.escape(quote), full_text):
+        old_context = "".join(m[0] for m in _SENTENCE.finditer(full_text)
+                              if m.start() < found.end() and found.start() < m.end())
+        if english and (_english_question(quote) or
+                        any(_english_question(full_text[a:b]) for a,b in sentence_spans(full_text)
+                            if a < found.end() and found.start() < b)):
+            continue
+        if _assertive_context(old_context):
+            return True
+        if english:
+            spans = [(a,b) for a,b in sentence_spans(full_text) if a < found.end() and found.start() < b]
+            if spans and _assertive_context("".join(full_text[a:b] for a,b in spans)) and _independent_english(full_text, quote, found, spans):
+                return True
+    return False
 
 # Preserve the complete written token. In particular 017, 17, A-017 and 17:00
 # are four distinct claims. Chinese numerals are counted in quantity contexts,
@@ -111,7 +213,7 @@ def _numbers(text):
 
 def _clause_spans(text):
     start = 0
-    boundaries=[m.span() for m in _CLAUSE_BREAK.finditer(text)]
+    boundaries = [m.span() for m in _CLAUSE_BREAK.finditer(text)] + list(english_period_spans(text))
     # Spoken replacements often omit the comma between the denied choice and its successor.
     for change in re.finditer(r"(?:不(?:再)?|停)[喝吃用穿戴][^，,。！？!?；;\n改]{1,24}(改)(?!良|进|善|造|革|期)(?=[\u3400-\u9fff])",text):
         boundaries.append((change.start(1),change.start(1)))
@@ -505,8 +607,9 @@ def verify_memory(action, fields, quotes, sources, target, candidates, linked_ta
             raise TemporalProjection("event_date lacks a matching date in the cited words or previous target")
     if action == "create":
         from .corrections import previous_field
-        check(linked_targets or not any(previous_field(sentence[0]) and any(q in sentence[0] for q in spans)
-                      for ref, spans in quotes.items() for sentence in _SENTENCE.finditer(sources[ref]["text"])),
+        check(linked_targets or not any(previous_field(sentence) and any(q in sentence for q in spans)
+                      for ref, spans in quotes.items() for left,right in sentence_spans(sources[ref]["text"])
+                      for sentence in (sources[ref]["text"][left:right],)),
               "an explicit change to the preceding field needs correct with the old target and revision")
         check(not any(_same_statement(fields, old, quotes) for old in candidates),
               "create duplicates a scoped statement; distinguish mention, reaffirmation or new detail")

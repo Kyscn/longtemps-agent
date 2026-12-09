@@ -513,6 +513,31 @@ class Verifiers(unittest.TestCase):
         with self.assertRaises(ProposalError):
             interpret(job,proposal)
 
+    def test_handbook_sixth_example_passes_interpret_verbatim(self):
+        import re
+        text=(ROOT/"persona_memory/skills/consolidation_scoring.md").read_text("utf8").split("**例 6：",1)[1]
+        fence=chr(96)*3
+        output=json.loads(text.split(fence+"json",1)[1].split(fence,1)[0])
+        turns=dict(re.findall(r'^W([12]): "(.+)"$',text,re.M))
+        self.assertEqual(set(turns),{"1","2"})
+        for n,words in turns.items():
+            ctx=context("english-example",int(n))
+            self.story.prepare(ctx,"W"+n,words)
+            self.story.append(ctx,"W"+n,words,"OK.")
+        job=self.story.job("extract",source_session_id="english-example")
+        item,=interpret(job,output)["proposals"]
+        statement="I started cycling to work last month."
+        self.assertEqual(item["evidence_refs"],["W1"])
+        self.assertEqual(item["fields"]["body"],statement)
+        self.assertEqual(output["proposals"][0]["quotes"],[{"ref":"W1","quote":statement}])
+        self.finish(job,output["proposals"][0])
+        card,=[c for k,c in self.s.store.records(ctx,"memories").items() if k.startswith("m-")]
+        self.assertEqual(card.get("graylist",{}).get("state","green"),"green")
+        row=output["proposals"][0]
+        row["fields"]["body"]=row["quotes"][0]["quote"]=turns["1"]
+        with self.assertRaises(ProposalError):
+            interpret(job,output)
+
     def test_linked_source_union_survives_merge(self):
         job, row = self.propose("我做了一本蓝色画册", entities=["画册"])
         self.finish(job, row)

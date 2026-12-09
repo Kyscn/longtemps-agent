@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "longtemps"
-version = "1.0.0"
+version = "1.0.1"
 description = "Fact-grounded selective long-term memory and persona engine for AI agents (zero external Python dependencies, SQLite WAL)."
 readme = "README.md"
 license = {text = "MIT"}

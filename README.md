@@ -6,7 +6,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/python%20deps-0%20(stdlib%20%2B%20SQLite%20WAL)-2EA043)](#30-second-quickstart)
-[![Tests: 982 Passing](https://img.shields.io/badge/tests-982%20passing%20(793%20Py%20%2B%20189%20Node)-2EA043)](#verification--tests)
+[![Tests: 1001 Passing](https://img.shields.io/badge/tests-1001%20passing%20(799%20Py%20%2B%20189%20Node%20%2B%2013%20Bench)-2EA043)](#verification--tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 **Longtemps** is a **fact-grounded, selective long-term memory and persona engine for AI agents**. Built in pure Python 3.11+ standard library and SQLite WAL (`0` external Python runtime dependencies), it gives conversational agents durable cross-session memory, strict context-budget discipline (**600-byte UTF-8 core box** + **scoped hot-memory tail gating**), three-color graylist governance, and explainable recall — without dumping unbounded chat transcripts into your prompt.
@@ -83,6 +83,12 @@ python visualizer/server.py
 
 ![Longtemps Read-Only Memory Network Visualizer — 4-Step Retrieval Trace & 600B Core Budget](./docs/assets/visualizer-demo.png)
 
+### Installing the DeepSeek Harness (DSH) Plugin
+
+> **Do not paste the GitHub repository URL into DSH's plugin installer.** Because the repository root holds the Python engine (`pyproject.toml`) rather than a DSH bundle manifest, DSH will reject the repo URL.
+>
+> Instead, download **`longtemps-dsh-1.0.1.tgz`** from [GitHub Releases](https://github.com/Kyscn/longtemps-agent/releases) (or build it locally inside `dsh/` via `npm run package`), install that `.tgz` via **Plugins → Add Plugin**, and open **More → 人设与记忆** in the DSH sidebar.
+
 ---
 
 ## Benchmarks & Verification
@@ -102,7 +108,14 @@ A 60-day multi-session companion benchmark (**51 sessions, 356 turns, 134 ledger
 
 > **Key takeaway**: At **26.8× input token compression**, Longtemps shows **no statistically significant accuracy gap vs. stuffing all extracted memory cards into the prompt** (`32/79` vs `37/79`, McNemar `p = 0.473`), while `rc.27` eliminates 100% of out-of-scope agreement nagging (`38/38`).
 >
-> **Evaluation Scope & Boundary**: `C3` is an author-constructed synthetic 60-day companion benchmark (mitigated via 4-vendor zero-self-judging and frozen checkpoints). It specifically validates long-horizon live extraction (`extract=1`), standing-agreement scoping, anti-injection gating, and cross-session updates — it is **not** a third-party public leaderboard and complements (rather than replaces) public benchmarks (`PerLTQA` / `LongMemEval` below, plus the standalone `extract=1` `LongMemEval-S` harness planned for `v1.0.1`).
+> **Evaluation Scope & Boundary**: `C3` is an author-constructed synthetic 60-day companion benchmark (mitigated via 4-vendor zero-self-judging and frozen checkpoints). It specifically validates long-horizon live extraction (`extract=1`), standing-agreement scoping, anti-injection gating, and cross-session updates — it is **not** a third-party public leaderboard and complements (rather than replaces) public benchmarks (`PerLTQA` / `LongMemEval` below and the standalone [`benchmarks/`](./benchmarks/) harness introduced in `v1.0.1`).
+
+### What's New in `v1.0.1` & Transparent `LongMemEval-S` Probe Findings
+
+- **Offset-preserving English sentence boundary grounding**: Fixed `grounding.py` / `projection.py` so English statements followed by a question in the same turn are no longer rejected as questions (preserving decimals, versions, domains, abbreviations, and strict anti-question/anti-hypothetical guards), plus bilingual extraction guidance in `consolidation_scoring.md`.
+- **Reproducible `benchmarks/` harness**: Added a standalone 3-arm `LongMemEval-S` runner ([`benchmarks/README.md`](./benchmarks/README.md)) with unified clock visibility, protocol-bound resume ledgers, exact vector cache reuse, and 13 offline smoke tests.
+- **Refreshed DSH Sidebar UI**: Moved `longtemps-dsh` out of the narrow Settings modal into the DSH left-sidebar **More** menu with a full-width (`1120px`) canvas, spacious persona editor, and a dedicated **Memory Network** (`记忆网`) tab with localhost-only URL validation and one-click launch command copy.
+- **Transparent known issue (queued for `v1.1`)**: In our `v1.0.1` `LongMemEval-S` probe (`extract=1` vs `extract=0` vs full transcript), Longtemps achieved **10/10 (100%) gold-session retrieval coverage** across the 6 evidence-bearing probe questions, yet blind QA accuracy remained bottlenecked by foreground snippet windowing (`literal_window` left-bias and tie-break truncation in `material.py`) rather than the 600 B budget cap (3 of 4 clipped boxes were under 570 B). Fixing `literal_window` alignment and breadth packing is our top priority for `v1.1`.
 
 ### 2. Public Benchmarks (`PerLTQA + LongMemEval-EN/ZH`, `extract=0` Retrieval & Delivery)
 
@@ -131,16 +144,19 @@ Two one-shot blind test sets were permanently sealed after single-run evaluation
 Run the full automated test suite locally (zero paid cloud API calls):
 
 ```bash
-# Automatically builds dsh/dist (via Node >= 24) and runs all 13 Python suites (793 tests)
+# Automatically builds dsh/dist (via Node >= 24) and runs all 13 Python suites (799 tests)
 python -B scripts/run_tests.py
 
-# Run both Python (793) and Node host-adapter & isolation tests (189) together (982 total)
+# Run both Python (799) and Node host-adapter & isolation tests (189) together (988 core tests)
 python -B scripts/run_tests.py --with-node
+
+# Run the standalone benchmarks offline smoke suite (13 tests, zero cloud API calls)
+python -B -m unittest discover -s benchmarks -p "test_*.py"
 ```
 
-> **Prerequisites for full `982 / 982` (0 fail, 0 skip) reproduction:**
-> - **Python 3.11+ & Node.js >= 24**: Required to build `dsh/dist/` and run core suites (`790 / 793` Python + `188 / 189` Node pass out of the box without optional runtimes; `scripts/run_tests.py` explicitly reports `pass / fail / skipped` counts).
-> - **Local Ollama (`qwen3-embedding:0.6b`)**: Required for the 3 local vector-embedding integration tests inside `tests/RC060` / `tests/integration` to reach `793 / 793` Python.
+> **Prerequisites for full `1,001 / 1,001` (`799 Py + 189 Node + 13 Bench`, 0 fail, 0 skip) reproduction:**
+> - **Python 3.11+ & Node.js >= 24**: Required to build `dsh/dist/` and run core suites (`796 / 799` Python + `188 / 189` Node + `13 / 13` benchmark smoke pass out of the box without optional runtimes; `scripts/run_tests.py` explicitly reports `pass / fail / skipped` counts).
+> - **Local Ollama (`qwen3-embedding:0.6b`)**: Required for the 3 local vector-embedding integration tests inside `tests/RC060` / `tests/integration` to reach `799 / 799` Python.
 > - **DeepSeek Harness (DSH) runtime SDK**: Required for the 1 official host-integration test in `dsh/tests/isolation/official.test.mjs` to run instead of skipping (`189 / 189` Node, 0 skipped).
 
 ---
@@ -160,8 +176,9 @@ longtemps-agent/
 │   └── workspaces/      # Portable role disk & journal layout
 ├── dsh/                 # Official DeepSeek Harness (DSH) host plugin adapter (TypeScript + Node tests)
 ├── visualizer/          # Read-only local Memory Network Visualizer (zero-CDN HTML/SVG + Python server)
+├── benchmarks/          # Reproducible 3-arm LongMemEval-S harness & offline smoke tests
 ├── examples/            # 30-second zero-API-key quickstart (`quickstart.py`)
-├── tests/               # 793 Python unit/integration/regression tests
+├── tests/               # 799 Python unit/integration/regression tests
 ├── evaluation/          # Local replay & gate audit harness
 ├── docs/                # Architecture & integration docs (`ADR.md`, `INTEGRATION.md`, `DESIGN_HIGHLIGHTS.md`)
 └── contracts/           # Interface alignment records (`changes.md`)
@@ -171,9 +188,18 @@ longtemps-agent/
 
 ## Roadmap
 
-- **`v1.0` (Current)**: Core fact-grounded selective memory engine (`0.6.0-rc.27`), scoped hot-memory tail gating, three-color graylist, DSH host adapter, read-only visualizer, 982 automated tests.
-- **`v1.0.1`**: Standalone, one-command reproducible `benchmarks/` harness (including full `extract=1` `LongMemEval-S` evaluation scripts).
-- **`v1.1` (Phase C)**: Fact-grounded periodic reflection & multi-agent host adapters (MCP / OpenAI Agents / LangGraph).
+- **`v1.0.0`**: Core fact-grounded selective memory engine (`0.6.0-rc.27`), scoped hot-memory tail gating, three-color graylist, DSH host adapter, read-only visualizer.
+- **`v1.0.1` (Current)**: Offset-preserving English sentence-boundary grounding fix, reproducible `benchmarks/` harness, refreshed DSH left-sidebar wide UI with dedicated Memory Network launcher, 1,001 automated tests.
+- **`v1.1`**: Zero-cloud retrieval & window-coverage baseline (500-Q `LongMemEval-S` + Chinese `C3` clip audit), `literal_window` anchor/direction fix, `M2` budgeted breadth packing, and calibrated multilingual budget evaluation.
+- **`v1.2+`**: Deeper subjective persona evolution, fact-grounded periodic reflection, and long-horizon emotional continuity.
+
+---
+
+## Community & Contact
+
+- **Discussions & Feedback**: [GitHub Discussions](https://github.com/Kyscn/longtemps-agent/discussions)
+- **Bug Reports**: [GitHub Issues](https://github.com/Kyscn/longtemps-agent/issues)
+- **Email**: `kyscn0710@163.com`
 
 ---
 

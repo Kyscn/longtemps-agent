@@ -6,7 +6,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/Python%20%E4%BE%9D%E8%B5%96-0%20(%E7%BA%AF%E6%A0%87%E5%87%86%E5%BA%93%20%2B%20SQLite%20WAL)-2EA043)](#30-%E7%A7%92%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B)
-[![Tests: 982 Passing](https://img.shields.io/badge/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95-982%20%E9%80%9A%E8%BF%87%20(793%20Py%20%2B%20189%20Node)-2EA043)](#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81)
+[![Tests: 1001 Passing](https://img.shields.io/badge/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95-1001%20%E9%80%9A%E8%BF%87%20(799%20Py%20%2B%20189%20Node%20%2B%2013%20Bench)-2EA043)](#%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 **Longtemps** 是一套面向 AI Agent 的**事实锚定型选择性长期记忆与人设引擎**。核心引擎完全基于 Python 3.11+ 标准库与 SQLite WAL 构建（**0 外部 Python 运行时依赖**），在严格字节预算（**600 字节 UTF-8 主记忆盒** + **按作用域门控的热记忆尾挂**）下，为对话式 Agent 提供跨会话长期记忆、三色灰名单治理、物理安全优先护航与可解释召回，而不是把冗长的原始聊天记录无脑塞进上下文。
@@ -83,6 +83,12 @@ python visualizer/server.py
 
 ![Longtemps 只读记忆网可视化挂件 — 4 步检索轨迹与 600B 主盒预算](./docs/assets/visualizer-demo.png)
 
+### 在 DeepSeek Harness (DSH) 中安装插件
+
+> **请勿直接把 GitHub 仓库链接粘贴到 DSH 的插件安装框中。** 仓库根目录是 Python 引擎（`pyproject.toml`）而非 DSH 组合包清单，直接填 Git 仓库地址会提示「没有声明组合包」。
+>
+> 正确安装方式：前往 [GitHub Releases](https://github.com/Kyscn/longtemps-agent/releases) 下载 **`longtemps-dsh-1.0.1.tgz`**（或在 `dsh/` 目录执行 `npm run package` 自行构建），在 DSH 左侧「插件 → 添加插件」中选择该 `.tgz` 安装启用，随后从左侧栏 **「更多 → 人设与记忆」** 打开宽屏面板。
+
 ---
 
 ## 实测基准与验收数据
@@ -102,7 +108,14 @@ python visualizer/server.py
 
 > **核心结论**：在高达 **26.8 倍的输入 Token 压缩比**下，Longtemps 与「把全部已提取记忆卡一股脑塞进上下文」相比**无统计学显著差距**（`32/79` vs `37/79`，McNemar `p = 0.473`），同时 `rc.27` 彻底清除了 38 次作用域外的无关提醒。
 >
-> **评测边界说明**：`C3` 是项目自建的 60 天合成陪伴基准（通过四厂商零自判与冻结检查点降低偏差），专门用于验证真实宿主 `extract=1`、跨会话改口、反注入与长期约定作用域门控；它**不是**第三方公开排行榜，与下方的 `PerLTQA` / `LongMemEval`（以及 `v1.0.1` 规划的仓库内公开 `LongMemEval-S` 全量 `extract=1` 评测套）互为补充，而非替代关系。
+> **评测边界说明**：`C3` 是项目自建的 60 天合成陪伴基准（通过四厂商零自判与冻结检查点降低偏差），专门用于验证真实宿主 `extract=1`、跨会话改口、反注入与长期约定作用域门控；它**不是**第三方公开排行榜，与下方的 `PerLTQA` / `LongMemEval` 以及 `v1.0.1` 新增的仓库内可复现 [`benchmarks/`](./benchmarks/) 评测套互为补充，而非替代关系。
+
+### `v1.0.1` 更新要点与 `LongMemEval-S` 探针诚实披露
+
+- **英文句界保留偏移切分修复**：修复 `grounding.py` / `projection.py` 中英文句号未切分导致「前半句自述被后半句尾问连带误拒」的问题（完整保护小数、版本号、域名、常见缩写与反问/假设防线），并补充 `consolidation_scoring.md` 双语摘录指引。
+- **独立可复现 `benchmarks/` 评测套**：新增三臂 `LongMemEval-S` 评测脚本（[`benchmarks/README.md`](./benchmarks/README.md)），内置双时钟统一可见性、协议签名断点续跑账本、精确向量缓存复用与 13 项离线烟测。
+- **DSH 插件界面焕新**：将入口从窄「设置」弹窗移至左侧栏 **「更多 → 人设与记忆」** 宽屏画布（`1120px`），拓宽人设编辑区，用全新的 **「记忆网」** 启动与状态页替换旧版记忆测试台（严格白名单校验 `127.0.0.1` / `localhost` 并支持一键复制启动命令）。
+- **透明的已知短板（已排入 `v1.1`）**：在 `v1.0.1` 的 `LongMemEval-S` 探针中，Longtemps 在 6 道含金证据的题目上实现了 **10/10（100%）金证据会话召回**，但盲答准确率仍受限于前台片段切窗算法（`material.py` 中 `literal_window` 的左偏与平票锚句截断），而非 600 B 预算本身（4 道截断错题中有 3 个主盒未满 570 B）。修复切窗对齐与广度打包已作为 `v1.1` 的头号任务。
 
 ### 2. 公开基准（`PerLTQA + LongMemEval-EN/ZH`，`extract=0` 检索与交付层评测）
 
@@ -131,16 +144,19 @@ python visualizer/server.py
 全量测试均可在本地零费用运行（0 次外部付费云模型调用）：
 
 ```bash
-# 自动先编译 dsh/dist（需 Node >= 24），再运行全部 13 组共 793 项 Python 测试（纯标准库 unittest）
+# 自动先编译 dsh/dist（需 Node >= 24），再运行全部 13 组共 799 项 Python 测试（纯标准库 unittest）
 python -B scripts/run_tests.py
 
-# 一次性运行全部 793 项 Python + 189 项 Node 宿主适配与隔离测试（共 982 项）
+# 一次性运行全部 799 项 Python + 189 项 Node 宿主适配与隔离测试（共 988 项核心测试）
 python -B scripts/run_tests.py --with-node
+
+# 运行独立评测套的离线烟测（13 项，零云端调用）
+python -B -m unittest discover -s benchmarks -p "test_*.py"
 ```
 
-> **完整复现 `982 / 982`（0 失败、0 跳过）的前置环境说明：**
-> - **Python 3.11+ 与 Node.js >= 24**：无额外本地运行时即可直接编译 `dsh/dist/` 并通过核心套件（Python `790 / 793`、Node `188 / 189`；`scripts/run_tests.py` 会分别如实汇报通过、失败与跳过数）。
-> - **本机 Ollama（`qwen3-embedding:0.6b`）**：覆盖 3 项本地向量检索集成测试，接入后 Python 套件可达 `793 / 793`。
+> **完整复现 `1,001 / 1,001`（`799 Py + 189 Node + 13 Bench`，0 失败、0 跳过）的前置环境说明：**
+> - **Python 3.11+ 与 Node.js >= 24**：无额外本地运行时即可直接编译 `dsh/dist/` 并通过核心套件（Python `796 / 799`、Node `188 / 189`、评测烟测 `13 / 13`；`scripts/run_tests.py` 会分别如实汇报通过、失败与跳过数）。
+> - **本机 Ollama（`qwen3-embedding:0.6b`）**：覆盖 3 项本地向量检索集成测试，接入后 Python 套件可达 `799 / 799`。
 > - **DeepSeek Harness (DSH) 运行时 SDK**：覆盖 `dsh/tests/isolation/official.test.mjs` 中的 1 项官方宿主集成测试，未安装时会自动跳过，安装后 Node 套件可达 `189 / 189`（零跳过）。
 
 ---
@@ -160,8 +176,9 @@ longtemps-agent/
 │   └── workspaces/      # 可迁移角色目录与日志布局
 ├── dsh/                 # 官方 DeepSeek Harness (DSH) 宿主插件适配层（TypeScript + Node 测试）
 ├── visualizer/          # 严格只读的本地记忆网可视化挂件（零 CDN HTML/SVG + Python 服务）
+├── benchmarks/          # 可复现三臂 LongMemEval-S 评测套件与离线烟测
 ├── examples/            # 30 秒零 API Key 快速上手脚本（`quickstart.py`）
-├── tests/               # 793 项 Python 自动化测试
+├── tests/               # 799 项 Python 自动化测试
 ├── evaluation/          # 本地回放与门控审计工具
 ├── docs/                # 架构与接入文档（`ADR.md`、`INTEGRATION.md`、`DESIGN_HIGHLIGHTS.md`）
 └── contracts/           # 接口对齐记录（`changes.md`）
@@ -171,9 +188,18 @@ longtemps-agent/
 
 ## 路线图
 
-- **`v1.0`（当前版本）**：事实锚定选择性长期记忆核心引擎（`0.6.0-rc.27`）、热记忆尾挂作用域门控、三色灰名单、DSH 宿主插件、只读记忆网可视化挂件与 982 项自动化测试。
-- **`v1.0.1`**：仓库内独立的一键可复现 `benchmarks/` 评测套（含全量 `extract=1` 的 `LongMemEval-S` 评测脚本）。
-- **`v1.1`（Phase C）**：事实锚定周期性反思，以及面向更多生态（MCP / OpenAI Agents / LangGraph）的宿主适配层。
+- **`v1.0.0`**：事实锚定选择性长期记忆核心引擎（`0.6.0-rc.27`）、热记忆尾挂作用域门控、三色灰名单、DSH 宿主插件与只读记忆网可视化挂件。
+- **`v1.0.1`（当前版本）**：英文句界保留偏移切分修复、独立可复现 `benchmarks/` 评测套、DSH 左侧栏「更多」宽屏界面与「记忆网」入口页、1,001 项自动化测试。
+- **`v1.1`**：零云端 500 题 `LongMemEval-S` 与中文 `C3` 截断诊断基线、`literal_window` 切窗对齐与广度打包（`M2`）修复，以及校准后的多语种主盒预算实验。
+- **`v1.2+`**：深度人格演化、事实锚定周期性反思与长周期情绪连续性。
+
+---
+
+## 交流与联系
+
+- **讨论与建议**：[GitHub Discussions](https://github.com/Kyscn/longtemps-agent/discussions)
+- **问题反馈**：[GitHub Issues](https://github.com/Kyscn/longtemps-agent/issues)
+- **联系邮箱**：`kyscn0710@163.com`
 
 ---
 

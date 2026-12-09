@@ -16,9 +16,12 @@ npm run package
 
 ## Install in DeepSeek Harness (DSH)
 
+> **Important:** Download the prebuilt `longtemps-dsh-<version>.tgz` from [GitHub Releases](https://github.com/Kyscn/longtemps-agent/releases) (or build it locally via `npm run package`). **Do not paste the GitHub repository URL directly into DSH** — the repository root is the Python engine (`pyproject.toml`), while the DSH bundle manifest lives inside `dsh/`.
+
 1. Open **Plugins → Add Plugin** in the DSH sidebar.
-2. Provide the path to the built `longtemps-dsh-<version>.tgz` package and enable it.
-3. By default, Longtemps stores its SQLite WAL memory database under the DSH plugin data directory (`persona-memory/memory.sqlite3`, or `~/.persona-memory/memory.sqlite3` when running standalone). Uninstalling the plugin preserves your local database.
+2. Provide the path to `longtemps-dsh-<version>.tgz` and enable it.
+3. Open **More → 人设与记忆** (left sidebar) to configure personas, check consolidation progress, or launch the local read-only Memory Network Visualizer.
+4. By default, Longtemps stores its SQLite WAL memory database under the DSH plugin data directory (`persona-memory/memory.sqlite3`, or `~/.persona-memory/memory.sqlite3` when running standalone). Uninstalling the plugin preserves your local database.
 
 ## Automated Tests
 

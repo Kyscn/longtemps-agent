@@ -28,7 +28,7 @@ test("the desktop routes delegate only after the DSH connection supplies its own
   assert.equal(calls.length,1);
 });
 
-test("the browser factory registers both DSH settings locations and keeps React external",()=>{
+test("the browser factory registers DSH sidebar, main view, and plugin config while keeping React external",()=>{
   const wire = {}, pending = [];
   runInNewContext(readFileSync(new URL("../../dist/client.js",import.meta.url),"utf8"),{
     window:{__ModuleLoader__:{load:entry=>{wire.entry=entry;}}},
@@ -44,9 +44,14 @@ test("the browser factory registers both DSH settings locations and keeps React 
     inject:(name,fn)=>fn(),
     register:(options,render)=>registrations.push({options,render}),
   }});
-  assert.equal(registrations[0].options.name,"settings.section");
-  assert.equal(registrations[1].options.key,"longtemps-dsh");
-  assert.equal(registrations[0].render,registrations[1].render);
+  assert.equal(registrations.some(entry=>entry.options.name==="settings.section"),false);
+  const sidebarEntry = registrations.find(entry=>entry.options.name==="sidebar.panellist");
+  const mainEntry = registrations.find(entry=>entry.options.name==="main");
+  const configEntry = registrations.find(entry=>entry.options.name==="plugins.bundle.config");
+  assert.equal(sidebarEntry?.options.id,"persona-memory");
+  assert.equal(mainEntry?.options.key,"persona-memory");
+  assert.equal(configEntry?.options.key,"longtemps-dsh");
+  assert.equal(mainEntry.render,configEntry.render);
   const target="egg-"+"b".repeat(24);
   executed("source","egg",{kind:"success",text:"彩蛋会话 "+target+"\n继续。"});
   executed("different","egg",{kind:"success",text:"彩蛋会话 "+target+"\n继续。"});

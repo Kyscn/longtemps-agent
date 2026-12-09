@@ -33,6 +33,9 @@
 出现以下情况时，**禁止** `create` 普通记忆；整批只有这些话时返回 `{"proposals":[]}`：
 1. **纯问候与应声**：如「早安」「在吗」「嗯嗯」「好的」「知道了」。
 2. **提问、追问与质问**：无论有没有问号，如「我明天几点去医院」「你记得我喜欢什么吗」「你刚才怎么没提那个」。
+   - 同一轮兼有用户自述与追问、求助时，`body` 与 `quotes` 只摘能独立成立的原文陈述，完整保留主体、否定、时间和条件；严禁通过裁掉否定、条件、说话人或不确定语气来制造事实；没有合格陈述时不提案。
+   - For English/non-Chinese turns with a statement followed by a question, copy ONLY the standalone declarative sentence(s) into both body and quotes. NEVER include the trailing question or any "?" in body or quotes; omit pure questions completely.
+   - "I started cycling to work last month. Do you have any bike lock tips?" → BAD: copy the whole turn, including "Do you have any bike lock tips?" GOOD: "I started cycling to work last month." only.
 3. **假设、猜测、虚构、台词、转述他人观点**：如「如果明天去……」「假如我是……」「听说那家店倒闭了」「电影里说……」「可能吧，记不清了」。需要标记这些只读话语时，可放入 `observations`（`hypothetical` / `reported` / `question` / `uncertain`）。
 4. **此刻对角色的情绪与关系表态**：如「我不喜欢你」「我讨厌你」「今天有点烦你」「你真笨」「刚刚是逗你的」。这些交给情绪系统处理，哪怕句中出现「喜欢」，也不是长期个人偏好。
 5. **一次性聊天请求**：如「给我讲个笑话」「出个谜语」「换个话题别聊工作了」。
@@ -48,6 +51,7 @@
 1. **最小可独立更新单位**：一句里包含多个可单独改期、单独取消或单独发生的事项时，拆成多张独立提案。
    - 例：「明天上午十点去医院，下午三点去取干洗」→ 拆成 2 张提案：卡 0（医院 10:00）、卡 1（取干洗 15:00）。
    - 每张卡的 `body` 与 `quotes` **只抄属于自己的那个分句**（完整保留该分句的主语、时间、动作与否定词），不要把另一件事塞进同一张卡的 `body`。
+   - 非中文证据中的 `body`、`quotes`、`entities`、有证据的 `owner_name` 与 `attributes.value` 必须使用原语言逐字摘录；缺项按原契约置空，日期、枚举和受控标签继续使用规定格式。
    - 第一张卡顶层挂 `links: [{"edge_type":"SAME_EPISODE","target_proposal_index":1}]`（下标从 0 开始），第二张无需重复回指。
 2. **同一件事不乱拆**：如果两个分句说的其实是同一个动作的时间与细节（如「明天下午三点，去西湖边那家店取干洗」），合并成 1 张卡，保留完整时间和动作。
 3. **经历与习惯分开**：一次具体经历用 `event`。只有用户明确陈述长期习惯时，才另建一条 `preference`。
@@ -313,6 +317,50 @@
           }
         ],
         "importance": 1,
+        "trait_matches": {}
+      }
+    }
+  ]
+}
+```
+
+**例 6：英文自述与尾问混合（只摘陈述句、丢弃尾问与纯提问）**
+
+W1: "I started cycling to work last month. Do you have any bike lock tips?"
+
+W2: "What is the best commuter bike under $500?"
+
+Copy only the W1 statement. Omit W2.
+
+```json
+{
+  "proposals": [
+    {
+      "action": "create",
+      "target_id": null,
+      "expected_revision": null,
+      "evidence_refs": [
+        "W1"
+      ],
+      "quotes": [
+        {
+          "ref": "W1",
+          "quote": "I started cycling to work last month."
+        }
+      ],
+      "reason": "The user states a past event.",
+      "fields": {
+        "kind": "event",
+        "body": "I started cycling to work last month.",
+        "owner_role": "user",
+        "owner_name": null,
+        "event_date": null,
+        "topics": [
+          "未归类"
+        ],
+        "entities": [],
+        "attributes": [],
+        "importance": 0.4,
         "trait_matches": {}
       }
     }

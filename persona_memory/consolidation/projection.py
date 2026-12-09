@@ -21,8 +21,8 @@ class TemporalProjection(ValueError):
 
 def literal_witnesses(body, quotes, sources, lexicon):
     """Each retained clause is a cited literal, including any operator governing it."""
-    from .grounding import _clause_spans
-    parts = [v.strip() for v in re.split(r"[，,。；;！？!?\n]", body) if v.strip()]
+    from .grounding import _clause_spans, literal_clauses
+    parts = [v.strip() for v in literal_clauses(body) if v.strip()]
     def grounded(part):
         for ref, snippets in quotes.items():
             source=sources[ref]["text"]
