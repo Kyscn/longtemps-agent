@@ -1,0 +1,44 @@
+{
+  "version": "t09-fiction-v1",
+  "source": "T09 根据 v1.0 第七节独立编写的中文虚构材料。未读被测实现或回放结果来生成预期。",
+  "generated_by": "model",
+  "human_review_status": "pending",
+  "use": "synthetic_only",
+  "timezone": "+08:00",
+  "anchor": "2026-12-01T10:00:00+08:00",
+  "virtual_days": [
+    0,
+    45,
+    90,
+    180,
+    365
+  ],
+  "extract_trials": 3,
+  "holdout_experiments": {
+    "vector": 25,
+    "token_capacity": 25,
+    "entity_deferral": 25,
+    "blind_growth": 25
+  },
+  "sha256": {
+    "extract.json": "4852beba4d98200054370bc2cf8433ea9162e94aa2dde19f7c5b646c61bddf0d",
+    "growth.json": "3661874ca7aba13dfe509e50e0050cac43ab53640702de71529c00e8af69a838",
+    "holdout.json": "b0b90647a8db87b90796b6af41d851b9dc56b4fe9f7e47bc5ec5f83d9ecc1d14",
+    "smoke.json": "0037d2ea01c4a68fb63e3a494be656e5d12533945ef21fd0dc82f13bb6960c28"
+  },
+  "frozen_proposal": {
+    "recent_max_absolute_loss": 0.05,
+    "uncertainty": "同题配对，以独立问题为聚类单位。分组报告基线与试验命中数、得失清单和区间；同题虚拟日期不能增加独立样本数。",
+    "adoption": "0b 的近期答对率绝对损失暂定容忍 5 个百分点，同时报告不确定性。阈值为 T09 提案，未获用户认可，不据此自动变更运行配置。",
+    "stage_labels": [
+      "candidate",
+      "top4",
+      "sent",
+      "answer"
+    ],
+    "blind_dates": [
+      7,
+      90
+    ]
+  }
+}

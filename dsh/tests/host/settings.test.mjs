@@ -1,0 +1,33 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {mkdtempSync,readFileSync,rmSync,writeFileSync,mkdirSync} from "node:fs";
+import {join,dirname} from "node:path";
+import {tmpdir} from "node:os";
+import {createSettings} from "../../dist/host/settings.js";
+
+test("text and file imports preserve the existing manuscript and catch stale changes", t => {
+  const data=mkdtempSync(join(tmpdir(),"dsh-settings-"));
+  t.after(()=>rmSync(data,{recursive:true,force:true}));
+  const manual=join(data,"roles","角色资料","role-a","人设","初始设定","初始人设.md");
+  mkdirSync(dirname(manual),{recursive:true});
+  writeFileSync(manual,"我叫云禾。");
+  const s=createSettings(data,"role-a");
+  const initial=s.read();
+  assert.equal(initial.text,"我叫云禾。");
+  const source=join(data,"角色.md");
+  writeFileSync(source,"我叫林溪。");
+  const imported=s.save({...initial,source:"file",path:source});
+  assert.equal(readFileSync(manual,"utf8"),"我叫林溪。");
+  assert.throws(()=>s.save({...initial,text:"过期"}),{code:"conflict"});
+  writeFileSync(source,"我叫月白。");
+  const updated=s.save({...imported,reloadFile:true});
+  assert.equal(updated.text,"我叫月白。");
+  rmSync(source);
+  const disabled=s.save({...updated,enabled:false,eggEnabled:false});
+  assert.equal(s.flags().enabled,false);
+  assert.throws(()=>s.save({...disabled,reloadFile:true}),/无法读取/);
+  assert.equal(s.read().version,disabled.version);
+  writeFileSync(manual,"外部编辑。");
+  assert.throws(()=>s.save({...disabled,source:"text",text:"过期"}),{code:"conflict"});
+  assert.equal(s.save({...s.read(),source:"text",text:""}).text,"");
+});

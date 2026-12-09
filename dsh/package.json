@@ -1,0 +1,45 @@
+{
+  "name": "dsh-persona-memory",
+  "version": "0.6.0-rc.27",
+  "description": "成长型 AI 人设与跨项目对话记忆，支持自动整理、角色设置和记忆测试台。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "persona_memory",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node src/host/build.mjs",
+    "package": "npm run build && python -B -X utf8 package_plugin.py",
+    "test:host": "npm run build && node --test tests/host/*.test.mjs",
+    "test:isolation": "node --test tests/isolation/*.test.*",
+    "test:desktop": "npm run build && python tests/host/desktop.py"
+  },
+  "license": "MIT"
+}

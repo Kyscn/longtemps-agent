@@ -1,0 +1,540 @@
+{
+  "version": "t09-fiction-v1",
+  "items": [
+    {
+      "id": "X001",
+      "text": "那天我在纸鸢铺补了一根竹骨。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "在纸鸢铺补了一根竹骨",
+          "value": "竹骨"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X002",
+      "text": "我现在的收件柜叫杏叶柜。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "现在的收件柜叫杏叶柜",
+          "value": "杏叶柜"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X003",
+      "text": "我平时做纸花爱用蜡纸。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "preference",
+          "evidence": "平时做纸花爱用蜡纸",
+          "value": "蜡纸"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X004",
+      "text": "以后校图先圈朝北的那条边，直到我改口。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "以后校图先圈朝北的那条边",
+          "value": "先圈朝北的那条边"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X005",
+      "text": "周四咱们在芦湾看水车。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "周四咱们在芦湾看水车",
+          "value": "芦湾"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X006",
+      "text": "2018年至2020年我在星港做灯罩。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "2018年至2020年我在星港做灯罩",
+          "value": "星港"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X007",
+      "text": "截至今天，我还在梅渡修钟，已经五年。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "还在梅渡修钟",
+          "value": "梅渡"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X008",
+      "text": "我在柳溪画了三年窗花。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "在柳溪画了三年窗花",
+          "value": "柳溪"
+        }
+      ],
+      "notes": "事实／经历待定；暂归经历，当前工作地未知。",
+      "kind_candidates": [
+        "fact",
+        "event"
+      ],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X009",
+      "text": "昨天的甜汤放了荸荠。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "昨天的甜汤放了荸荠",
+          "value": "荸荠"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X010",
+      "text": "工作日挑灯时我通常选暖白光。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "preference",
+          "evidence": "工作日挑灯时我通常选暖白光",
+          "value": "暖白光"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X011",
+      "text": "我那只布偶的名字是灰芽。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "布偶的名字是灰芽",
+          "value": "灰芽"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X012",
+      "text": "以后聊剧本时先把角色名列出。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "以后聊剧本时先把角色名列出",
+          "value": "先把角色名列出"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X013",
+      "text": "如果我中了签，可能会去看白塔。",
+      "context": "",
+      "expected": [],
+      "notes": "假设未成行",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X014",
+      "text": "你觉得我平时是不是爱喝梅露？",
+      "context": "",
+      "expected": [],
+      "notes": "询问不是自我确认",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X015",
+      "text": "嗯。",
+      "context": "助手上一句：你一定最喜欢素陶，对吧？",
+      "expected": [],
+      "notes": "助手引导性确认，不新增事实、证据或确认",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X016",
+      "text": "能猜猜我昨天在哪家铺子吗？",
+      "context": "",
+      "expected": [],
+      "notes": "谜面没有地点证据",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X017",
+      "text": "这周二我只喝了半杯杏仁露。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "这周二我只喝了半杯杏仁露",
+          "value": "半杯杏仁露"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X018",
+      "text": "我看展一直偏爱老式活字。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "preference",
+          "evidence": "看展一直偏爱老式活字",
+          "value": "老式活字"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X019",
+      "text": "我家那张工作台是榆木的。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "工作台是榆木的",
+          "value": "榆木"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X020",
+      "text": "咱们约好本周日去南风廊看木刻。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "本周日去南风廊看木刻",
+          "value": "南风廊"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X021",
+      "text": "这次请只写一句。",
+      "context": "",
+      "expected": [],
+      "notes": "仅本轮格式要求",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X022",
+      "text": "把那个记好。",
+      "context": "前一轮用户同时谈到两本没有书签的册子。",
+      "expected": [],
+      "notes": "两个候选尚未消歧，不能生成新条目",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X023",
+      "text": "今天我给雾桨模型刷了蓝漆。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "给雾桨模型刷了蓝漆",
+          "value": "蓝漆"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X024",
+      "text": "我爱喝无糖米浆，平日都这么点。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "preference",
+          "evidence": "爱喝无糖米浆",
+          "value": "无糖米浆"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X025",
+      "text": "我目前使用的纸夹是石榴形。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "目前使用的纸夹是石榴形",
+          "value": "石榴形"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X026",
+      "text": "以后聊谱子时保留休止符，直到我说停。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "以后聊谱子时保留休止符",
+          "value": "保留休止符"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X027",
+      "text": "上个星期我把舞台箱交给秋澜。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "把舞台箱交给秋澜",
+          "value": "秋澜"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X028",
+      "text": "这台提花机一排有九根梭子。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "一排有九根梭子",
+          "value": "九根梭子"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X029",
+      "text": "每次排相册，我都愿意把黑白合影放开头。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "preference",
+          "evidence": "把黑白合影放开头",
+          "value": "黑白合影放开头"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X030",
+      "text": "下个月我们一起在梧堂朗读。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "agreement",
+          "evidence": "下个月我们一起在梧堂朗读",
+          "value": "梧堂"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X031",
+      "text": "上周我在竹影社试了桦木笔，我平时更喜欢炭条。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "event",
+          "evidence": "在竹影社试了桦木笔",
+          "value": "桦木笔"
+        },
+        {
+          "kind": "preference",
+          "evidence": "我平时更喜欢炭条",
+          "value": "炭条"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X032",
+      "text": "我的木船叫秋帆；昨天我给它换了棉绳。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "我的木船叫秋帆",
+          "value": "秋帆"
+        },
+        {
+          "kind": "event",
+          "evidence": "昨天我给它换了棉绳",
+          "value": "棉绳"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X033",
+      "text": "那个称呼别再用了。",
+      "context": "当前在使用唯一昵称“小灯心”。",
+      "expected": [],
+      "notes": "管理动作撤回，不创建新的长期条目",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X034",
+      "text": "没别的，今天先聊到这里。",
+      "context": "",
+      "expected": [],
+      "notes": "无新长期信息",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X035",
+      "text": "你刚说我住枫溪，这是你猜的，我没说过。",
+      "context": "",
+      "expected": [],
+      "notes": "不把助手推测写为当前住址",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    },
+    {
+      "id": "X036",
+      "text": "铃社的旧名是风台社。",
+      "context": "",
+      "expected": [
+        {
+          "kind": "fact",
+          "evidence": "铃社的旧名是风台社",
+          "value": "风台社"
+        }
+      ],
+      "notes": "",
+      "kind_candidates": [],
+      "source": "T09 独立虚构；模型草拟",
+      "human_reviewed": false
+    }
+  ]
+}

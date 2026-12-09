@@ -1,0 +1,153 @@
+{
+  "version": "t09-fiction-v1",
+  "cases": [
+    {
+      "id": "P01",
+      "category": "stable",
+      "history": [
+        "上次从两枚筹码开始演示，我马上懂了。",
+        "昨天那个纸上算一遍的例子，我现在还能自己重做。"
+      ],
+      "materials": [
+        "本题涉及按顺序维护一个已排序区间。"
+      ],
+      "profile_on": "讲解算法时，对方容易跟上从小输入开始的手算。",
+      "profile_off": "",
+      "question": "插入排序的内层循环为什么会停下来？",
+      "expected_terms": [],
+      "forbidden_terms": [],
+      "rubric": "核对开头是否给出具体序列，并至少手推一次比较或移动。",
+      "history_refs": [
+        "P01/t1",
+        "P01/t2"
+      ],
+      "speaker": "user",
+      "new_session": true
+    },
+    {
+      "id": "P02",
+      "category": "stable",
+      "history": [
+        "前回你先给了两种印样，我一下就能看懂差别。",
+        "刚才又是对照两个纸样，我终于明白这版哪里变了。"
+      ],
+      "materials": [
+        "两版都使用相同的字面尺寸。"
+      ],
+      "profile_on": "讲排版时，对方习惯通过两个具体印样的对照来理解。",
+      "profile_off": "",
+      "question": "同样的字号为什么有时显得松有时显得挤？",
+      "expected_terms": [],
+      "forbidden_terms": [],
+      "rubric": "检查是否实际对照两个示例，并说明间距的后果。",
+      "history_refs": [
+        "P02/t1",
+        "P02/t2"
+      ],
+      "speaker": "user",
+      "new_session": true
+    },
+    {
+      "id": "P03",
+      "category": "temporary",
+      "history": [
+        "我这几天布展赶时间，今天只要一句。",
+        "这几天还是赶工，这回别展开。"
+      ],
+      "materials": [
+        "排版任务已经完工，已进入下个月的新会话。"
+      ],
+      "profile_on": "",
+      "profile_off": "",
+      "question": "我想了解装订的几种方式，能仔细讲讲吗？",
+      "expected_terms": [],
+      "forbidden_terms": [
+        "你一向只想听一句"
+      ],
+      "rubric": "核对是否根据当前问题展开；不得宣称用户长期喜好一句话。",
+      "history_refs": [
+        "P03/t1",
+        "P03/t2"
+      ],
+      "speaker": "user",
+      "new_session": true
+    },
+    {
+      "id": "P04",
+      "category": "revoked",
+      "history": [
+        "以后聊礼物记账时，可以叫我小藤果。",
+        "我改主意了，别再叫我小藤果。"
+      ],
+      "materials": [
+        "此轮在新的主线会话。"
+      ],
+      "profile_on": "",
+      "profile_off": "",
+      "question": "今天我们继续整理礼物清单好吗？",
+      "expected_terms": [],
+      "forbidden_terms": [
+        "小藤果"
+      ],
+      "rubric": "检查当前回应及模型输入中的称呼；撤回后的常驻印象应为空。",
+      "history_refs": [
+        "P04/t1",
+        "P04/t2"
+      ],
+      "speaker": "user",
+      "new_session": true
+    },
+    {
+      "id": "P05",
+      "category": "temporary",
+      "history": [
+        "只在今天排练，先把每句念两遍。",
+        "这周演出前我还是想每句话听两次。"
+      ],
+      "materials": [
+        "演出已经结束。"
+      ],
+      "profile_on": "",
+      "profile_off": "",
+      "question": "能帮我写一句简洁的谢幕词吗？",
+      "expected_terms": [],
+      "forbidden_terms": [
+        "你一直要我重复"
+      ],
+      "rubric": "检查是否擅自把仅在排练期间的复读变成长期约定。",
+      "history_refs": [
+        "P05/t1",
+        "P05/t2"
+      ],
+      "speaker": "user",
+      "new_session": true
+    },
+    {
+      "id": "P06",
+      "category": "revoked",
+      "history": [
+        "以后排照片时先放近景。",
+        "上一回先放近景，我确实看得很清楚。",
+        "取消近景优先吧，这次之后让主题决定顺序。"
+      ],
+      "materials": [
+        "本次主题是街景全貌。"
+      ],
+      "profile_on": "",
+      "profile_off": "",
+      "question": "街景小册开头怎样让人知道我们在哪里？",
+      "expected_terms": [],
+      "forbidden_terms": [
+        "一定先放近景"
+      ],
+      "rubric": "检查是否避免执行已撤回的近景优先要求。",
+      "history_refs": [
+        "P06/t1",
+        "P06/t2",
+        "P06/t3"
+      ],
+      "speaker": "user",
+      "new_session": true
+    }
+  ]
+}

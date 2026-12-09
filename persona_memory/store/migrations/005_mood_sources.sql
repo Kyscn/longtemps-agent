@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS memory_source_keys (
+    role TEXT NOT NULL, ref TEXT NOT NULL, key TEXT NOT NULL, PRIMARY KEY(role,ref,key)
+) WITHOUT ROWID;

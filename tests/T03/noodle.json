@@ -1,0 +1,29 @@
+{
+  "batch": {
+    "batch_id": "b004", "role_id": "role-a", "expected_epoch": 3, "purpose": "extract",
+    "overlap_turns": [],
+    "writable_turns": [{
+      "role_id": "role-a", "session_id": "s007", "origin": "main", "completed": true,
+      "turn": 12, "user_event_seq": 124, "ref": "s007/124", "speaker": "user",
+      "at": "2026-12-01T10:00:00+08:00", "text": "我上周二在松桥面馆吃饭，汤太咸。"
+    }]
+  },
+  "previous": [],
+  "policy": {"policy_version": "v0003", "directions": {"饮食细节": 0.6, "自然观察": 0.9, "一般生活": 0.2}, "topics": ["饮食"]},
+  "recorded_output": {
+    "proposals": [{
+      "action": "create", "target_id": null, "expected_revision": null,
+      "fields": {
+        "kind": "event", "kind_status": "resolved", "body": "用户在松桥面馆吃饭，觉得汤太咸。",
+        "event_date": "2026-11-24", "topics": ["饮食"], "entities": ["松桥面馆"],
+        "attributes": [
+          {"subject": "meal", "key": "venue_name", "value": "松桥面馆", "polarity": "affirmed", "evidence": "s007/124"},
+          {"subject": "meal", "key": "user_reported_taste", "value": "汤太咸", "polarity": "affirmed", "evidence": "s007/124"}
+        ],
+        "importance": 0.4, "trait_matches": {"饮食细节": 1}
+      },
+      "evidence_refs": ["s007/124"], "quotes": [{"ref": "s007/124", "quote": "我上周二在松桥面馆吃饭，汤太咸。"}],
+      "reason": "用户报告一次有具体店名和口味感受的用餐经历。"
+    }]
+  }
+}

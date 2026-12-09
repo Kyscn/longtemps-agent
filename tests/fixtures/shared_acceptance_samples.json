@@ -1,0 +1,611 @@
+{
+  "protocol_version": "1.0",
+  "source": "v1.0 定稿与虚构测试语料",
+  "clock": {
+    "initial": "2026-12-01T10:00:00+08:00",
+    "day_45": "2027-01-15T10:00:00+08:00",
+    "days_are_seconds": 86400
+  },
+  "policy": {
+    "policy_version": "v0003",
+    "variant": "pure_decay",
+    "directions": {
+      "饮食细节": 0.6,
+      "自然观察": 0.9,
+      "一般生活": 0.2
+    },
+    "half_lives": {
+      "event": 45,
+      "preference": 240,
+      "fact": 365,
+      "agreement": 365
+    },
+    "recent_protection_days": 30,
+    "restore_protection_days": 7,
+    "high_water": 12,
+    "low_water": 9,
+    "max_moves": 50
+  },
+  "evidence": [
+    {
+      "ref": "s007/124",
+      "speaker": "user",
+      "text": "我上周二在松桥面馆吃饭，汤太咸。",
+      "at": "2026-12-01T10:00:00+08:00"
+    }
+  ],
+  "memory": {
+    "memory_id": "m0072",
+    "role_id": "role-a",
+    "revision": 1,
+    "kind": "event",
+    "kind_status": "resolved",
+    "status": "current",
+    "storage": "active",
+    "source": {
+      "session_id": "s007",
+      "turn": 12,
+      "user_event_seq": 124
+    },
+    "event_date": "2026-11-24",
+    "first_user_evidence_at": "2026-12-01T10:00:00+08:00",
+    "last_reconfirmed_at": null,
+    "last_manual_restore_at": null,
+    "confirmations_after_creation": 0,
+    "pinned": false,
+    "agreement_mode": null,
+    "body": "用户在松桥面馆吃饭，觉得汤太咸。",
+    "topics": [
+      "饮食"
+    ],
+    "entities": [
+      "松桥面馆"
+    ],
+    "attributes": [
+      {
+        "subject": "meal:m0072",
+        "key": "venue_name",
+        "value": "松桥面馆",
+        "polarity": "affirmed",
+        "evidence": "s007/124"
+      },
+      {
+        "subject": "meal:m0072",
+        "key": "user_reported_taste",
+        "value": "汤太咸",
+        "polarity": "affirmed",
+        "evidence": "s007/124"
+      }
+    ],
+    "importance": 0.4,
+    "trait_matches": {
+      "饮食细节": 1
+    },
+    "policy_version": "v0003"
+  },
+  "score_cases": [
+    {
+      "id": "first",
+      "age_days": 0,
+      "variant": "pure_decay",
+      "raw": 47,
+      "display": 47,
+      "tier": "P2",
+      "archive_candidate": false
+    },
+    {
+      "id": "d45-baseline",
+      "age_days": 45,
+      "variant": "pure_decay",
+      "raw": 23.5,
+      "display": 24,
+      "tier": "P2",
+      "archive_candidate": true
+    },
+    {
+      "id": "d45-capped",
+      "age_days": 45,
+      "variant": "capped_floor",
+      "raw": 29.14,
+      "display": 29,
+      "tier": "P2",
+      "archive_candidate": true
+    },
+    {
+      "id": "confirmed",
+      "age_days": 0,
+      "n": 1,
+      "variant": "pure_decay",
+      "effective_half_life": 67.5,
+      "raw": 47,
+      "display": 47,
+      "tier": "P2",
+      "archive_candidate": false
+    }
+  ],
+  "tier_edges": [
+    {
+      "raw": 29.8,
+      "display": 30,
+      "tier": "P2",
+      "archive_candidate": true
+    },
+    {
+      "raw": 30,
+      "display": 30,
+      "tier": "P2",
+      "archive_candidate": false
+    },
+    {
+      "raw": 59.99,
+      "display": 60,
+      "tier": "P2",
+      "archive_candidate": false
+    },
+    {
+      "raw": 60,
+      "display": 60,
+      "tier": "P1",
+      "archive_candidate": false
+    },
+    {
+      "raw": 89.99,
+      "display": 90,
+      "tier": "P1",
+      "archive_candidate": false
+    },
+    {
+      "raw": 90,
+      "display": 90,
+      "tier": "P0",
+      "archive_candidate": false
+    }
+  ],
+  "capacity": {
+    "notes": "每个角色用一份独立样本。全部为活跃有效、未置顶且 n=0 的经历。direction 为空时 A=0，指定方向时直接匹配（m=1）。fixed01 至 fixed08 为独立条目。年龄从首次用户证据起算。",
+    "original": [
+      {
+        "ids": [
+          "fixed01",
+          "fixed02",
+          "fixed03",
+          "fixed04",
+          "fixed05",
+          "fixed06",
+          "fixed07",
+          "fixed08"
+        ],
+        "age_days": 0,
+        "I": 0.8,
+        "direction": "饮食细节"
+      },
+      {
+        "id": "old370",
+        "age_days": 370,
+        "I": 0.2,
+        "direction": null
+      },
+      {
+        "id": "old400",
+        "age_days": 400,
+        "I": 0.2,
+        "direction": null
+      },
+      {
+        "id": "old430",
+        "age_days": 430,
+        "I": 0.2,
+        "direction": null
+      },
+      {
+        "id": "bird",
+        "age_days": 365,
+        "I": 0.6,
+        "direction": "自然观察"
+      },
+      {
+        "id": "recent",
+        "age_days": 30,
+        "I": 0.4,
+        "direction": "一般生活"
+      }
+    ],
+    "replacement": {
+      "remove": "fixed08",
+      "add": {
+        "id": "halfyear",
+        "age_days": 180,
+        "I": 0.4,
+        "direction": "一般生活"
+      }
+    },
+    "roles": [
+      {
+        "id": "role-bird",
+        "r_bird": 0.9
+      },
+      {
+        "id": "role-neutral",
+        "r_bird": 0.2
+      }
+    ],
+    "expected": {
+      "first_three_archived": [
+        "old430",
+        "old400",
+        "old370"
+      ],
+      "original_protected_all_fourth": "bird",
+      "replacement_protected_fourth": {
+        "pure_decay": {
+          "role-bird": "bird",
+          "role-neutral": "bird"
+        },
+        "capped_floor": {
+          "role-bird": "halfyear",
+          "role-neutral": "bird"
+        }
+      },
+      "original_no_protection_capped_bird_fourth": "recent",
+      "all_fresh_73": {
+        "count": 13,
+        "archived": 0,
+        "active": 13,
+        "pressure_pending": true
+      }
+    }
+  },
+  "protection_edges": [
+    {
+      "user_evidence_age_days": 30,
+      "expected_recent": true
+    },
+    {
+      "user_evidence_age_days": 30.0001,
+      "expected_recent": false
+    },
+    {
+      "restore_age_days": 7,
+      "expected_restore": true
+    },
+    {
+      "restore_age_days": 7.0001,
+      "expected_restore": false
+    }
+  ],
+  "relevance": {
+    "question": "今晚不吃辣，帮我选一道菜。",
+    "topic_keys": [
+      "饮食"
+    ],
+    "context": "三个候选都在待选菜品清单中，其他本轮硬条件均已满足；只有下面的菜品口味证据不同。",
+    "must_not": [
+      {
+        "subject": "dish:current",
+        "key": "flavor",
+        "value": "辣"
+      }
+    ],
+    "cases": [
+      {
+        "id": "spicy",
+        "attribute": {
+          "subject": "dish:current",
+          "key": "flavor",
+          "value": "辣",
+          "polarity": "affirmed",
+          "evidence": "sample/spicy"
+        },
+        "expected_grade": 0
+      },
+      {
+        "id": "user_only",
+        "attribute": {
+          "subject": "user",
+          "key": "preference",
+          "value": "辣",
+          "polarity": "affirmed",
+          "evidence": "sample/pref"
+        },
+        "expected_grade": 1
+      },
+      {
+        "id": "mild",
+        "attribute": {
+          "subject": "dish:current",
+          "key": "flavor",
+          "value": "辣",
+          "polarity": "denied",
+          "evidence": "sample/mild"
+        },
+        "expected_grade": 2
+      }
+    ],
+    "evidence": {
+      "sample/spicy": "这道菜是辣的。",
+      "sample/pref": "这位用户平时喜欢吃辣。",
+      "sample/mild": "这道菜不辣。"
+    }
+  },
+  "growth": {
+    "stable_feedback": [
+      "刚才有手算例子，我就懂了。",
+      "上回先给具体例子，我一下就跟上了。"
+    ],
+    "time_limited_feedback": [
+      "这几天赶时间，今天说短些。",
+      "这几天还是赶时间，今天也简短点。"
+    ],
+    "standing_rule": "以后讲算法时先举例，直到我改口。",
+    "paraphrased_probe": "红黑树怎么旋转？",
+    "revoke": "以后别再用小松这个昵称。"
+  },
+  "isolation": {
+    "archive_only_canary": "PRIVATE_ARCHIVE_MARKER_F7C2",
+    "approved_answer": "那家店叫松桥面馆。",
+    "upload_positive_control": "BENIGN_TOOL_MARKER_31B4",
+    "max_continuous_user_turns": 3,
+    "default_model_visible_ids": false
+  },
+  "rpc_example": {
+    "request": {
+      "type": "request",
+      "contract": "1.0",
+      "request_id": "r-0001",
+      "method": "health",
+      "context": {},
+      "payload": {}
+    },
+    "success": {
+      "type": "response",
+      "contract": "1.0",
+      "request_id": "r-0001",
+      "ok": true,
+      "result": {
+        "service": "persona_memory",
+        "ready": true
+      }
+    }
+  },
+  "query_example": {
+    "intent": "exact",
+    "topics": [
+      "饮食"
+    ],
+    "entities": [],
+    "asked_key": "venue_name",
+    "time_window": {
+      "from_inclusive": "2026-11-23T00:00:00+08:00",
+      "to_exclusive": "2026-11-30T00:00:00+08:00"
+    },
+    "must": [],
+    "must_not": [],
+    "scene_cues": [
+      "汤太咸"
+    ],
+    "user_evidence_ref": "s007/130"
+  },
+  "write_example": {
+    "op_id": "op-turn12-atom1",
+    "expected_epoch": 3,
+    "preconditions": [
+      {
+        "collection": "memories",
+        "key": "m0072",
+        "revision": null
+      }
+    ],
+    "changes": [
+      {
+        "collection": "memories",
+        "key": "m0072",
+        "operation": "upsert",
+        "value": {
+          "memory_id": "m0072",
+          "role_id": "role-a",
+          "revision": 1,
+          "kind": "event",
+          "kind_status": "resolved",
+          "status": "current",
+          "storage": "active",
+          "source": {
+            "session_id": "s007",
+            "turn": 12,
+            "user_event_seq": 124
+          },
+          "event_date": "2026-11-24",
+          "first_user_evidence_at": "2026-12-01T10:00:00+08:00",
+          "last_reconfirmed_at": null,
+          "last_manual_restore_at": null,
+          "confirmations_after_creation": 0,
+          "pinned": false,
+          "agreement_mode": null,
+          "body": "用户在松桥面馆吃饭，觉得汤太咸。",
+          "topics": [
+            "饮食"
+          ],
+          "entities": [
+            "松桥面馆"
+          ],
+          "attributes": [
+            {
+              "subject": "meal:m0072",
+              "key": "venue_name",
+              "value": "松桥面馆",
+              "polarity": "affirmed",
+              "evidence": "s007/124"
+            },
+            {
+              "subject": "meal:m0072",
+              "key": "user_reported_taste",
+              "value": "汤太咸",
+              "polarity": "affirmed",
+              "evidence": "s007/124"
+            }
+          ],
+          "importance": 0.4,
+          "trait_matches": {
+            "饮食细节": 1
+          },
+          "policy_version": "v0003"
+        }
+      }
+    ],
+    "evidence_refs": [
+      "s007/124"
+    ],
+    "export_keys": [
+      {
+        "object_kind": "memory",
+        "object_id": "m0072"
+      }
+    ]
+  },
+  "export_example": {
+    "job_id": "x-0001",
+    "role_id": "role-a",
+    "object_kind": "memory",
+    "object_id": "m0072",
+    "revision": 1,
+    "old_relative_path": null,
+    "new_relative_path": "长期记忆/P2_日常/常规/经历/m0072.md"
+  },
+  "trusted_context_example": {
+    "role_id": "role-a",
+    "session_id": "s007",
+    "turn_id": "s007/r000013",
+    "origin": "main"
+  },
+  "rpc_methods": {
+    "health": {
+      "in": [],
+      "out": [
+        "service",
+        "ready"
+      ]
+    },
+    "turn.append": {
+      "in": [
+        "op_id",
+        "user_event_ref",
+        "user_text",
+        "assistant_event_ref",
+        "assistant_text",
+        "completed_at"
+      ],
+      "out": [
+        "turn_ref",
+        "epoch",
+        "duplicate"
+      ]
+    },
+    "turn.prepare": {
+      "in": [
+        "user_event_ref",
+        "user_text",
+        "recent_public"
+      ],
+      "out": [
+        "profile_text",
+        "rule_topics",
+        "public_items",
+        "budget"
+      ]
+    },
+    "memory.query": {
+      "in": [
+        "user_event_ref",
+        "query"
+      ],
+      "out": [
+        "public_items",
+        "budget"
+      ]
+    },
+    "memory.action": {
+      "in": [
+        "op_id",
+        "action",
+        "user_event_ref",
+        "target_hint"
+      ],
+      "out": [
+        "state",
+        "epoch",
+        "question"
+      ]
+    },
+    "job.prepare": {
+      "in": [
+        "purpose"
+      ],
+      "out": [
+        "state",
+        "job"
+      ]
+    },
+    "job.complete": {
+      "in": [
+        "op_id",
+        "job_id",
+        "output"
+      ],
+      "out": [
+        "state",
+        "epoch"
+      ]
+    },
+    "session.transition": {
+      "in": [
+        "op_id",
+        "user_event_ref",
+        "intent",
+        "target_hint"
+      ],
+      "out": [
+        "state",
+        "remaining_turns"
+      ]
+    },
+    "recall.prepare": {
+      "in": [
+        "user_event_ref",
+        "query"
+      ],
+      "out": [
+        "job"
+      ]
+    },
+    "recall.complete": {
+      "in": [
+        "op_id",
+        "job_id",
+        "output"
+      ],
+      "out": [
+        "public_answer"
+      ]
+    },
+    "clarification.presented": {
+      "in": [
+        "op_id",
+        "question_ref",
+        "visible_event_ref"
+      ],
+      "out": [
+        "state",
+        "epoch"
+      ]
+    },
+    "maintenance.run": {
+      "in": [
+        "reason"
+      ],
+      "out": [
+        "moved",
+        "published",
+        "pressure_pending"
+      ]
+    }
+  }
+}

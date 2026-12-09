@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Longtemps · 记忆网可视化</title>
+<style>
+:root{
+  --paper:#FAF9F5;--card:#F3F1EA;--surface:#fff;--ink:#191918;--sub:#6B6962;--line:#E6E3D8;
+  --clay:#C96442;--clay-soft:#F7EAE3;--sage:#4A7C59;--sage-soft:#EEF5F0;--red:#B84A39;
+  --amber:#C58B2B;--amber-soft:#FDF6E3;--slate:#4B6B8A;--gray:#A8A49B;--warm-gray:#D9D5CA;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:13px/1.55 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.app{height:100%;display:grid;grid-template:"top" auto "filters" auto "stage" minmax(0,1fr) "dock" auto / 1fr}
+.top{grid-area:top;display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);background:rgba(250,249,245,.94);z-index:5}
+.brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+.brand h1{margin:0;font:600 16px/1.2 var(--serif);white-space:nowrap}
+.brand span{color:var(--sub);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats{margin-left:auto;display:flex;gap:5px;white-space:nowrap;min-width:0;overflow:auto;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stat{flex:none;padding:2px 7px;border:1px solid var(--line);border-radius:99px;color:var(--sub);font-size:10.5px;background:var(--surface)}
+.stat b{font:600 10.5px var(--mono);color:var(--ink);margin-right:3px}
+.stat.agreement{color:var(--sage);border-color:rgba(74,124,89,.3);background:var(--sage-soft)}
+.stat.agreement:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);margin-right:5px;vertical-align:1px}
+.stat.clickable{transition:.2s}
+.stat.clickable:hover{border-color:rgba(184,74,57,.45);color:var(--red);background:var(--clay-soft)}
+.stat.clickable b{color:var(--red)}
+.icon{width:27px;height:27px;flex:none;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--sub);padding:0;line-height:1}
+.icon:hover{border-color:var(--gray);color:var(--ink)}
+.filters{grid-area:filters;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--paper);z-index:4}
+.seg{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.seg button{border:0;background:transparent;border-radius:99px;padding:3px 10px;color:var(--sub);font-size:11.5px;white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(25,25,24,.08)}
+.seg button:disabled{opacity:.42;cursor:not-allowed}
+select{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 25px 4px 11px;font-size:11.5px;max-width:132px;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 13px) 55%,calc(100% - 9px) 55%;background-size:4px 4px;background-repeat:no-repeat}
+.check{display:inline-flex;align-items:center;gap:5px;color:var(--sub);font-size:11.5px;white-space:nowrap;cursor:pointer}
+.check input{appearance:none;width:25px;height:15px;border-radius:99px;background:var(--line);position:relative;margin:0;transition:.2s}
+.check input:after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(25,25,24,.18)}
+.check input:checked{background:var(--clay)}
+.check input:checked:after{left:12px}
+.stage{grid-area:stage;position:relative;min-height:0;overflow:hidden}
+#net{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+#net.dragging{cursor:grabbing}
+.cluster{font:italic 13px var(--serif);fill:var(--gray);text-anchor:middle;pointer-events:none}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--sub);padding:30px;pointer-events:none}
+.empty div{max-width:280px}.empty b{display:block;font:600 16px var(--serif);color:var(--ink);margin-bottom:6px}
+.fit{position:absolute;right:12px;top:12px;border:1px solid var(--line);background:rgba(255,255,255,.9);border-radius:99px;padding:4px 10px;font-size:11px;color:var(--sub)}
+.fit:hover{color:var(--ink);border-color:var(--gray)}
+.hint{position:absolute;left:14px;bottom:9px;color:var(--gray);font-size:10px;pointer-events:none}
+.dock{grid-area:dock;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(250,249,245,.96);z-index:6;max-height:50vh;overflow:auto}
+.replay{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.step{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:5px 6px;text-align:left;color:var(--sub);font-size:10.5px;line-height:1.35;transition:.25s}
+.step i{display:block;font:600 9px var(--mono);color:var(--gray);font-style:normal}
+.step span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step.on{background:var(--clay-soft);border-color:rgba(201,100,66,.5);color:var(--ink)}
+.step.done i{color:var(--clay)}
+.caption{display:flex;align-items:center;gap:8px;min-height:25px;margin-top:5px;color:var(--sub);font-size:11px}
+.caption p{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.textbtn{border:0;background:none;padding:2px 4px;color:var(--clay);font-size:11px;white-space:nowrap}
+.presets{display:flex;gap:6px;overflow:auto;scrollbar-width:none;padding:1px 0 7px}
+.presets::-webkit-scrollbar{display:none}
+.preset{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:3px 10px;color:var(--sub);font-size:11px;white-space:nowrap}
+.preset:hover{border-color:rgba(201,100,66,.55);color:var(--clay)}
+.ask{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:6px 6px 6px 13px;box-shadow:0 1px 2px rgba(25,25,24,.05),0 8px 22px rgba(25,25,24,.05)}
+.ask:focus-within{border-color:rgba(201,100,66,.55)}
+.ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:13px}
+.ask input::placeholder{color:var(--gray)}
+.send{border:0;background:var(--clay);color:#fff;border-radius:10px;padding:7px 14px;font-size:12px;transition:.2s}
+.send:hover{filter:brightness(.94)}.send:disabled{opacity:.5;cursor:wait}
+.inspector{grid-area:inspector;display:none}
+.inspector.open{display:block;position:fixed;left:0;right:0;bottom:0;max-height:64vh;overflow:auto;background:var(--surface);border-top:1px solid var(--line);border-radius:17px 17px 0 0;box-shadow:0 -12px 40px rgba(25,25,24,.09);z-index:20;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheetclose{float:right;border:0;background:var(--card);width:27px;height:27px;border-radius:50%;color:var(--sub)}
+.eyebrow{color:var(--sub);font-size:10.5px;letter-spacing:.08em}
+.inspector h2{font:600 19px/1.35 var(--serif);margin:5px 0 9px}
+.inspector h3{font:600 13px var(--serif);margin:18px 0 8px}
+.body{white-space:pre-wrap;color:#34332f;margin:0 0 12px}
+.badges,.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.badge,.chip{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:10.5px;color:var(--sub);background:var(--paper)}
+.badge.current{color:var(--sage);border-color:rgba(74,124,89,.35)}
+.badge.muted,.badge.revoked,.badge.red{color:var(--red);border-color:rgba(184,74,57,.35);background:var(--clay-soft)}
+.badge.green{color:var(--sage);border-color:rgba(74,124,89,.4);background:var(--sage-soft)}
+.badge.yellow{color:#94671C;border-color:rgba(197,139,43,.45);background:var(--amber-soft)}
+.badge.agreement{color:var(--sage);border-color:rgba(74,124,89,.35);background:var(--surface)}
+.badge.raw{color:var(--gray);background:var(--card)}
+.badge.superseded{color:var(--gray);text-decoration:line-through}
+dl{display:grid;grid-template-columns:86px 1fr;gap:5px 10px;margin:12px 0}
+dt{color:var(--sub)}dd{margin:0;min-width:0;overflow-wrap:anywhere}.mono{font-family:var(--mono);font-size:11.5px}
+.rel{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left}
+.rel:hover{color:var(--clay)}
+.rel small{color:var(--sub);width:42px;flex:none}.rel em{font-style:normal;color:var(--clay);font-size:11px;flex:none}.rel span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.intro{color:var(--sub);padding:8px 0 14px}.intro b{display:block;font:600 18px var(--serif);color:var(--ink);margin-bottom:8px}
+.pack{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.budget{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.budget b{font:600 12px var(--mono)}.budget span{color:var(--sub);font-size:10.5px}
+.bar{height:6px;border-radius:99px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--clay);border-radius:99px;transition:width .7s ease}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 9px;margin-top:7px}
+.note header{display:flex;gap:6px;align-items:baseline}.note b{font:600 12px var(--serif);flex:1}
+.note code{font:10px var(--mono);color:var(--sub)}.note p{margin:4px 0 0;color:var(--sub);font-size:11px;white-space:pre-wrap}
+.via{font-size:9.5px;color:var(--clay);white-space:nowrap}
+.mini{display:flex;gap:6px;overflow:auto;scrollbar-width:none;margin-top:7px}
+.mini .note{flex:0 0 150px;margin:0;padding:6px 8px}.mini .note p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.regressions{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.regressions h3{margin-top:0}
+.reg-list{display:grid;gap:8px}
+.reg-card{border:1px solid var(--line);border-radius:11px;background:var(--paper);padding:10px}
+.reg-head{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.reg-head code{font:9.5px var(--mono);color:var(--gray);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg-status{flex:none;border:1px solid var(--line);border-radius:99px;padding:1px 7px;font-size:10px;background:var(--surface)}
+.reg-status.active{color:var(--red);border-color:rgba(184,74,57,.38);background:var(--clay-soft)}
+.reg-status.retracted{color:var(--sub);background:var(--card)}
+.reg-reason{margin:0 0 7px;color:#34332f;font-size:11.5px}
+.reg-query{margin:0;padding:7px 8px;border-left:2px solid var(--line);color:var(--sub);font-size:11px;white-space:pre-wrap}
+.reg-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px;color:var(--gray);font-size:10px}
+.reg-forbidden{margin-top:8px}
+.reg-forbidden small{display:block;color:var(--sub);font-size:10px;margin-bottom:5px}
+.reg-links{display:flex;flex-wrap:wrap;gap:5px}
+.reg-link{border:1px solid rgba(184,74,57,.32);background:var(--surface);color:var(--red);border-radius:99px;padding:2px 8px;font-size:10.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reg-link:hover{background:var(--clay-soft);border-color:rgba(184,74,57,.55)}
+.legend{position:fixed;right:12px;top:48px;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(25,25,24,.1);padding:14px;z-index:40}
+.legend h3{margin:0 0 8px;font:600 15px var(--serif)}.legend h4{margin:14px 0 6px;font-size:11px;color:var(--sub);font-weight:500}
+.lg{display:grid;grid-template-columns:34px 72px 1fr;gap:7px;align-items:baseline;padding:5px 0;border-top:1px solid var(--line);font-size:11px}
+.lg i{height:0;border-top:1.5px solid var(--gray);position:relative}.lg i:after{content:"";position:absolute;right:0;top:-3px;border-left:5px solid var(--gray);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.lg code{font:9px var(--mono);color:var(--gray);display:block}.lg span{color:var(--sub)}
+.forms{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;font-size:11px;color:var(--sub)}
+.forms span{display:flex;align-items:center;min-width:0}
+.forms i{display:inline-block;width:11px;height:11px;flex:none;border:1.3px solid var(--ink);border-radius:50%;vertical-align:-1px;margin-right:7px;background:#fff}
+.forms .green{border-color:var(--sage);background:var(--sage-soft)}
+.forms .yellow{border-style:dashed;border-color:var(--amber);background:var(--amber-soft)}
+.forms .red{border-style:dashed;border-color:var(--red);background:var(--clay-soft)}
+.forms .agr{border-color:var(--sage);background:var(--sage-soft);box-shadow:0 0 0 2px var(--surface),0 0 0 3.3px var(--sage)}
+.forms .raw{width:8px;height:8px;margin-left:2px;margin-right:8px;border:0;background:rgba(168,164,155,.55)}
+.forms .a{border-style:dashed;border-color:var(--gray)}.forms .m{border-color:var(--red);background:var(--clay-soft)}.forms .s{border-color:var(--gray);background:var(--card)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:7px 14px;font-size:11.5px;opacity:0;pointer-events:none;transition:.3s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.edge{transition:opacity .35s}.edge line.v{stroke:#CFCBC0;stroke-width:1.1;transition:all .35s;marker-end:url(#arr)}
+.edge line.hitline{stroke:transparent;stroke-width:13;pointer-events:stroke}
+.edge .elabel{font:10px var(--sans);fill:var(--sub);text-anchor:middle;opacity:0;paint-order:stroke;stroke:var(--paper);stroke-width:4px;pointer-events:none;transition:opacity .25s}
+.edge .wall{font:600 12px var(--sans);fill:var(--red);text-anchor:middle;opacity:0;pointer-events:none}
+.edge:hover .elabel,.edge.hl .elabel{opacity:1}
+.edge.blocked line.v{stroke:var(--red);stroke-dasharray:5 4;marker-end:url(#arrR)}.edge.blocked .wall{opacity:1}
+.edge.shadow line.v{stroke:var(--gray);stroke-dasharray:3 4}
+.edge.ehit line.v{stroke:var(--clay);stroke-width:2;marker-end:url(#arrO)}
+.edge.eexpand line.v{stroke:var(--sage);stroke-width:2;marker-end:url(#arrG)}
+.edge.eblock line.v{stroke:var(--red);stroke-width:2;marker-end:url(#arrR)}
+.edge.dim{opacity:.16}
+.node{cursor:pointer;transition:opacity .35s}.node .halo{fill:transparent;stroke:transparent;stroke-width:1.5;transition:all .35s}
+.node .iso{fill:none;stroke:transparent;stroke-width:1.5;stroke-dasharray:3 3;transition:all .35s}
+.node .core{fill:#fff;stroke:var(--ink);stroke-width:1.2;transition:all .3s}
+.node .label{font:11px var(--sans);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
+.node .glyph{font:600 8px var(--sans);fill:var(--red);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node.archived{opacity:.72}.node.archived .core{fill:var(--paper);stroke:var(--gray);stroke-dasharray:3 3}
+.node.superseded .core{fill:var(--card);stroke:var(--gray);stroke-dasharray:2 3}.node.superseded .label{text-decoration:line-through;fill:var(--gray)}
+.node.other .core{stroke:var(--slate)}.node.other .label{fill:var(--slate)}
+.node.card-green .core{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.6}
+.node.card-yellow .core{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6;stroke-dasharray:3 2}
+.node.card-red .core{fill:#F7EAE3;stroke:var(--red);stroke-width:1.6;stroke-dasharray:2 2}
+.node.card-yellow .glyph{fill:var(--amber)}.node.card-red .glyph{fill:var(--red)}
+.node.hit .halo{fill:rgba(201,100,66,.16);stroke:var(--clay);animation:glow 1.6s ease-in-out 2}
+.node.expand .halo{fill:rgba(74,124,89,.14);stroke:var(--sage);animation:glow 1.6s ease-in-out 2}
+.node.blocked .halo{fill:rgba(184,74,57,.1);stroke:var(--red);stroke-dasharray:4 3}
+.node.cross .iso{stroke:var(--slate)}.node.cross .core{stroke:var(--slate)}
+.node.sup .halo{fill:rgba(168,164,155,.13);stroke:var(--gray);stroke-dasharray:2 3}.node.sup .core{stroke:var(--gray);fill:var(--card)}
+.node.picked .core{stroke-width:2.5}.node.dropped{opacity:.42}.node.sel .iso{stroke:var(--ink);stroke-dasharray:none}.node.dim{opacity:.2}
+.node.stack:not(.card-green):not(.card-yellow):not(.card-red) .core{fill:var(--clay-soft);stroke:var(--clay);stroke-width:1.6}
+.node .stack-ring{fill:none;stroke:rgba(201,100,66,.35);stroke-width:1.1;pointer-events:none}
+.node .agr-ring{fill:none;stroke:var(--sage);stroke-width:1.2;pointer-events:none}
+.node .agr-ring.amber{stroke:var(--amber)}
+.node .stack-pill{fill:var(--clay);stroke:var(--paper);stroke-width:1.2;pointer-events:none}
+.node .stack-num{font:600 8.5px var(--mono);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node.raw .core{fill:var(--warm-gray);fill-opacity:.62;stroke:var(--gray);stroke-opacity:.72;stroke-width:1}
+.node.raw .label{font-size:9.5px;fill:var(--gray);stroke-width:2.5px}
+.node.raw.sel,.node.raw.hit,.node.raw.expand,.node.raw.picked{opacity:1}
+.chunks-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.chunks-head h3{margin:0}
+.chunks-list{border:1px solid var(--line);border-radius:10px;background:var(--paper);max-height:240px;overflow:auto}
+.chunk-item{border-top:1px solid var(--line);padding:7px 9px;cursor:pointer}
+.chunk-item:first-child{border-top:0}
+.chunk-item:hover{background:rgba(201,100,66,.06)}
+.chunk-item.focus{background:var(--clay-soft)}
+.chunk-top{display:flex;align-items:baseline;gap:6px;font-size:11.5px}
+.chunk-top code{font:600 10px var(--mono);color:var(--clay);flex:none}
+.chunk-top span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.chunk-body{margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px;color:#34332f;white-space:pre-wrap;display:none}
+.chunk-item.open .chunk-body{display:block}
+@keyframes glow{50%{stroke-width:4;fill-opacity:.55}}
+@media(max-width:560px){
+  .top{flex-wrap:wrap;padding:7px 10px;gap:6px}.filters{padding:7px 10px;gap:6px}
+  .brand{flex:1}.brand h1{font-size:14px}.brand span{font-size:10px}
+  .stats{order:3;width:100%;margin-left:0;padding-bottom:1px}
+  .seg button{padding:3px 8px;font-size:11px}
+}
+@media(min-width:960px){
+  .app{grid-template:"top top" auto "filters inspector" auto "stage inspector" minmax(0,1fr) "dock inspector" auto / minmax(0,1fr) 380px}
+  .inspector{display:block;grid-area:inspector;overflow:auto;border-left:1px solid var(--line);background:var(--surface);padding:20px 18px}
+  .inspector.open{position:static;max-height:none;border:0;border-radius:0;box-shadow:none;padding:20px 18px}
+  .sheetclose{display:none}.dock{padding:10px 18px 16px;max-height:none}.top{padding:10px 18px}.filters{padding:9px 18px}
+  .ask{max-width:820px;margin:0 auto}.presets,.replay{max-width:820px;margin-left:auto;margin-right:auto}.replay{margin-bottom:9px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Longtemps · 记忆网</h1><span id="roleName">正在读取记忆…</span></div>
+    <div class="stats" id="stats"></div>
+    <button class="icon" id="refresh" title="刷新只读快照" aria-label="刷新">↻</button>
+    <button class="icon" id="legendBtn" title="图例" aria-label="图例">?</button>
+  </header>
+  <nav class="filters">
+    <div class="seg" id="sources"></div>
+    <select id="project" aria-label="项目视角"></select>
+    <select id="userSelect" aria-label="用户视角" hidden></select>
+    <label class="check"><input type="checkbox" id="showArchive">显示归档</label>
+    <label class="check"><input type="checkbox" id="showMuted">显示静音与旧版</label>
+    <label class="check" id="showRawWrap" hidden><input type="checkbox" id="showRaw"><span id="showRawText">显示原始对话索引</span></label>
+    <label class="check" id="foldChunksWrap" hidden><input type="checkbox" id="foldChunks" checked><span id="foldChunksText">折叠长文段落</span></label>
+  </nav>
+  <main class="stage">
+    <svg id="net" aria-label="记忆网画布">
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#CFCBC0"/></marker>
+        <marker id="arrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C96442"/></marker>
+        <marker id="arrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#4A7C59"/></marker>
+        <marker id="arrR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#B84A39"/></marker>
+      </defs>
+      <g id="viewport"></g>
+    </svg>
+    <div class="empty" id="empty" hidden><div><b>这里暂时没有记忆</b><span id="emptyText">换一个数据源或项目视角试试。</span></div></div>
+    <button class="fit" id="fit">居中适配</button>
+    <div class="hint">拖拽节点 · 拖动画布 · 滚轮缩放</div>
+  </main>
+  <section class="dock">
+    <div class="replay" id="replay" hidden></div>
+    <div class="presets" id="presets"></div>
+    <form class="ask" id="ask">
+      <input id="query" autocomplete="off" placeholder="输入一句提问，观察这段记忆是怎么被想起来的？">
+      <button class="send" id="send">点火</button>
+    </form>
+  </section>
+  <aside class="inspector" id="inspector"><div id="detail"></div><div id="pack"></div></aside>
+</div>
+<div class="legend" id="legend" hidden></div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const svg = $('net'), viewport = $('viewport');
+const state = {
+  meta: {}, graph: null, source: 'demo', roleId: '', userId: '', project: '',
+  nodes: [], edges: [], pos: new Map(), sel: null, focusChunkId: null,
+  trace: null, step: -1, foldChunks: true, foldMap: new Map(), childrenMap: new Map(),
+  timer: 0, toastTimer: 0, view: { x: 0, y: 0, k: 1 }, firstFit: true,
+  sim: null, alpha: 0, anim: 0, layers: {}, clusters: [], request: 0,
+  showArchive: true, showMuted: true, showRaw: false, regressionsOpen: false
+};
+const narrow = () => matchMedia('(max-width:959px)').matches;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const idOf = v => v && typeof v === 'object' ? (v.id ?? v.node_id ?? v.key) : v;
+const list = v => Array.isArray(v) ? v : [];
+const ids = v => list(v).map(idOf).filter(v => v != null).map(String);
+const norm = v => String(v ?? '').toLowerCase();
+const attr = (node, name, value) => node.setAttribute(name, value);
+const make = (tag, attrs = {}, text) => {
+  const node = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => attr(node, k, v));
+  if (text != null) node.textContent = text;
+  return node;
+};
+const statusOf = n => norm(n.status ?? n.state ?? n.lifecycle);
+const archived = n => !!n.archived || norm(n.zone) === 'archive' || ['archived', 'archive'].includes(statusOf(n));
+const muted = n => !!n.muted || ['muted', 'revoked'].includes(statusOf(n));
+const superseded = n => !!n.superseded || ['superseded', 'replaced', 'old'].includes(statusOf(n));
+const rawNode = n => n.is_raw_index === true || ['utter', 'reply'].includes(norm(n.layer));
+const agreementNode = n => norm(n.kind) === 'agreement' && !superseded(n);
+const hiddenNode = n => (!state.showRaw && rawNode(n)) || (!state.showArchive && archived(n)) || (!state.showMuted && (muted(n) || superseded(n)));
+const edgeVis = e => norm(e.vis ?? e.visibility ?? e.state);
+const projectId = n => String(n.project_id ?? n.project ?? n.projectId ?? '');
+const titleOf = n => n.title ?? n.label ?? n.name ?? n.summary ?? n.body ?? n.id;
+const bodyOf = n => n.body ?? n.content ?? n.text ?? n.full_text ?? n.summary ?? '';
+const edgeName = e => e.label ?? e.type ?? e.relation ?? e.kind ?? '关联';
+const cardState = n => {
+  if (rawNode(n)) return '';
+  const color = norm(n.color_state), gray = norm(n.graylist_state);
+  if (color === 'red' || muted(n) || statusOf(n) === 'revoked' || n.in_active_regression === true) return 'red';
+  if (color === 'yellow' || (!color && gray === 'yellow')) return 'yellow';
+  if (color === 'green' || (!color && gray === 'green')) return 'green';
+  return '';
+};
+const fmtTime = v => v ? String(v).replace('T', ' ').replace(/\.\d+$/, '').slice(0, 16) : '';
+const engineOf = () => state.graph?.engine_version ?? state.graph?.engine?.version ?? state.meta.engine_version ?? state.meta.engine?.version ?? '';
+const rawCount = () => {
+  const n = state.graph?.stats?.raw_fragments;
+  return typeof n === 'number' ? n : state.nodes.filter(rawNode).length;
+};
+
+async function api(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(`请求失败（${res.status}）`);
+  return res.json();
+}
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function sourceUsable(s) {
+  return !!s && s.available !== false && !s.disabled;
+}
+function normalizeSources() {
+  let sources = list(state.meta.sources).map(s => ({ ...s }));
+  if (!sources.length) sources = [{ id: 'demo', name: '演示' }, { id: 'real', name: '真实' }];
+  const real = state.meta.real;
+  let realSource = sources.find(s => String(idOf(s)) === 'real');
+  if (!realSource && real && real !== false) {
+    realSource = { id: 'real', name: real.name ?? '真实' };
+    sources.push(realSource);
+  }
+  if (realSource) {
+    if (real === false) realSource.available = false;
+    else if (real && typeof real === 'object') {
+      if (real.available === false || real.disabled) realSource.available = false;
+      else if (real.available === true) realSource.available = true;
+    } else if (real === true) realSource.available = true;
+  }
+  state.meta.sources = sources;
+  return sources;
+}
+function initialSource() {
+  const sources = normalizeSources();
+  const real = sources.find(s => String(idOf(s)) === 'real');
+  if (sourceUsable(real)) return 'real';
+  const demo = sources.find(s => String(idOf(s)) === 'demo');
+  if (sourceUsable(demo)) return 'demo';
+  return String(idOf(sources.find(sourceUsable)) ?? 'demo');
+}
+function renderSources() {
+  const sources = normalizeSources();
+  $('sources').replaceChildren(...sources.map(s => {
+    const id = String(idOf(s));
+    const b = document.createElement('button');
+    b.textContent = s.name ?? s.label ?? (id === 'demo' ? '演示' : id === 'real' ? '真实' : id);
+    b.disabled = !sourceUsable(s);
+    b.className = id === state.source ? 'on' : '';
+    b.setAttribute('aria-pressed', id === state.source ? 'true' : 'false');
+    b.onclick = () => switchSource(id);
+    return b;
+  }));
+}
+function renderProjects() {
+  const projects = list(state.graph?.projects).map(p => ({
+    id: String(idOf(p)), name: p.name ?? p.title ?? p.label ?? idOf(p)
+  })).filter(p => p.id);
+  const select = $('project');
+  if (state.project && !projects.some(p => p.id === state.project)) state.project = '';
+  select.replaceChildren(new Option('全部项目', ''), ...projects.map(p => new Option(p.name, p.id)));
+  select.value = state.project;
+  state.projectNames = Object.fromEntries(projects.map(p => [p.id, p.name]));
+}
+function renderUsers() {
+  const select = $('userSelect');
+  const users = list(state.graph?.users).map(u => ({
+    id: String(idOf(u)), count: u.count ?? 0
+  })).filter(u => u.id);
+  if (state.source !== 'real' || users.length <= 1) {
+    select.hidden = true;
+    return;
+  }
+  select.hidden = false;
+  select.replaceChildren(...users.map(u => new Option(`用户：${u.id} (${u.count})`, u.id)));
+  if (state.userId && users.some(u => u.id === state.userId)) select.value = state.userId;
+}
+function renderRawToggle() {
+  const count = rawCount();
+  $('showRawWrap').hidden = count <= 0;
+  $('showRawText').textContent = count > 0 ? `显示原始对话索引 (${count})` : '显示原始对话索引';
+  $('showRaw').checked = state.showRaw;
+}
+function renderStats() {
+  const st = state.graph?.stats ?? {};
+  const picks = [];
+  const core = typeof st.core_memories === 'number' ? st.core_memories : state.nodes.filter(n => !rawNode(n)).length;
+  picks.push([core, '核心记忆']);
+  const edges = typeof state.visibleEdgesCount === 'number' ? state.visibleEdgesCount : (st.edges_total ?? 0);
+  picks.push([edges, '连线']);
+  const nodes = picks.map(([val, label]) => {
+    const s = document.createElement('span');
+    s.className = 'stat';
+    s.innerHTML = `<b>${esc(val)}</b>${esc(label)}`;
+    return s;
+  });
+  if (typeof st.agreements === 'number' && st.agreements > 0) {
+    const s = document.createElement('span');
+    s.className = 'stat agreement';
+    s.textContent = `长期约定 ${st.agreements}`;
+    nodes.push(s);
+  }
+  if (typeof st.regressions_total === 'number' && st.regressions_total > 0) {
+    const b = document.createElement('button');
+    b.className = 'stat clickable';
+    b.innerHTML = `<b>${esc(st.regressions_total)}</b>纠错`;
+    b.title = `生效中 ${esc(st.regressions_active ?? 0)} · 已撤销 ${esc(st.regressions_retracted ?? 0)}`;
+    b.onclick = openRegressions;
+    nodes.push(b);
+  }
+  $('stats').replaceChildren(...nodes);
+}
+function renderPresets() {
+  $('presets').replaceChildren(...list(state.meta.presets).map(p => {
+    const b = document.createElement('button');
+    b.className = 'preset';
+    b.textContent = typeof p === 'string' ? p : (p.label ?? p.title ?? p.query);
+    b.onclick = () => runPreset(p);
+    return b;
+  }));
+}
+function renderRole() {
+  const g = state.graph ?? {};
+  const role = g.role_name ?? g.role?.name ?? state.meta.role_name ?? state.meta.role?.name ?? '记忆只读快照';
+  const engine = engineOf();
+  $('roleName').textContent = engine ? `${role} · ${engine}` : role;
+  $('roleName').title = $('roleName').textContent;
+}
+
+async function loadGraph(refresh = 0) {
+  const ticket = ++state.request;
+  try {
+    const params = { source: state.source, role: state.roleId, refresh };
+    if (state.source === 'real' && state.userId) params.user = state.userId;
+    const q = new URLSearchParams(params);
+    const g = await api(`/api/graph?${q}`);
+    if (ticket !== state.request) return;
+    state.graph = g;
+    state.emptyNotice = g.empty_notice || '';
+    state.roleId = g.role_id ?? state.roleId;
+    state.userId = state.source === 'real' ? (g.user_id ?? state.userId) : '';
+    state.nodes = list(g.nodes).map(n => ({ ...n, _id: String(idOf(n)) }));
+    state.edges = list(g.edges).map(e => ({
+      ...e, _id: String(idOf(e)), _s: String(e.source ?? e.from ?? e.src), _t: String(e.target ?? e.to ?? e.dst)
+    })).filter(e => e._id && e._s && e._t);
+    renderRole();
+    const totalChunks = state.nodes.filter(n => n.parent_id).length;
+    $('foldChunksWrap').hidden = totalChunks === 0;
+    $('foldChunksText').textContent = totalChunks ? `折叠长文段落 (${totalChunks})` : '折叠长文段落';
+    renderProjects(); renderUsers(); renderRawToggle(); renderGraph(); renderStats(); renderInspector();
+  } catch (err) {
+    console.error(err);
+    state.graph = { nodes: [], edges: [], projects: [], regressions: [], stats: {} };
+    state.nodes = []; state.edges = [];
+    renderRole(); renderProjects(); renderUsers(); renderRawToggle(); renderStats(); renderGraph();
+    toast('读取记忆失败，请稍后重试');
+  }
+}
+async function switchSource(source) {
+  if (source === state.source) return;
+  state.source = source; state.project = ''; state.userId = ''; state.sel = null; state.firstFit = true;
+  state.showRaw = false; state.regressionsOpen = false;
+  clearTrace(); renderSources(); renderRawToggle(); renderInspector();
+  await loadGraph();
+}
+function normalizeGraph() {
+  const byId = new Map(state.nodes.map(n => [n._id, n]));
+  const childrenMap = new Map();
+  const foldMap = new Map();
+  state.nodes.forEach(n => {
+    if (n.parent_id && byId.has(String(n.parent_id))) {
+      const pid = String(n.parent_id);
+      if (!childrenMap.has(pid)) childrenMap.set(pid, []);
+      childrenMap.get(pid).push(n);
+      if (state.foldChunks) foldMap.set(n._id, pid);
+    }
+  });
+  childrenMap.forEach(arr => arr.sort((a, b) => (a.chunk_index ?? 9999) - (b.chunk_index ?? 9999)));
+  state.childrenMap = childrenMap;
+  state.foldMap = foldMap;
+
+  const nodes = state.nodes.filter(n => !hiddenNode(n) && !foldMap.has(n._id));
+  const visible = new Set(nodes.map(n => n._id));
+  const seenEdge = new Set();
+  const edges = [];
+  state.edges.forEach(e => {
+    if ((edgeVis(e) === 'disabled' && !state.showMuted) || (edgeVis(e) === 'shadow' && !state.showArchive)) return;
+    const s = foldMap.get(e._s) ?? e._s;
+    const t = foldMap.get(e._t) ?? e._t;
+    if (s === t || !visible.has(s) || !visible.has(t)) return;
+    const key = `${s}|${t}|${e.code ?? e.label ?? ''}`;
+    if (seenEdge.has(key)) return;
+    seenEdge.add(key);
+    edges.push(s === e._s && t === e._t ? e : { ...e, _s: s, _t: t });
+  });
+  return { nodes, edges };
+}
+const resolveVisibleId = id => {
+  const sid = String(id);
+  return state.foldMap?.get(sid) ?? sid;
+};
+
+function renderGraph() {
+  const { nodes, edges } = normalizeGraph();
+  state.visible = nodes;
+  state.visibleEdgesCount = edges.length;
+  if (state.sel && state.foldMap.has(state.sel)) state.sel = state.foldMap.get(state.sel);
+  if (state.sel && !nodes.some(n => n._id === state.sel)) state.sel = null;
+  viewport.replaceChildren();
+  state.layers = { edges: make('g'), nodes: make('g'), labels: make('g') };
+  viewport.append(state.layers.edges, state.layers.nodes, state.layers.labels);
+  state.edgeEls = new Map(); state.nodeEls = new Map();
+  edges.forEach(e => {
+    const g = make('g', { class: `edge${edgeVis(e) === 'disabled' ? ' blocked' : ''}${edgeVis(e) === 'shadow' ? ' shadow' : ''}` });
+    const line = make('line', { class: 'v' }), hit = make('line', { class: 'hitline' });
+    const label = make('text', { class: 'elabel' }, edgeName(e));
+    const wall = make('text', { class: 'wall' }, '×');
+    g.append(line, hit, label, wall);
+    state.layers.edges.append(g);
+    state.edgeEls.set(e._id, { g, line, hit, label, wall, e });
+  });
+  nodes.forEach(n => {
+    const isRaw = rawNode(n);
+    const foldedKids = state.foldChunks ? (state.childrenMap.get(n._id)?.length || 0) : 0;
+    const card = cardState(n);
+    const g = make('g', { class: 'node' });
+    const cls = [isRaw && 'raw', archived(n) && 'archived', muted(n) && 'muted', superseded(n) && 'superseded',
+      card && `card-${card}`, foldedKids > 0 && 'stack',
+      state.project && projectId(n) !== state.project && 'other'].filter(Boolean).join(' ');
+    if (cls) g.setAttribute('class', `node ${cls}`);
+    const rCore = isRaw ? 5.5 : foldedKids > 0 ? 13 : Math.max(7.5, Math.min(12.5, 7.5 + ((+n.score || 70) - 45) / 11));
+    const baseTitle = String(titleOf(n) ?? '');
+    const limit = isRaw ? 8 : 10;
+    const shortLbl = baseTitle.length > limit ? baseTitle.slice(0, limit - 1) + '…' : baseTitle;
+    const outer = foldedKids > 0 ? rCore + 9.5 : rCore + 6;
+    if (foldedKids > 0) g.append(make('circle', { class: 'stack-ring', r: rCore + 6.4 }));
+    if (agreementNode(n)) g.append(make('circle', { class: `agr-ring${card === 'yellow' ? ' amber' : ''}`, r: rCore + 3.2 }));
+    g.append(make('circle', { class: 'iso', r: outer }), make('circle', { class: 'halo', r: outer }),
+      make('circle', { class: 'core', r: rCore }), make('text', { class: 'label', y: rCore + (isRaw ? 12 : 15) }, shortLbl));
+    if (foldedKids > 0) {
+      g.append(make('circle', { class: 'stack-pill', cx: rCore * 0.85, cy: -rCore * 0.85, r: 8.5 }));
+      g.append(make('text', { class: 'stack-num', x: rCore * 0.85, y: -rCore * 0.85 }, String(foldedKids)));
+    }
+    if (!isRaw) {
+      if (card === 'red') g.append(make('text', { class: 'glyph' }, '×'));
+      else if (card === 'yellow') g.append(make('text', { class: 'glyph' }, '?'));
+      else if (superseded(n)) g.append(make('text', { class: 'glyph' }, '↺'));
+    }
+    g.addEventListener('pointerdown', ev => nodeDown(ev, n));
+    state.layers.nodes.append(g);
+    state.nodeEls.set(n._id, { g, n });
+  });
+  setupLayout(nodes);
+  $('empty').hidden = nodes.length > 0;
+  $('emptyText').textContent = !nodes.length && rawCount() > 0 && !state.showRaw
+    ? '当前只有原始对话索引，打开上方开关即可查看。'
+    : '换一个数据源或项目视角试试。';
+  renderRawToggle();
+  renderStats();
+  paintHighlights(); renderInspector();
+}
+
+function setupLayout(nodes) {
+  const groups = new Map();
+  nodes.forEach(n => { const p = projectId(n); if (!groups.has(p)) groups.set(p, []); groups.get(p).push(n); });
+  const keys = [...groups.keys()], cols = Math.ceil(Math.sqrt(keys.length)), gap = 420;
+  state.clusters = keys.map((p, i) => {
+    const count = groups.get(p).length, r = 46 + Math.sqrt(count) * 28;
+    const c = { p, r, x: ((i % cols) - (cols - 1) / 2) * gap, y: (Math.floor(i / cols) - (Math.ceil(keys.length / cols) - 1) / 2) * gap };
+    c.el = make('text', { class: 'cluster' }, state.projectNames?.[p] ?? p);
+    state.layers.labels.append(c.el);
+    return c;
+  });
+  const centers = Object.fromEntries(state.clusters.map(c => [c.p, c]));
+  const fallbackCenter = state.clusters[0] || { x: 0, y: 0, r: 60 };
+  nodes.forEach((n, i) => {
+    const c = centers[projectId(n)] || fallbackCenter;
+    let p = state.pos.get(n._id);
+    if (!p) {
+      const a = i * 2.399, r = 24 + Math.sqrt(i + 1) * 18;
+      p = { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r, vx: 0, vy: 0 };
+      state.pos.set(n._id, p);
+    }
+    p.n = n; p.c = c; p.fx = p.fy = null;
+  });
+  [...state.pos.values()].forEach(p => { if (!nodes.includes(p.n)) p.n = null; });
+  state.links = [...state.edgeEls.values()].map(x => ({ a: state.pos.get(x.e._s), b: state.pos.get(x.e._t) })).filter(l => l.a && l.b);
+  state.alpha = 1;
+  cancelAnimationFrame(state.sim);
+  for (let w = 0; w < 75; w++) { simulate(); state.alpha *= .975; }
+  draw();
+  if (state.firstFit) { state.firstFit = false; fit(); }
+  kickSim();
+}
+function kickSim() {
+  cancelAnimationFrame(state.sim);
+  const tick = () => {
+    if (state.alpha > .005) { simulate(); draw(); state.alpha *= .965; state.sim = requestAnimationFrame(tick); }
+  };
+  tick();
+}
+function simulate() {
+  const ps = state.visible.map(n => state.pos.get(n._id)), a = state.alpha;
+  for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+    const p = ps[i], q = ps[j]; let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01;
+    const f = Math.min(1200, 9600 / (d * d)) * a;
+    dx /= d; dy /= d; p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+    const pr = rawNode(p.n), qr = rawNode(q.n);
+    const min = pr && qr ? 40 : pr || qr ? 60 : 88;
+    if (d < min) { const push = (min - d) * .28; p.vx -= dx * push; p.vy -= dy * push; q.vx += dx * push; q.vy += dy * push; }
+  }
+  state.links.forEach(l => {
+    const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1;
+    const rest = rawNode(l.a.n) || rawNode(l.b.n) ? 92 : 125, f = (d - rest) * .012 * a;
+    l.a.vx += dx / d * f; l.a.vy += dy / d * f; l.b.vx -= dx / d * f; l.b.vy -= dy / d * f;
+  });
+  ps.forEach(p => {
+    p.vx += (p.c.x - p.x) * .018 * a; p.vy += (p.c.y - p.y) * .018 * a;
+    p.vx *= .86; p.vy *= .86;
+    p.x = p.fx ?? p.x + p.vx; p.y = p.fy ?? p.y + p.vy;
+  });
+}
+function draw() {
+  state.nodeEls.forEach(({ g, n }) => { const p = state.pos.get(n._id); attr(g, 'transform', `translate(${p.x},${p.y})`); });
+  state.edgeEls.forEach(({ e, line, hit, label, wall }) => {
+    const a = state.pos.get(e._s), b = state.pos.get(e._t), dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1;
+    const end = rawNode(b.n) ? 7 : 11, x2 = b.x - dx / d * end, y2 = b.y - dy / d * end, mx = (a.x + x2) / 2, my = (a.y + y2) / 2;
+    [line, hit].forEach(l => { attr(l, 'x1', a.x); attr(l, 'y1', a.y); attr(l, 'x2', x2); attr(l, 'y2', y2); });
+    attr(label, 'x', mx); attr(label, 'y', my - 5); attr(wall, 'x', mx); attr(wall, 'y', my + 4);
+  });
+  state.clusters.forEach(c => { attr(c.el, 'x', c.x); attr(c.el, 'y', c.y - c.r); });
+}
+function applyView(v) { state.view = v; attr(viewport, 'transform', `translate(${v.x},${v.y}) scale(${v.k})`); }
+function animateView(to, ms = 420) {
+  cancelAnimationFrame(state.anim);
+  const from = { ...state.view }, t0 = performance.now();
+  const run = now => {
+    const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3);
+    applyView({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, k: from.k + (to.k - from.k) * e });
+    if (t < 1) state.anim = requestAnimationFrame(run);
+  };
+  state.anim = requestAnimationFrame(run);
+}
+function fit() {
+  const ps = state.visible.map(n => state.pos.get(n._id)).filter(Boolean);
+  if (!ps.length) return;
+  const xs = ps.map(p => p.x), ys = ps.map(p => p.y), pad = 70;
+  const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad, minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+  const w = svg.clientWidth || 1, h = svg.clientHeight || 1, k = Math.max(.25, Math.min(1.5, Math.min(w / (maxX - minX), h / (maxY - minY))));
+  animateView({ x: w / 2 - (minX + maxX) / 2 * k, y: h / 2 - (minY + maxY) / 2 * k, k });
+}
+function focusNode(id) {
+  const p = state.pos.get(id); if (!p) return;
+  const k = Math.max(1.15, Math.min(2, state.view.k));
+  animateView({ x: svg.clientWidth / 2 - p.x * k, y: svg.clientHeight / 2 - p.y * k, k });
+}
+function world(ev) {
+  const r = svg.getBoundingClientRect();
+  return { x: (ev.clientX - r.left - state.view.x) / state.view.k, y: (ev.clientY - r.top - state.view.y) / state.view.k };
+}
+let drag = null;
+function nodeDown(ev, n) {
+  ev.stopPropagation(); ev.preventDefault();
+  const p = state.pos.get(n._id), w = world(ev);
+  drag = { type: 'node', n, p, dx: p.x - w.x, dy: p.y - w.y, x: ev.clientX, y: ev.clientY, moved: false };
+  svg.setPointerCapture(ev.pointerId); svg.classList.add('dragging');
+}
+svg.addEventListener('pointerdown', ev => {
+  drag = { type: 'pan', x: ev.clientX, y: ev.clientY, vx: state.view.x, vy: state.view.y };
+  svg.setPointerCapture(ev.pointerId); svg.classList.add('dragging');
+});
+svg.addEventListener('pointermove', ev => {
+  if (!drag) return;
+  if (drag.type === 'node') {
+    const w = world(ev); drag.p.fx = w.x + drag.dx; drag.p.fy = w.y + drag.dy;
+    const cold = state.alpha <= .006;
+    state.alpha = Math.max(state.alpha, .25);
+    if (cold) kickSim();
+    if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 4) drag.moved = true;
+  } else applyView({ ...state.view, x: drag.vx + ev.clientX - drag.x, y: drag.vy + ev.clientY - drag.y });
+});
+const pointerEnd = ev => {
+  if (!drag) return;
+  if (drag.type === 'node') { drag.p.fx = drag.p.fy = null; if (!drag.moved) selectNode(drag.n._id); }
+  drag = null; svg.classList.remove('dragging');
+  try { svg.releasePointerCapture(ev.pointerId); } catch (_) {}
+};
+svg.addEventListener('pointerup', pointerEnd); svg.addEventListener('pointercancel', pointerEnd);
+svg.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const r = svg.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+  const k = Math.max(.2, Math.min(3, state.view.k * Math.exp(-ev.deltaY * .0015))), q = k / state.view.k;
+  applyView({ k, x: px - (px - state.view.x) * q, y: py - (py - state.view.y) * q });
+}, { passive: false });
+
+function clearHighlights() {
+  state.nodeEls.forEach(({ g }) => g.classList.remove('hit', 'expand', 'blocked', 'cross', 'sup', 'picked', 'dropped', 'dim'));
+  state.edgeEls.forEach(({ g }) => g.classList.remove('ehit', 'eexpand', 'eblock', 'dim'));
+}
+function paintHighlights() {
+  clearHighlights();
+  state.nodeEls.forEach(({ g, n }) => {
+    g.classList.toggle('other', !!state.project && projectId(n) !== state.project);
+    g.classList.toggle('sel', n._id === state.sel);
+  });
+  const steps = state.trace?.steps;
+  if (!steps || state.step < 0) return;
+  const set = (name, values) => ids(values).forEach(id => state.nodeEls.get(resolveVisibleId(id))?.g.classList.add(name));
+  const eset = (name, values) => ids(values).forEach(id => state.edgeEls.get(id)?.g.classList.add(name));
+  for (let i = 0; i <= state.step && i < steps.length; i++) {
+    const s = steps[i];
+    if (i === 0) { set('hit', s.node_ids); eset('ehit', s.edge_ids); }
+    if (i === 1) { set('expand', s.node_ids); eset('eexpand', s.edge_ids); }
+    if (i === 2) {
+      set('blocked', s.blocked_node_ids); eset('eblock', s.blocked_edge_ids);
+      set('cross', s.cross_project_ids); set('sup', s.superseded_ids);
+    }
+    if (i === 3) { set('picked', s.selected_ids); set('dropped', s.dropped_ids); }
+  }
+  const active = [...state.nodeEls.values()].filter(x => x.g.className.baseVal.split(' ').some(c => ['hit', 'expand', 'blocked', 'cross', 'sup', 'picked'].includes(c))).map(x => x.n._id);
+  const activeE = [...state.edgeEls.values()].filter(x => x.g.className.baseVal.split(' ').some(c => ['ehit', 'eexpand', 'eblock'].includes(c))).map(x => x.e._id);
+  state.nodeEls.forEach(({ g, n }) => { if (active.length && !active.includes(n._id) && !g.classList.contains('dropped')) g.classList.add('dim'); });
+  state.edgeEls.forEach(({ g, e }) => { if (activeE.length && !activeE.includes(e._id)) g.classList.add('dim'); });
+  state.nodeEls.forEach(({ g, n }) => g.classList.toggle('sel', n._id === state.sel));
+}
+function setStep(i, auto = false) {
+  if (!state.trace) return;
+  if (!auto) clearTimeout(state.timer);
+  state.step = i; paintHighlights(); renderReplay(); renderPack();
+}
+function renderReplay() {
+  const box = $('replay'), tr = state.trace;
+  box.hidden = !tr; if (!tr) return;
+  const steps = list(tr.steps), names = ['命中', '扩展', '边界', '打包'];
+  const wrap = document.createElement('div'); wrap.className = 'steps';
+  steps.slice(0, 4).forEach((s, i) => {
+    const b = document.createElement('button'); b.className = `step${i === state.step ? ' on' : ''}${i < state.step ? ' done' : ''}`;
+    b.innerHTML = `<i>STEP ${i + 1}</i><span>${esc(s.note || names[i])}</span>`; b.onclick = () => setStep(i); wrap.append(b);
+  });
+  const cap = document.createElement('div'); cap.className = 'caption';
+  cap.innerHTML = `<p title="${esc(steps[state.step]?.note || tr.summary_zh || '')}">${esc(steps[state.step]?.note || tr.summary_zh || '')}</p>`;
+  const clear = document.createElement('button'); clear.className = 'textbtn'; clear.textContent = '清除高亮'; clear.onclick = clearTrace; cap.append(clear);
+  box.replaceChildren(wrap, cap);
+  if (narrow()) {
+    const s4 = tr.steps?.[3];
+    if (s4) {
+      const used = +s4.used_bytes || 0, budget = +s4.budget_bytes || +state.meta.budget_bytes || 600;
+      const bWrap = document.createElement('div');
+      bWrap.style.marginTop = '6px';
+      bWrap.innerHTML = `<div class="budget"><b>${used} / ${budget} B</b><span>600B 小纸条预算</span></div><div class="bar"><i style="width:${Math.min(100, used / budget * 100)}%"></i></div>`;
+      box.append(bWrap);
+    }
+    const mini = document.createElement('div'); mini.className = 'mini'; mini.append(...cards(tr.steps?.[3]?.packed_cards)); box.append(mini);
+  }
+}
+function cards(items) {
+  return list(items).map(c => {
+    const d = document.createElement('div'); d.className = 'note';
+    d.style.cursor = 'pointer';
+    const via = Array.isArray(c.via) ? c.via.join(' · ') : (c.via ?? '');
+    const cardId = c.id ?? c.card_id ?? c.node_id;
+    d.innerHTML = `<header><b>${esc(c.title ?? c.label ?? cardId ?? '记忆')}</b><code>${esc(c.bytes ?? c.used_bytes ?? '')}B</code></header><p>${esc(c.body ?? c.content ?? c.text ?? '')}</p>${via ? `<span class="via">${esc(via)}</span>` : ''}`;
+    if (cardId != null) {
+      d.tabIndex = 0;
+      d.setAttribute('role', 'button');
+      d.title = '在记忆网中定位这张小纸条';
+      const open = () => selectNode(cardId, true);
+      d.onclick = open;
+      d.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); open(); } };
+    }
+    return d;
+  });
+}
+function renderPack() {
+  const pack = $('pack'), s = state.trace?.steps?.[3];
+  if (narrow() || !s) { pack.replaceChildren(); return; }
+  const used = +s.used_bytes || 0, budget = +s.budget_bytes || +state.meta.budget_bytes || 600;
+  pack.innerHTML = `<div class="pack"><div class="budget"><b>${used} / ${budget} B</b><span>上下文预算</span></div><div class="bar"><i style="width:${Math.min(100, used / budget * 100)}%"></i></div><div id="cards"></div></div>`;
+  $('cards').append(...cards(s.packed_cards));
+}
+function clearTrace() {
+  clearTimeout(state.timer); state.trace = null; state.step = -1; paintHighlights(); renderReplay(); renderPack();
+}
+async function trace(query) {
+  if (!query.trim()) return;
+  $('send').disabled = true;
+  try {
+    const data = await api('/api/trace', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source: state.source, query, project_id: state.project || null, role_id: state.roleId || null, user_id: state.userId || null })
+    });
+    clearTimeout(state.timer); state.trace = data; state.step = -1;
+    let i = 0;
+    const next = () => { setStep(i, true); if (++i < 4) state.timer = setTimeout(next, 900); };
+    next();
+  } catch (err) { console.error(err); toast('这次回忆没有成功，请再试一次'); }
+  finally { $('send').disabled = false; }
+}
+async function runPreset(p) {
+  const query = typeof p === 'string' ? p : (p.query ?? p.text ?? p.label);
+  const source = typeof p === 'object' && p.source;
+  if (source && source !== state.source) await switchSource(String(source));
+  if (typeof p === 'object' && p.project_id != null) { state.project = String(p.project_id); $('project').value = state.project; paintHighlights(); }
+  $('query').value = query ?? ''; await trace(query ?? '');
+}
+
+function renderRegressions(container) {
+  const regressions = list(state.graph?.regressions);
+  if (!regressions.length) return false;
+  const wrap = document.createElement('section');
+  wrap.className = 'regressions';
+  const heading = document.createElement('h3');
+  heading.textContent = `纠错记录（${regressions.length}）`;
+  const cardsEl = document.createElement('div');
+  cardsEl.className = 'reg-list';
+  regressions.forEach(r => {
+    const card = document.createElement('article');
+    card.className = 'reg-card';
+    const active = norm(r.status) === 'active';
+    const head = document.createElement('div');
+    head.className = 'reg-head';
+    const status = document.createElement('span');
+    status.className = `reg-status ${active ? 'active' : 'retracted'}`;
+    status.textContent = active ? '生效中' : '已撤销';
+    const caseId = document.createElement('code');
+    caseId.textContent = r.case_id ?? '未编号';
+    head.append(status, caseId);
+    const reason = document.createElement('p');
+    reason.className = 'reg-reason';
+    const modelFault = norm(r.attribution) === 'model_fault';
+    if (modelFault) reason.textContent = '模型答法偏差（本轮未引用记忆卡，未误伤库内记忆）';
+    else reason.textContent = `归因：${r.attribution || '未标注'}`;
+    const query = document.createElement('p');
+    query.className = 'reg-query';
+    query.textContent = r.redacted ? '已脱敏记录' : (r.query_preview || '未保留问句摘要');
+    const meta = document.createElement('div');
+    meta.className = 'reg-meta';
+    const time = fmtTime(r.updated_at || r.created_at);
+    meta.innerHTML = `<span>依据 ${esc(r.basis_count ?? 0)} 条</span>${time ? `<span>${esc(time)}</span>` : ''}`;
+    card.append(head, reason, query, meta);
+    if (!modelFault) {
+      const forbidden = ids(r.forbidden_card_ids);
+      const box = document.createElement('div');
+      box.className = 'reg-forbidden';
+      const label = document.createElement('small');
+      label.textContent = forbidden.length ? '禁发记忆卡' : '未关联禁发记忆卡';
+      box.append(label);
+      if (forbidden.length) {
+        const links = document.createElement('div');
+        links.className = 'reg-links';
+        forbidden.forEach(id => {
+          const node = state.nodes.find(n => n._id === id);
+          const b = document.createElement('button');
+          b.className = 'reg-link';
+          b.textContent = node ? titleOf(node) : id;
+          b.title = `定位到 ${id}`;
+          b.onclick = () => {
+            if (selectNode(id, true) !== false) toast('已定位到禁发记忆卡');
+          };
+          links.append(b);
+        });
+        box.append(links);
+      }
+      card.append(box);
+    }
+    cardsEl.append(card);
+  });
+  wrap.append(heading, cardsEl);
+  container.append(wrap);
+  return true;
+}
+function openRegressions() {
+  state.sel = null; state.focusChunkId = null; state.regressionsOpen = true;
+  paintHighlights(); renderInspector();
+  if (!narrow()) $('inspector').scrollTop = 0;
+}
+function renderInspector() {
+  const n = state.nodes.find(x => x._id === state.sel), box = $('detail'), panel = $('inspector');
+  panel.classList.toggle('open', narrow() && (!!n || state.regressionsOpen));
+  if (!n) {
+    const close = state.regressionsOpen ? '<button class="sheetclose" id="regressionClose" aria-label="关闭">×</button>' : '';
+    if (state.nodes.length === 0 && state.emptyNotice) {
+      box.innerHTML = `${close}<div class="intro"><b>等待新记忆长出来</b>${esc(state.emptyNotice)}</div>`;
+    } else {
+      box.innerHTML = `${close}<div class="intro"><b>点开一段记忆</b>查看完整正文、状态、元数据，以及它的全部上下游关联。</div>`;
+    }
+    renderRegressions(box);
+    if ($('regressionClose')) $('regressionClose').onclick = () => { state.regressionsOpen = false; renderInspector(); };
+    return;
+  }
+  const card = cardState(n), isRaw = rawNode(n), isAgreement = agreementNode(n);
+  const badges = [['current', !archived(n) && !muted(n) && !superseded(n) && !card], ['archived', archived(n)], ['muted', muted(n) && !card],
+    ['superseded', superseded(n)], ['revoked', statusOf(n) === 'revoked' && card !== 'red']].filter(x => x[1]);
+  if (card) badges.unshift([card, true]);
+  if (isAgreement) badges.push(['agreement', true]);
+  if (isRaw) badges.push(['raw', true]);
+  const KIND_ZH = { plan: '日程计划', fact: '事实记录', preference: '个人偏好', event: '经历事件', agreement: '长期约定' };
+  const metaRows = [
+    ['类型', KIND_ZH[n.kind] ?? n.kind],
+    ['层阶得分', n.tier ? `${n.tier} · ${n.score ?? '-'} 分` : n.score],
+    ['发言人', n.speaker === 'user' ? '用户本人' : n.speaker === 'assistant' ? '助手' : n.speaker],
+    ['日期', n.event_date || (n.created_at ? String(n.created_at).slice(0, 10) : '')]
+  ];
+  if (card === 'yellow') {
+    metaRows.push(['灰名单原因', n.graylist_reason], ['观察期限', n.graylist_ttl]);
+  }
+  const rows = metaRows.filter(([, v]) => v != null && v !== '');
+  const entities = list(n.entities ?? n.entity_tags ?? n.tags);
+  const dl = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="mono">${esc(v)}</dd>`).join('');
+  const kids = state.childrenMap.get(n._id) || [];
+  const rels = state.edges.filter(e => {
+    const s = state.foldMap.get(e._s) ?? e._s;
+    const t = state.foldMap.get(e._t) ?? e._t;
+    return s !== t && (s === n._id || t === n._id);
+  });
+  const chunksHtml = kids.length ? `<div class="chunks-head"><h3>长文段落（${kids.length} 段）</h3><button class="textbtn" id="toggleExpandChunks">${state.foldChunks ? '在图谱中展开' : '在图谱中折叠'}</button></div><div class="chunks-list" id="chunksList"></div>` : '';
+  const badgeText = {
+    current: '当前', archived: '归档', muted: '静音', superseded: '已覆盖', revoked: '已撤销',
+    green: '绿卡 · 已确立', yellow: '黄卡 · 待观察', red: '红卡 · 已禁发',
+    agreement: norm(n.agreement_mode) === 'standing' ? '长期约定 · 常驻守则' : '长期约定 · 条件约定',
+    raw: norm(n.layer) === 'reply' ? '助手回复索引' : '用户原话索引'
+  };
+  box.innerHTML = `<button class="sheetclose" aria-label="关闭">×</button><div class="eyebrow">${esc(state.projectNames?.[projectId(n)] ?? projectId(n) ?? '记忆')}</div><h2>${esc(titleOf(n))}</h2>
+    <div class="badges">${badges.map(([c]) => `<span class="badge ${c}">${esc(badgeText[c])}</span>`).join('')}${kids.length ? `<span class="badge">长文合集 · ${kids.length} 段</span>` : ''}</div>
+    <p class="body">${esc(bodyOf(n))}</p>${dl ? `<dl>${dl}</dl>` : ''}${entities.length ? `<div class="chips">${entities.map(e => `<span class="chip">${esc(e.name ?? e.label ?? e)}</span>`).join('')}</div>` : ''}
+    ${chunksHtml}
+    <h3>全部关联（${rels.length}）</h3><div id="relations"></div>`;
+  box.querySelector('.sheetclose').onclick = () => { state.sel = null; state.focusChunkId = null; state.regressionsOpen = false; paintHighlights(); renderInspector(); };
+  if (kids.length) {
+    $('toggleExpandChunks').onclick = () => {
+      state.foldChunks = !state.foldChunks;
+      $('foldChunks').checked = state.foldChunks;
+      state.firstFit = true;
+      renderGraph();
+    };
+    const listEl = $('chunksList');
+    listEl.replaceChildren(...kids.map((ch, idx) => {
+      const item = document.createElement('div');
+      const focused = state.focusChunkId === ch._id;
+      item.className = `chunk-item${focused ? ' open focus' : ''}`;
+      const num = String(ch.chunk_index ?? (idx + 1)).padStart(2, '0');
+      const preview = String(bodyOf(ch) ?? '').replace(/\s+/g, ' ').trim();
+      item.innerHTML = `<div class="chunk-top"><code>#${num}</code><span>${esc(preview)}</span></div><div class="chunk-body">${esc(bodyOf(ch))}</div>`;
+      item.onclick = () => item.classList.toggle('open');
+      return item;
+    }));
+    const foc = listEl.querySelector('.chunk-item.focus');
+    if (foc) foc.scrollIntoView({ block: 'nearest' });
+  }
+  $('relations').replaceChildren(...rels.map(e => {
+    const s = state.foldMap.get(e._s) ?? e._s, t = state.foldMap.get(e._t) ?? e._t;
+    const out = s === n._id, otherId = out ? t : s, other = state.nodes.find(x => x._id === otherId);
+    const b = document.createElement('button'); b.className = 'rel';
+    b.innerHTML = `<small>${out ? '下游' : '上游'}</small><span>${esc(other ? titleOf(other) : otherId)}</span><em>${esc(edgeName(e))}</em>`;
+    b.onclick = () => selectNode(otherId, true); return b;
+  }));
+}
+function selectNode(id, reveal = false) {
+  const sid = String(id);
+  const mappedId = resolveVisibleId(sid);
+  state.focusChunkId = mappedId !== sid ? sid : null;
+  const n = state.nodes.find(x => x._id === mappedId);
+  if (!n) { toast('没有找到这张记忆卡'); return false; }
+  let rerender = false;
+  if (rawNode(n) && !state.showRaw) {
+    state.showRaw = true; state.firstFit = true; rerender = true;
+  }
+  if (archived(n) && !state.showArchive) { state.showArchive = true; $('showArchive').checked = true; rerender = true; }
+  if ((muted(n) || superseded(n)) && !state.showMuted) { state.showMuted = true; $('showMuted').checked = true; rerender = true; }
+  if (rerender) renderGraph();
+  state.sel = n._id; state.regressionsOpen = false;
+  paintHighlights(); renderInspector();
+  setTimeout(() => focusNode(n._id), reveal ? 350 : 0);
+  return true;
+}
+
+function renderLegend() {
+  const rows = [['normal', '普通关联', '默认可见的上下文连线'], ['hit', '命中', '问题直接找到的记忆'], ['expand', '扩展', '沿关联补充出的记忆'],
+    ['blocked', '静音切断', '关系被静音墙阻断'], ['shadow', '归档影子', '旧版或归档留下的影子'], ['eblock', '越界', '本轮被边界拦截']];
+  const lg = state.meta.edge_legend;
+  if (Array.isArray(lg)) lg.slice(0, 6).forEach((v, i) => { rows[i][1] = v.label ?? v.name ?? rows[i][1]; rows[i][2] = v.desc ?? v.description ?? v.note ?? rows[i][2]; });
+  else if (lg && typeof lg === 'object') Object.entries(lg).slice(0, 6).forEach(([k, v], i) => { rows[i][0] = k; rows[i][1] = v.label ?? v.name ?? k; rows[i][2] = v.desc ?? v.description ?? v.note ?? rows[i][2]; });
+  $('legend').innerHTML = `<style>.lg i.hit{border-color:var(--clay)}.lg i.hit:after{border-left-color:var(--clay)}.lg i.expand{border-color:var(--sage)}.lg i.expand:after{border-left-color:var(--sage)}.lg i.blocked,.lg i.eblock{border-top-style:dashed;border-color:var(--red)}.lg i.blocked:after,.lg i.eblock:after{border-left-color:var(--red)}.lg i.shadow{border-top-style:dashed}.lg i.shadow:after{border-left-color:var(--gray)}</style>
+    <button class="sheetclose" id="legendClose" aria-label="关闭图例" style="display:block">×</button>
+    <h3>图例</h3><h4>六种语义连线</h4>${rows.map(r => `<div class="lg"><i class="${esc(r[0])}"></i><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div>`).join('')}
+    <h4>节点形态</h4><div class="forms">
+      <span><i class="green"></i>绿卡 · 已确立</span><span><i class="yellow"></i>黄卡 · 待观察</span>
+      <span><i class="red"></i>红卡 · 已禁发</span><span><i class="agr"></i>双环 · 长期约定</span>
+      <span><i class="raw"></i>原始对话碎片</span><span><i></i>活跃当前</span>
+      <span><i class="a"></i>归档区</span><span><i class="m"></i>已静音</span>
+      <span><i class="s"></i>已替代旧版</span><span><i style="border-color:var(--slate)"></i>其他项目</span>
+      <span><i style="border-width:2.5px"></i>入选打包</span>
+    </div><h4>一眼辨认</h4><div class="lg"><i style="border-color:var(--sage)"></i><b>绿卡</b><span>鼠尾草绿实线，表示记忆已确立。</span></div>
+    <div class="lg"><i style="border-top-style:dashed;border-color:var(--amber)"></i><b>黄卡</b><span>琥珀虚线与「?」，表示灰名单待观察。</span></div>
+    <div class="lg"><i style="border-top-style:dashed;border-color:var(--red)"></i><b>红卡</b><span>砖红虚线与「×」，表示已禁发或正在回归保护。</span></div>
+    <div class="lg"><i style="border-color:var(--sage)"></i><b>长期约定</b><span>核心外增加一圈细环；琥珀环表示仍待观察。</span></div>
+    <div class="lg"><i style="border-color:var(--gray)"></i><b>原始索引</b><span>淡暖灰小圆点，仅在开启原始对话索引后出现。</span></div>`;
+  $('legendClose').onclick = () => { $('legend').hidden = true; };
+}
+
+$('showArchive').checked = true; $('showMuted').checked = true; $('foldChunks').checked = true; $('showRaw').checked = false;
+$('showArchive').onchange = e => { state.showArchive = e.target.checked; renderGraph(); };
+$('showMuted').onchange = e => { state.showMuted = e.target.checked; renderGraph(); };
+$('showRaw').onchange = e => { state.showRaw = e.target.checked; state.firstFit = true; renderGraph(); };
+$('foldChunks').onchange = e => { state.foldChunks = e.target.checked; state.firstFit = true; renderGraph(); };
+$('project').onchange = e => { state.project = e.target.value; paintHighlights(); };
+$('userSelect').onchange = async e => { state.userId = e.target.value; state.project = ''; state.sel = null; state.firstFit = true; clearTrace(); await loadGraph(); };
+$('fit').onclick = fit;
+$('ask').onsubmit = e => { e.preventDefault(); trace($('query').value); };
+$('refresh').onclick = async () => { await loadGraph(1); toast('已刷新只读快照'); };
+$('legendBtn').onclick = () => { $('legend').hidden = !$('legend').hidden; };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  $('legend').hidden = true;
+  if (narrow() && (state.sel || state.regressionsOpen)) {
+    state.sel = null; state.focusChunkId = null; state.regressionsOpen = false;
+    paintHighlights(); renderInspector();
+  }
+});
+matchMedia('(max-width:959px)').addEventListener('change', () => { renderReplay(); renderPack(); renderInspector(); });
+new ResizeObserver(() => { if (state.firstFit && state.visible?.length) fit(); }).observe(svg);
+
+(async function init() {
+  try { state.meta = await api('/api/meta'); } catch (err) { console.error(err); toast('基础信息读取失败'); }
+  state.roleId = state.meta.role_id ?? state.meta.role?.id ?? '';
+  state.source = initialSource();
+  renderRole(); renderSources(); renderPresets(); renderLegend(); renderRawToggle(); renderInspector();
+  await loadGraph();
+})();
+</script>
+</body>
+</html>

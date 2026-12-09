@@ -1,0 +1,23 @@
+{
+  "batch": {
+    "batch_id":"b-fictional-meals", "role_id":"role-a", "session_id":"s007", "expected_epoch":7, "purpose":"extract",
+    "overlap_turns":[
+      {"role_id":"role-a","session_id":"s007","origin":"main","completed":true,"speaker":"user","turn":10,"user_event_seq":120,"ref":"s007/120","at":"2026-11-03T13:00:00+08:00","text":"今天在松桥面馆吃饭时，我忘带雨伞了。","assistant_text":"原来是这次忘带雨伞。"},
+      {"role_id":"role-a","session_id":"s007","origin":"main","completed":true,"speaker":"user","turn":11,"user_event_seq":122,"ref":"s007/122","at":"2026-11-10T13:00:00+08:00","text":"今天在松桥面馆吃饭时，我丢了围巾。","assistant_text":"这是另一次用餐。"}
+    ],
+    "writable_turns":[
+      {"role_id":"role-a","session_id":"s007","origin":"main","completed":true,"speaker":"user","turn":12,"user_event_seq":124,"ref":"s007/124","at":"2026-12-01T10:00:00+08:00","text":"把松桥面馆那个记牢。","assistant_text":"你指的是哪次？"},
+      {"role_id":"role-a","session_id":"s007","origin":"main","completed":true,"speaker":"user","turn":13,"user_event_seq":126,"ref":"s007/126","at":"2026-12-01T10:05:00+08:00","text":"换个话题，我上周二在松桥面馆吃饭，汤太咸。我平时爱清淡。","assistant_text":"知道了。"}
+    ]
+  },
+  "previous":[
+    {"memory":{"memory_id":"meal-umbrella","role_id":"role-a","revision":2,"kind":"event","status":"current","storage":"active","event_date":"2026-11-03","body":"用户在松桥面馆忘带雨伞。","entities":["松桥面馆"],"topics":["饮食"],"attributes":[{"subject":"meal","key":"detail","value":"忘带雨伞","polarity":"affirmed","evidence":"s007/120"}]},"quotes":[{"ref":"s007/120","quote":"今天在松桥面馆吃饭时，我忘带雨伞了。"}]},
+    {"memory":{"memory_id":"meal-scarf","role_id":"role-a","revision":1,"kind":"event","status":"current","storage":"active","event_date":"2026-11-10","body":"用户在松桥面馆丢了围巾。","entities":["松桥面馆"],"topics":["饮食"],"attributes":[{"subject":"meal","key":"detail","value":"丢了围巾","polarity":"affirmed","evidence":"s007/122"}]},"quotes":[{"ref":"s007/122","quote":"今天在松桥面馆吃饭时，我丢了围巾。"}]}
+  ],
+  "policy":{"policy_version":"v0003","directions":{"饮食细节":0.6,"一般生活":0.2},"topics":["饮食"]},
+  "recorded_output":{"proposals":[
+    {"action":"pending","target_id":null,"expected_revision":null,"fields":{"requested_action":"pin"},"evidence_refs":["s007/124"],"quotes":[{"ref":"s007/124","quote":"把松桥面馆那个记牢。"}],"reason":"前文有两次同店的经历，用户只点名了店。"},
+    {"action":"create","target_id":null,"expected_revision":null,"fields":{"kind":"event","kind_status":"resolved","body":"用户在松桥面馆吃饭，觉得汤太咸。","event_date":"2026-11-24","topics":["饮食"],"entities":["松桥面馆"],"attributes":[{"subject":"meal","key":"venue_name","value":"松桥面馆","polarity":"affirmed","evidence":"s007/126"},{"subject":"meal","key":"user_reported_taste","value":"汤太咸","polarity":"affirmed","evidence":"s007/126"}],"importance":0.4,"trait_matches":{"饮食细节":1}},"evidence_refs":["s007/126"],"quotes":[{"ref":"s007/126","quote":"我上周二在松桥面馆吃饭，汤太咸。"}],"reason":"11 月 24 日与两个旧事件的日期均不同。"},
+    {"action":"create","target_id":null,"expected_revision":null,"fields":{"kind":"preference","kind_status":"resolved","body":"用户平时爱清淡。","event_date":null,"topics":["饮食"],"entities":[],"attributes":[{"subject":"user","key":"taste_preference","value":"清淡","polarity":"affirmed","evidence":"s007/126"}],"importance":0.6,"trait_matches":{"饮食细节":1}},"evidence_refs":["s007/126"],"quotes":[{"ref":"s007/126","quote":"我平时爱清淡。"}],"reason":"用户说的是日常偏好，能独立于那次经历查询。"}
+  ]}
+}

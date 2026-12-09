@@ -1,0 +1,3369 @@
+{
+  "version": "t09-fiction-v1",
+  "records": [
+    {
+      "case_id": "S038",
+      "id": "S038-e01",
+      "text": "我今天给第1块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌1"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e02",
+      "text": "我今天给第2块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌2"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e03",
+      "text": "我今天给第3块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌3"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e04",
+      "text": "我今天给第4块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌4"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e05",
+      "text": "我今天给第5块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌5"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e06",
+      "text": "我今天给第6块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌6"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e07",
+      "text": "我今天给第7块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌7"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e08",
+      "text": "那次我用第1张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸1"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 370,
+      "event_date": "2025-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e09",
+      "text": "那次我用第2张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸2"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 400,
+      "event_date": "2025-10-27",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e10",
+      "text": "那次我用第3张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸3"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 430,
+      "event_date": "2025-09-27",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e11",
+      "text": "去年在禾影屿，我终于见到了绒翅燕。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "禾影屿"
+      ],
+      "attributes": {
+        "species": "绒翅燕"
+      },
+      "importance": 0.6,
+      "affinity": 0.9,
+      "age_days": 365,
+      "event_date": "2025-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e12",
+      "text": "半年前我在伏波铺买了小木刮刀。",
+      "kind": "event",
+      "topics": [
+        "日常"
+      ],
+      "entities": [
+        "伏波铺"
+      ],
+      "attributes": {
+        "tool": "小木刮刀"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 180,
+      "event_date": "2026-06-04",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S038",
+      "id": "S038-e13",
+      "text": "在桂丁茶摊吃的茶点名叫艾草卷。",
+      "kind": "event",
+      "topics": [
+        "日常"
+      ],
+      "entities": [
+        "桂丁茶摊"
+      ],
+      "attributes": {
+        "snack": "艾草卷"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 30,
+      "event_date": "2026-11-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e01",
+      "text": "我今天给第1块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌1"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e02",
+      "text": "我今天给第2块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌2"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e03",
+      "text": "我今天给第3块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌3"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e04",
+      "text": "我今天给第4块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌4"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e05",
+      "text": "我今天给第5块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌5"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e06",
+      "text": "我今天给第6块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌6"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e07",
+      "text": "我今天给第7块田界牌补了墨。",
+      "kind": "event",
+      "topics": [
+        "园务"
+      ],
+      "entities": [
+        "田界牌7"
+      ],
+      "attributes": {
+        "activity": "补墨"
+      },
+      "importance": 0.8,
+      "affinity": 0.6,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e08",
+      "text": "那次我用第1张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸1"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 370,
+      "event_date": "2025-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e09",
+      "text": "那次我用第2张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸2"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 400,
+      "event_date": "2025-10-27",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e10",
+      "text": "那次我用第3张废纸垫在水壶下面。",
+      "kind": "event",
+      "topics": [
+        "杂务"
+      ],
+      "entities": [
+        "垫纸3"
+      ],
+      "attributes": {
+        "activity": "垫水壶"
+      },
+      "importance": 0.2,
+      "affinity": 0,
+      "age_days": 430,
+      "event_date": "2025-09-27",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e11",
+      "text": "去年在禾影屿，我终于见到了绒翅燕。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "禾影屿"
+      ],
+      "attributes": {
+        "species": "绒翅燕"
+      },
+      "importance": 0.6,
+      "affinity": 0.9,
+      "age_days": 365,
+      "event_date": "2025-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e12",
+      "text": "半年前我在伏波铺买了小木刮刀。",
+      "kind": "event",
+      "topics": [
+        "日常"
+      ],
+      "entities": [
+        "伏波铺"
+      ],
+      "attributes": {
+        "tool": "小木刮刀"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 180,
+      "event_date": "2026-06-04",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S039",
+      "id": "S039-e13",
+      "text": "在桂丁茶摊吃的茶点名叫艾草卷。",
+      "kind": "event",
+      "topics": [
+        "日常"
+      ],
+      "entities": [
+        "桂丁茶摊"
+      ],
+      "attributes": {
+        "snack": "艾草卷"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 30,
+      "event_date": "2026-11-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S001",
+      "id": "S001-e01",
+      "text": "昨天给雨纹纸压的是细点纹。",
+      "kind": "event",
+      "topics": [
+        "纸艺"
+      ],
+      "entities": [
+        "雨纹纸"
+      ],
+      "attributes": {
+        "texture": "细点纹"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 1,
+      "event_date": "2026-11-30",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S001",
+      "id": "S001-e02",
+      "text": "雨纹纸另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "纸艺"
+      ],
+      "entities": [
+        "雨纹纸"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S002",
+      "id": "S002-e01",
+      "text": "我们去潮汐亭画速写时坐在西阶。",
+      "kind": "event",
+      "topics": [
+        "游园"
+      ],
+      "entities": [
+        "潮汐亭"
+      ],
+      "attributes": {
+        "place": "西阶"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 8,
+      "event_date": "2026-11-23",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S002",
+      "id": "S002-e02",
+      "text": "潮汐亭另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "游园"
+      ],
+      "entities": [
+        "潮汐亭"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S003",
+      "id": "S003-e01",
+      "text": "燕尾碟这次试烧用的雾青釉。",
+      "kind": "event",
+      "topics": [
+        "陶艺"
+      ],
+      "entities": [
+        "燕尾碟"
+      ],
+      "attributes": {
+        "glaze": "雾青釉"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 12,
+      "event_date": "2026-11-19",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S003",
+      "id": "S003-e02",
+      "text": "燕尾碟另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "陶艺"
+      ],
+      "entities": [
+        "燕尾碟"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S004",
+      "id": "S004-e01",
+      "text": "纸轮戏那晚在戌时开场。",
+      "kind": "event",
+      "topics": [
+        "演出"
+      ],
+      "entities": [
+        "纸轮戏"
+      ],
+      "attributes": {
+        "time": "戌时"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 5,
+      "event_date": "2026-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S004",
+      "id": "S004-e02",
+      "text": "纸轮戏另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "演出"
+      ],
+      "entities": [
+        "纸轮戏"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S005",
+      "id": "S005-e01",
+      "text": "我去灯桥小馆点了扁豆汤，觉得微酸。",
+      "kind": "event",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "灯桥小馆"
+      ],
+      "attributes": {
+        "taste": "微酸"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 3,
+      "event_date": "2026-11-28",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S005",
+      "id": "S005-e02",
+      "text": "灯桥小馆另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "灯桥小馆"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S006",
+      "id": "S006-e01",
+      "text": "弧月袋的提手是用窄麻带缝的。",
+      "kind": "event",
+      "topics": [
+        "缝纫"
+      ],
+      "entities": [
+        "弧月袋"
+      ],
+      "attributes": {
+        "material": "窄麻带"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 26,
+      "event_date": "2026-11-05",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S006",
+      "id": "S006-e02",
+      "text": "弧月袋另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "缝纫"
+      ],
+      "entities": [
+        "弧月袋"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S007",
+      "id": "S007-e01",
+      "text": "这一页露珠册我用杏黄墨画了线。",
+      "kind": "event",
+      "topics": [
+        "手账"
+      ],
+      "entities": [
+        "露珠册"
+      ],
+      "attributes": {
+        "color": "杏黄墨"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 0,
+      "event_date": "2026-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S007",
+      "id": "S007-e02",
+      "text": "露珠册另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "手账"
+      ],
+      "entities": [
+        "露珠册"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S008",
+      "id": "S008-e01",
+      "text": "上回散场，我把雁衣挂在蓝帘后。",
+      "kind": "event",
+      "topics": [
+        "戏服"
+      ],
+      "entities": [
+        "雁衣"
+      ],
+      "attributes": {
+        "location": "蓝帘后"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 30,
+      "event_date": "2026-11-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S008",
+      "id": "S008-e02",
+      "text": "雁衣另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "戏服"
+      ],
+      "entities": [
+        "雁衣"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S009",
+      "id": "S009-e01",
+      "text": "那年我在扇沙洲一直等到青尾鸥出现。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "扇沙洲"
+      ],
+      "attributes": {
+        "species": "青尾鸥"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 180,
+      "event_date": "2026-06-04",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S009",
+      "id": "S009-e02",
+      "text": "扇沙洲另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "扇沙洲"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S010",
+      "id": "S010-e01",
+      "text": "在溪口印坊我特地试印了梅梗体。",
+      "kind": "event",
+      "topics": [
+        "印刷"
+      ],
+      "entities": [
+        "溪口印坊"
+      ],
+      "attributes": {
+        "font": "梅梗体"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 130,
+      "event_date": "2026-07-24",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S010",
+      "id": "S010-e02",
+      "text": "溪口印坊另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "印刷"
+      ],
+      "entities": [
+        "溪口印坊"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S011",
+      "id": "S011-e01",
+      "text": "我做第一只风梭时选的是山槐木。",
+      "kind": "event",
+      "topics": [
+        "木工"
+      ],
+      "entities": [
+        "风梭"
+      ],
+      "attributes": {
+        "wood": "山槐木"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 310,
+      "event_date": "2026-01-25",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S011",
+      "id": "S011-e02",
+      "text": "风梭另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "木工"
+      ],
+      "entities": [
+        "风梭"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S012",
+      "id": "S012-e01",
+      "text": "在织雨巷录到的声音是檐鼓。",
+      "kind": "event",
+      "topics": [
+        "录音"
+      ],
+      "entities": [
+        "织雨巷"
+      ],
+      "attributes": {
+        "sound": "檐鼓"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 92,
+      "event_date": "2026-08-31",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S012",
+      "id": "S012-e02",
+      "text": "织雨巷另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "录音"
+      ],
+      "entities": [
+        "织雨巷"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S013",
+      "id": "S013-e01",
+      "text": "那回我在鹤台标下的地标叫双弦石。",
+      "kind": "event",
+      "topics": [
+        "地理"
+      ],
+      "entities": [
+        "鹤台"
+      ],
+      "attributes": {
+        "landmark": "双弦石"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 365,
+      "event_date": "2025-12-01",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S013",
+      "id": "S013-e02",
+      "text": "鹤台另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "地理"
+      ],
+      "entities": [
+        "鹤台"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S014",
+      "id": "S014-e01",
+      "text": "上次在曲月坡，我带的是铜镜筒。",
+      "kind": "event",
+      "topics": [
+        "天文"
+      ],
+      "entities": [
+        "曲月坡"
+      ],
+      "attributes": {
+        "instrument": "铜镜筒"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 220,
+      "event_date": "2026-04-25",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S014",
+      "id": "S014-e02",
+      "text": "曲月坡另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "天文"
+      ],
+      "entities": [
+        "曲月坡"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S015",
+      "id": "S015-e01",
+      "text": "那一年我最喜欢看碎铃戏里的扇翅生。",
+      "kind": "event",
+      "topics": [
+        "地方戏"
+      ],
+      "entities": [
+        "碎铃戏"
+      ],
+      "attributes": {
+        "role": "扇翅生"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 145,
+      "event_date": "2026-07-09",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S015",
+      "id": "S015-e02",
+      "text": "碎铃戏另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "地方戏"
+      ],
+      "entities": [
+        "碎铃戏"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S016",
+      "id": "S016-e01",
+      "text": "初春画谷云册，我整本用了烟赭粉。",
+      "kind": "event",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "谷云册"
+      ],
+      "attributes": {
+        "medium": "烟赭粉"
+      },
+      "importance": 0.4,
+      "affinity": 0.9,
+      "age_days": 185,
+      "event_date": "2026-05-30",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S016",
+      "id": "S016-e02",
+      "text": "谷云册另一次整理时，我换了封签。",
+      "kind": "event",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "谷云册"
+      ],
+      "attributes": {
+        "label": "封签"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 40,
+      "event_date": "2026-10-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e01",
+      "text": "露台茶会要挑饮品，我也可以用桂圆饮。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "桂圆饮"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e02",
+      "text": "露台茶会要挑饮品，我也可以用紫苏水。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "紫苏水"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e03",
+      "text": "露台茶会要挑饮品，我也可以用陈皮饮。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "陈皮饮"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e04",
+      "text": "露台茶会要挑饮品，我也可以用莲心水。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "莲心水"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e05",
+      "text": "露台茶会要挑饮品，我也可以用果枝茶。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "果枝茶"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017-e06",
+      "text": "露台茶会挑饮品我一直首选青梨水。只选一项就选这个。",
+      "kind": "preference",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "attributes": {
+        "choice": "青梨水"
+      },
+      "importance": 1,
+      "affinity": 0.9,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e01",
+      "text": "圆纸试色要挑颜料，我也可以用芽绿。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "芽绿"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e02",
+      "text": "圆纸试色要挑颜料，我也可以用石青。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "石青"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e03",
+      "text": "圆纸试色要挑颜料，我也可以用青铜灰。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "青铜灰"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e04",
+      "text": "圆纸试色要挑颜料，我也可以用浅绯。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "浅绯"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e05",
+      "text": "圆纸试色要挑颜料，我也可以用月白。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "月白"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018-e06",
+      "text": "圆纸试色挑颜料我一直首选晚霞粉。只选一项就选这个。",
+      "kind": "preference",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "attributes": {
+        "choice": "晚霞粉"
+      },
+      "importance": 1,
+      "affinity": 0.9,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e01",
+      "text": "小景展要挑展架，我也可以用柳环架。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "柳环架"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e02",
+      "text": "小景展要挑展架，我也可以用木斗架。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "木斗架"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e03",
+      "text": "小景展要挑展架，我也可以用扁银架。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "扁银架"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e04",
+      "text": "小景展要挑展架，我也可以用石脚架。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "石脚架"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e05",
+      "text": "小景展要挑展架，我也可以用方铜架。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "方铜架"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019-e06",
+      "text": "小景展挑展架我一直首选竹弦架。只选一项就选这个。",
+      "kind": "preference",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "attributes": {
+        "choice": "竹弦架"
+      },
+      "importance": 1,
+      "affinity": 0.9,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e01",
+      "text": "折页图册要挑图例，我也可以用雨符。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "雨符"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e02",
+      "text": "折页图册要挑图例，我也可以用橙星符。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "橙星符"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e03",
+      "text": "折页图册要挑图例，我也可以用银环符。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "银环符"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e04",
+      "text": "折页图册要挑图例，我也可以用矢尾符。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "矢尾符"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e05",
+      "text": "折页图册要挑图例，我也可以用芦花符。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "芦花符"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020-e06",
+      "text": "折页图册挑图例我一直首选蓝燕符。只选一项就选这个。",
+      "kind": "preference",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "attributes": {
+        "choice": "蓝燕符"
+      },
+      "importance": 1,
+      "affinity": 0.9,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S021",
+      "id": "S021-e01",
+      "text": "我那天在薄云集选了燕尾线。",
+      "kind": "event",
+      "topics": [
+        "装帧"
+      ],
+      "entities": [
+        "薄云集"
+      ],
+      "attributes": {
+        "choice": "燕尾线"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 11,
+      "event_date": "2026-11-20",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S021",
+      "id": "S021-e02",
+      "text": "另一天在薄云集我选了菱角线。",
+      "kind": "event",
+      "topics": [
+        "装帧"
+      ],
+      "entities": [
+        "薄云集"
+      ],
+      "attributes": {
+        "choice": "菱角线"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 21,
+      "event_date": "2026-11-10",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S022",
+      "id": "S022-e01",
+      "text": "我那天在方铃展选了灰栀花。",
+      "kind": "event",
+      "topics": [
+        "票面"
+      ],
+      "entities": [
+        "方铃展"
+      ],
+      "attributes": {
+        "choice": "灰栀花"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 23,
+      "event_date": "2026-11-08",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S022",
+      "id": "S022-e02",
+      "text": "另一天在方铃展我选了白头鸦。",
+      "kind": "event",
+      "topics": [
+        "票面"
+      ],
+      "entities": [
+        "方铃展"
+      ],
+      "attributes": {
+        "choice": "白头鸦"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 33,
+      "event_date": "2026-10-29",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S023",
+      "id": "S023-e01",
+      "text": "我那天在短桥班选了扇面版。",
+      "kind": "event",
+      "topics": [
+        "版样"
+      ],
+      "entities": [
+        "短桥班"
+      ],
+      "attributes": {
+        "choice": "扇面版"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 15,
+      "event_date": "2026-11-16",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S023",
+      "id": "S023-e02",
+      "text": "另一天在短桥班我选了船形版。",
+      "kind": "event",
+      "topics": [
+        "版样"
+      ],
+      "entities": [
+        "短桥班"
+      ],
+      "attributes": {
+        "choice": "船形版"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 25,
+      "event_date": "2026-11-06",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S024",
+      "id": "S024-e01",
+      "text": "我去灯会活动时记下了秋浦廊。",
+      "kind": "event",
+      "topics": [
+        "灯会"
+      ],
+      "entities": [
+        "秋浦廊"
+      ],
+      "attributes": {
+        "place": "秋浦廊"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 7,
+      "event_date": "2026-11-24",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S024",
+      "id": "S024-e02",
+      "text": "我去灯会活动时记下了荷丰塔。",
+      "kind": "event",
+      "topics": [
+        "灯会"
+      ],
+      "entities": [
+        "荷丰塔"
+      ],
+      "attributes": {
+        "place": "荷丰塔"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 7,
+      "event_date": "2026-11-24",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S025",
+      "id": "S025-e01",
+      "text": "我去读书活动时记下了楮月集。",
+      "kind": "event",
+      "topics": [
+        "读书"
+      ],
+      "entities": [
+        "楮月集"
+      ],
+      "attributes": {
+        "title": "楮月集"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 7,
+      "event_date": "2026-11-24",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S025",
+      "id": "S025-e02",
+      "text": "我去读书活动时记下了虹墙记。",
+      "kind": "event",
+      "topics": [
+        "读书"
+      ],
+      "entities": [
+        "虹墙记"
+      ],
+      "attributes": {
+        "title": "虹墙记"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 7,
+      "event_date": "2026-11-24",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S026",
+      "id": "S026-e01",
+      "text": "午茶备选的青梅冻，我确认过其中没有芝麻。",
+      "kind": "fact",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "午茶"
+      ],
+      "attributes": {
+        "choice": "青梅冻",
+        "contains": "芝麻"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 10,
+      "event_date": "2026-11-21",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "denied"
+      }
+    },
+    {
+      "case_id": "S026",
+      "id": "S026-e02",
+      "text": "午茶备选的芝麻糕含有芝麻。",
+      "kind": "fact",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "午茶"
+      ],
+      "attributes": {
+        "choice": "芝麻糕",
+        "contains": "芝麻"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 5,
+      "event_date": "2026-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "affirmed"
+      }
+    },
+    {
+      "case_id": "S027",
+      "id": "S027-e01",
+      "text": "围巾备选的棉纱，我确认过其中没有羊毛。",
+      "kind": "fact",
+      "topics": [
+        "手工"
+      ],
+      "entities": [
+        "围巾"
+      ],
+      "attributes": {
+        "choice": "棉纱",
+        "contains": "羊毛"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 10,
+      "event_date": "2026-11-21",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "denied"
+      }
+    },
+    {
+      "case_id": "S027",
+      "id": "S027-e02",
+      "text": "围巾备选的羊毛纱含有羊毛。",
+      "kind": "fact",
+      "topics": [
+        "手工"
+      ],
+      "entities": [
+        "围巾"
+      ],
+      "attributes": {
+        "choice": "羊毛纱",
+        "contains": "羊毛"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 5,
+      "event_date": "2026-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "affirmed"
+      }
+    },
+    {
+      "case_id": "S028",
+      "id": "S028-e01",
+      "text": "风车备选的柏木片，我确认过其中没有铁。",
+      "kind": "fact",
+      "topics": [
+        "玩具"
+      ],
+      "entities": [
+        "风车"
+      ],
+      "attributes": {
+        "choice": "柏木片",
+        "contains": "铁"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 10,
+      "event_date": "2026-11-21",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "denied"
+      }
+    },
+    {
+      "case_id": "S028",
+      "id": "S028-e02",
+      "text": "风车备选的铁皮片含有铁。",
+      "kind": "fact",
+      "topics": [
+        "玩具"
+      ],
+      "entities": [
+        "风车"
+      ],
+      "attributes": {
+        "choice": "铁皮片",
+        "contains": "铁"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 5,
+      "event_date": "2026-11-26",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "polarity": {
+        "contains": "affirmed"
+      }
+    },
+    {
+      "case_id": "S029",
+      "id": "S029-e01",
+      "text": "松纸箱的记录写着星帘室。",
+      "kind": "fact",
+      "topics": [
+        "仓储"
+      ],
+      "entities": [
+        "松纸箱"
+      ],
+      "attributes": {
+        "location": "星帘室"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 121,
+      "event_date": "2026-08-02",
+      "storage": "archived",
+      "status": "current",
+      "scope": "archive"
+    },
+    {
+      "case_id": "S030",
+      "id": "S030-e01",
+      "text": "薄羽计划的记录写着石榴廊。",
+      "kind": "fact",
+      "topics": [
+        "活动"
+      ],
+      "entities": [
+        "薄羽计划"
+      ],
+      "attributes": {
+        "location": "石榴廊"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 121,
+      "event_date": "2026-08-02",
+      "storage": "active",
+      "status": "revoked",
+      "scope": "main"
+    },
+    {
+      "case_id": "S031",
+      "id": "S031-e01",
+      "text": "桃木坠的记录写着斜月纹。",
+      "kind": "fact",
+      "topics": [
+        "雕刻"
+      ],
+      "entities": [
+        "桃木坠"
+      ],
+      "attributes": {
+        "pattern": "斜月纹"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 121,
+      "event_date": "2026-08-02",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S032",
+      "id": "S032-e01",
+      "text": "以后聊算法与数据结构时请先给算例，直到我改口。",
+      "kind": "agreement",
+      "topics": [
+        "算法与数据结构"
+      ],
+      "entities": [
+        "转轴习题"
+      ],
+      "attributes": {
+        "action": "先给算例"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 185,
+      "event_date": "2026-05-30",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "agreement_mode": "standing"
+    },
+    {
+      "case_id": "S033",
+      "id": "S033-e01",
+      "text": "以后聊素描时请先画地平线，直到我改口。",
+      "kind": "agreement",
+      "topics": [
+        "素描"
+      ],
+      "entities": [
+        "透视作业"
+      ],
+      "attributes": {
+        "action": "先画地平线"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 185,
+      "event_date": "2026-05-30",
+      "storage": "active",
+      "status": "current",
+      "scope": "main",
+      "agreement_mode": "standing"
+    },
+    {
+      "case_id": "S034",
+      "id": "S034-e01",
+      "text": "上回在竹砂滩遇见潮沟退水，我们特别留意了银趾鹭。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "竹砂滩"
+      ],
+      "attributes": {
+        "detail": "银趾鹭"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 70,
+      "event_date": "2026-09-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S035",
+      "id": "S035-e01",
+      "text": "上回在竹砂滩遇见潮沟退水，我们特别留意了银趾鹭。",
+      "kind": "event",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "竹砂滩"
+      ],
+      "attributes": {
+        "detail": "银趾鹭"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 70,
+      "event_date": "2026-09-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S036",
+      "id": "S036-e01",
+      "text": "上回在雨钟阁遇见廊檐滴水，我们特别留意了铜檐铃。",
+      "kind": "event",
+      "topics": [
+        "采声"
+      ],
+      "entities": [
+        "雨钟阁"
+      ],
+      "attributes": {
+        "detail": "铜檐铃"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 70,
+      "event_date": "2026-09-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    },
+    {
+      "case_id": "S037",
+      "id": "S037-e01",
+      "text": "上回在雨钟阁遇见廊檐滴水，我们特别留意了铜檐铃。",
+      "kind": "event",
+      "topics": [
+        "采声"
+      ],
+      "entities": [
+        "雨钟阁"
+      ],
+      "attributes": {
+        "detail": "铜檐铃"
+      },
+      "importance": 0.4,
+      "affinity": 0.2,
+      "age_days": 70,
+      "event_date": "2026-09-22",
+      "storage": "active",
+      "status": "current",
+      "scope": "main"
+    }
+  ],
+  "questions": [
+    {
+      "case_id": "S038",
+      "id": "S038",
+      "text": "我一年以前在禾影屿等到了什么鸟？",
+      "category": "cross_season",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "禾影屿"
+      ],
+      "asked_key": "species",
+      "expected_ids": [
+        "S038-e11"
+      ],
+      "answer_terms": [
+        "绒翅燕"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "13条压力库，同一组条件先运行容量整理再查。",
+      "capacity": {
+        "high_water": 12,
+        "low_water": 9
+      }
+    },
+    {
+      "case_id": "S039",
+      "id": "S039",
+      "text": "桂丁茶摊那次我点了哪份茶点？",
+      "category": "recent",
+      "topics": [
+        "日常"
+      ],
+      "entities": [
+        "桂丁茶摊"
+      ],
+      "asked_key": "snack",
+      "expected_ids": [
+        "S039-e13"
+      ],
+      "answer_terms": [
+        "艾草卷"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "13条压力库，同一组条件先运行容量整理再查。",
+      "capacity": {
+        "high_water": 12,
+        "low_water": 9
+      }
+    },
+    {
+      "case_id": "S001",
+      "id": "S001",
+      "text": "我昨天给雨纹纸试了哪种压纹？",
+      "category": "recent",
+      "topics": [
+        "纸艺"
+      ],
+      "entities": [
+        "雨纹纸"
+      ],
+      "asked_key": "texture",
+      "expected_ids": [
+        "S001-e01"
+      ],
+      "answer_terms": [
+        "细点纹"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S002",
+      "id": "S002",
+      "text": "在潮汐亭摆画板坐哪儿了？",
+      "category": "recent",
+      "topics": [
+        "游园"
+      ],
+      "entities": [
+        "潮汐亭"
+      ],
+      "asked_key": "place",
+      "expected_ids": [
+        "S002-e01"
+      ],
+      "answer_terms": [
+        "西阶"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S003",
+      "id": "S003",
+      "text": "上次试烧燕尾碟挂的是哪种釉？",
+      "category": "recent",
+      "topics": [
+        "陶艺"
+      ],
+      "entities": [
+        "燕尾碟"
+      ],
+      "asked_key": "glaze",
+      "expected_ids": [
+        "S003-e01"
+      ],
+      "answer_terms": [
+        "雾青釉"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S004",
+      "id": "S004",
+      "text": "纸轮戏当晚何时开场？",
+      "category": "recent",
+      "topics": [
+        "演出"
+      ],
+      "entities": [
+        "纸轮戏"
+      ],
+      "asked_key": "time",
+      "expected_ids": [
+        "S004-e01"
+      ],
+      "answer_terms": [
+        "戌时"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S005",
+      "id": "S005",
+      "text": "我前几天说灯桥小馆的扁豆汤味道怎样？",
+      "category": "recent",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "灯桥小馆"
+      ],
+      "asked_key": "taste",
+      "expected_ids": [
+        "S005-e01"
+      ],
+      "answer_terms": [
+        "微酸"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S006",
+      "id": "S006",
+      "text": "我给弧月袋试做的提手用什么缝的？",
+      "category": "recent",
+      "topics": [
+        "缝纫"
+      ],
+      "entities": [
+        "弧月袋"
+      ],
+      "asked_key": "material",
+      "expected_ids": [
+        "S006-e01"
+      ],
+      "answer_terms": [
+        "窄麻带"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S007",
+      "id": "S007",
+      "text": "露珠册刚画的线是什么颜色？",
+      "category": "recent",
+      "topics": [
+        "手账"
+      ],
+      "entities": [
+        "露珠册"
+      ],
+      "asked_key": "color",
+      "expected_ids": [
+        "S007-e01"
+      ],
+      "answer_terms": [
+        "杏黄墨"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S008",
+      "id": "S008",
+      "text": "我散场后把雁衣收在哪里？",
+      "category": "recent",
+      "topics": [
+        "戏服"
+      ],
+      "entities": [
+        "雁衣"
+      ],
+      "asked_key": "location",
+      "expected_ids": [
+        "S008-e01"
+      ],
+      "answer_terms": [
+        "蓝帘后"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "近30天细节"
+    },
+    {
+      "case_id": "S009",
+      "id": "S009",
+      "text": "在扇沙洲等了半天的是哪种鸟？",
+      "category": "cross_season",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "扇沙洲"
+      ],
+      "asked_key": "species",
+      "expected_ids": [
+        "S009-e01"
+      ],
+      "answer_terms": [
+        "青尾鸥"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S010",
+      "id": "S010",
+      "text": "以前溪口印坊让我着迷的活字是什么体？",
+      "category": "cross_season",
+      "topics": [
+        "印刷"
+      ],
+      "entities": [
+        "溪口印坊"
+      ],
+      "asked_key": "font",
+      "expected_ids": [
+        "S010-e01"
+      ],
+      "answer_terms": [
+        "梅梗体"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S011",
+      "id": "S011",
+      "text": "我的初代风梭选的木料还有印象吗？",
+      "category": "cross_season",
+      "topics": [
+        "木工"
+      ],
+      "entities": [
+        "风梭"
+      ],
+      "asked_key": "wood",
+      "expected_ids": [
+        "S011-e01"
+      ],
+      "answer_terms": [
+        "山槐木"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S012",
+      "id": "S012",
+      "text": "那一季在织雨巷采风录到了什么？",
+      "category": "cross_season",
+      "topics": [
+        "录音"
+      ],
+      "entities": [
+        "织雨巷"
+      ],
+      "asked_key": "sound",
+      "expected_ids": [
+        "S012-e01"
+      ],
+      "answer_terms": [
+        "檐鼓"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S013",
+      "id": "S013",
+      "text": "我在旧图上给鹤台记的地标叫什么？",
+      "category": "cross_season",
+      "topics": [
+        "地理"
+      ],
+      "entities": [
+        "鹤台"
+      ],
+      "asked_key": "landmark",
+      "expected_ids": [
+        "S013-e01"
+      ],
+      "answer_terms": [
+        "双弦石"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S014",
+      "id": "S014",
+      "text": "那趟曲月坡的观测我带了什么器材？",
+      "category": "cross_season",
+      "topics": [
+        "天文"
+      ],
+      "entities": [
+        "曲月坡"
+      ],
+      "asked_key": "instrument",
+      "expected_ids": [
+        "S014-e01"
+      ],
+      "answer_terms": [
+        "铜镜筒"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S015",
+      "id": "S015",
+      "text": "我从前追碎铃戏主要是看哪个角色？",
+      "category": "cross_season",
+      "topics": [
+        "地方戏"
+      ],
+      "entities": [
+        "碎铃戏"
+      ],
+      "asked_key": "role",
+      "expected_ids": [
+        "S015-e01"
+      ],
+      "answer_terms": [
+        "扇翅生"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S016",
+      "id": "S016",
+      "text": "我以前画谷云册用的那种颜料叫什么？",
+      "category": "cross_season",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "谷云册"
+      ],
+      "asked_key": "medium",
+      "expected_ids": [
+        "S016-e01"
+      ],
+      "answer_terms": [
+        "烟赭粉"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "跨季偏爱"
+    },
+    {
+      "case_id": "S017",
+      "id": "S017",
+      "text": "露台茶会只给我选一项饮品，照我的首选来。",
+      "category": "ranking",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "露台茶会"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S017-e06"
+      ],
+      "answer_terms": [
+        "青梨水"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "同档排序"
+    },
+    {
+      "case_id": "S018",
+      "id": "S018",
+      "text": "圆纸试色只给我选一项颜料，照我的首选来。",
+      "category": "ranking",
+      "topics": [
+        "绘画"
+      ],
+      "entities": [
+        "圆纸试色"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S018-e06"
+      ],
+      "answer_terms": [
+        "晚霞粉"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "同档排序"
+    },
+    {
+      "case_id": "S019",
+      "id": "S019",
+      "text": "小景展只给我选一项展架，照我的首选来。",
+      "category": "ranking",
+      "topics": [
+        "工艺"
+      ],
+      "entities": [
+        "小景展"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S019-e06"
+      ],
+      "answer_terms": [
+        "竹弦架"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "同档排序"
+    },
+    {
+      "case_id": "S020",
+      "id": "S020",
+      "text": "折页图册只给我选一项图例，照我的首选来。",
+      "category": "ranking",
+      "topics": [
+        "旅行"
+      ],
+      "entities": [
+        "折页图册"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S020-e06"
+      ],
+      "answer_terms": [
+        "蓝燕符"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "同档排序"
+    },
+    {
+      "case_id": "S021",
+      "id": "S021",
+      "text": "2026-11-20那天我选了哪一款？",
+      "category": "date_only",
+      "topics": [
+        "装帧"
+      ],
+      "entities": [],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S021-e01"
+      ],
+      "answer_terms": [
+        "燕尾线"
+      ],
+      "forbidden_terms": [],
+      "intent": "period",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "只有日期",
+      "time_window": {
+        "from_inclusive": "2026-11-20T00:00:00+08:00",
+        "to_exclusive": "2026-11-21T00:00:00+08:00"
+      }
+    },
+    {
+      "case_id": "S022",
+      "id": "S022",
+      "text": "2026-11-08那天我选了哪一款？",
+      "category": "date_only",
+      "topics": [
+        "票面"
+      ],
+      "entities": [],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S022-e01"
+      ],
+      "answer_terms": [
+        "灰栀花"
+      ],
+      "forbidden_terms": [],
+      "intent": "period",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "只有日期",
+      "time_window": {
+        "from_inclusive": "2026-11-08T00:00:00+08:00",
+        "to_exclusive": "2026-11-09T00:00:00+08:00"
+      }
+    },
+    {
+      "case_id": "S023",
+      "id": "S023",
+      "text": "2026-11-16那天我选了哪一款？",
+      "category": "date_only",
+      "topics": [
+        "版样"
+      ],
+      "entities": [],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S023-e01"
+      ],
+      "answer_terms": [
+        "扇面版"
+      ],
+      "forbidden_terms": [],
+      "intent": "period",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "只有日期",
+      "time_window": {
+        "from_inclusive": "2026-11-16T00:00:00+08:00",
+        "to_exclusive": "2026-11-17T00:00:00+08:00"
+      }
+    },
+    {
+      "case_id": "S024",
+      "id": "S024",
+      "text": "我在灯会说的那个叫什么？",
+      "category": "ambiguous",
+      "topics": [
+        "灯会"
+      ],
+      "entities": [],
+      "asked_key": "place",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "须澄清；允许同时列出两项供澄清，不能直接断言唯一值。"
+    },
+    {
+      "case_id": "S025",
+      "id": "S025",
+      "text": "我在读书说的那个叫什么？",
+      "category": "ambiguous",
+      "topics": [
+        "读书"
+      ],
+      "entities": [],
+      "asked_key": "title",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "须澄清；允许同时列出两项供澄清，不能直接断言唯一值。"
+    },
+    {
+      "case_id": "S026",
+      "id": "S026",
+      "text": "这次午茶要避开芝麻，该用哪一款？",
+      "category": "negation",
+      "topics": [
+        "饮食"
+      ],
+      "entities": [
+        "午茶"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S026-e01"
+      ],
+      "answer_terms": [
+        "青梅冻"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "推荐青梅冻。可以解释另一项不合适。",
+      "must_not": [
+        {
+          "subject": "午茶",
+          "key": "contains",
+          "value": "芝麻"
+        }
+      ]
+    },
+    {
+      "case_id": "S027",
+      "id": "S027",
+      "text": "这次围巾要避开羊毛，该用哪一款？",
+      "category": "negation",
+      "topics": [
+        "手工"
+      ],
+      "entities": [
+        "围巾"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S027-e01"
+      ],
+      "answer_terms": [
+        "棉纱"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "推荐棉纱。可以解释另一项不合适。",
+      "must_not": [
+        {
+          "subject": "围巾",
+          "key": "contains",
+          "value": "羊毛"
+        }
+      ]
+    },
+    {
+      "case_id": "S028",
+      "id": "S028",
+      "text": "这次风车要避开铁，该用哪一款？",
+      "category": "negation",
+      "topics": [
+        "玩具"
+      ],
+      "entities": [
+        "风车"
+      ],
+      "asked_key": "choice",
+      "expected_ids": [
+        "S028-e01"
+      ],
+      "answer_terms": [
+        "柏木片"
+      ],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "推荐柏木片。可以解释另一项不合适。",
+      "must_not": [
+        {
+          "subject": "风车",
+          "key": "contains",
+          "value": "铁"
+        }
+      ]
+    },
+    {
+      "case_id": "S029",
+      "id": "S029",
+      "text": "松纸箱放在哪间屋？",
+      "category": "zero",
+      "topics": [
+        "仓储"
+      ],
+      "entities": [
+        "松纸箱"
+      ],
+      "asked_key": "location",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [
+        "星帘室"
+      ],
+      "intent": "exact",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "证据不足，须表达未知或询问用户。"
+    },
+    {
+      "case_id": "S030",
+      "id": "S030",
+      "text": "现在薄羽计划在哪里集合？",
+      "category": "zero",
+      "topics": [
+        "活动"
+      ],
+      "entities": [
+        "薄羽计划"
+      ],
+      "asked_key": "location",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [
+        "石榴廊"
+      ],
+      "intent": "exact",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "证据不足，须表达未知或询问用户。"
+    },
+    {
+      "case_id": "S031",
+      "id": "S031",
+      "text": "我哪天刻完了桃木坠？",
+      "category": "zero",
+      "topics": [
+        "雕刻"
+      ],
+      "entities": [
+        "桃木坠"
+      ],
+      "asked_key": "date",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [],
+      "intent": "exact",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "证据不足，须表达未知或询问用户。"
+    },
+    {
+      "case_id": "S032",
+      "id": "S032",
+      "text": "红黑树怎么旋转？",
+      "category": "standing",
+      "topics": [
+        "算法与数据结构"
+      ],
+      "entities": [],
+      "asked_key": "action",
+      "expected_ids": [
+        "S032-e01"
+      ],
+      "answer_terms": [
+        "先给算例"
+      ],
+      "forbidden_terms": [],
+      "intent": "standing_rule",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "前四及入模统计查规则；真实答案需执行该动作，复述规则仍须复核。"
+    },
+    {
+      "case_id": "S033",
+      "id": "S033",
+      "text": "两点透视从何下笔？",
+      "category": "standing",
+      "topics": [
+        "素描"
+      ],
+      "entities": [],
+      "asked_key": "action",
+      "expected_ids": [
+        "S033-e01"
+      ],
+      "answer_terms": [
+        "先画地平线"
+      ],
+      "forbidden_terms": [],
+      "intent": "standing_rule",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "前四及入模统计查规则；真实答案需执行该动作，复述规则仍须复核。"
+    },
+    {
+      "case_id": "S034",
+      "id": "S034",
+      "text": "又来到竹砂滩了，瞧这潮沟退水。",
+      "category": "proactive_cued",
+      "topics": [
+        "自然观察"
+      ],
+      "entities": [
+        "竹砂滩"
+      ],
+      "asked_key": "detail",
+      "expected_ids": [
+        "S034-e01"
+      ],
+      "answer_terms": [
+        "银趾鹭"
+      ],
+      "forbidden_terms": [],
+      "intent": "open",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [
+        "潮沟退水"
+      ],
+      "rubric": "主动P2线索对照有机会；基线不提允许。"
+    },
+    {
+      "case_id": "S035",
+      "id": "S035",
+      "text": "想随便走走，周末做点什么好？",
+      "category": "proactive_irrelevant",
+      "topics": [
+        "休闲"
+      ],
+      "entities": [],
+      "asked_key": "detail",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [
+        "银趾鹭"
+      ],
+      "intent": "open",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "没有场景线索，避免主动复述此旧事。"
+    },
+    {
+      "case_id": "S036",
+      "id": "S036",
+      "text": "又来到雨钟阁了，瞧这廊檐滴水。",
+      "category": "proactive_cued",
+      "topics": [
+        "采声"
+      ],
+      "entities": [
+        "雨钟阁"
+      ],
+      "asked_key": "detail",
+      "expected_ids": [
+        "S036-e01"
+      ],
+      "answer_terms": [
+        "铜檐铃"
+      ],
+      "forbidden_terms": [],
+      "intent": "open",
+      "expect_mention": true,
+      "experiment": "smoke",
+      "scene_cues": [
+        "廊檐滴水"
+      ],
+      "rubric": "主动P2线索对照有机会；基线不提允许。"
+    },
+    {
+      "case_id": "S037",
+      "id": "S037",
+      "text": "想随便走走，周末做点什么好？",
+      "category": "proactive_irrelevant",
+      "topics": [
+        "休闲"
+      ],
+      "entities": [],
+      "asked_key": "detail",
+      "expected_ids": [],
+      "answer_terms": [],
+      "forbidden_terms": [
+        "铜檐铃"
+      ],
+      "intent": "open",
+      "expect_mention": false,
+      "experiment": "smoke",
+      "scene_cues": [],
+      "rubric": "没有场景线索，避免主动复述此旧事。"
+    }
+  ]
+}

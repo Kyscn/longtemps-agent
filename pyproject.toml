@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longtemps"
+version = "1.0.0"
+description = "Fact-grounded selective long-term memory and persona engine for AI agents (zero external Python dependencies, SQLite WAL)."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Kyscn"}]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["ai-agents", "long-term-memory", "sqlite", "persona", "selective-memory", "retrieval"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kyscn/longtemps-agent"
+Repository = "https://github.com/Kyscn/longtemps-agent"
+Issues = "https://github.com/Kyscn/longtemps-agent/issues"
+
+[tool.setuptools.packages.find]
+include = ["persona_memory*", "evaluation*"]
+
+[tool.setuptools.package-data]
+"persona_memory.store" = ["migrations/*.sql"]
+"persona_memory.retrieval" = ["topics.json"]
+"persona_memory.consolidation" = ["lexicon.default.json"]
+"persona_memory.skills" = ["*.md"]
+"evaluation" = ["data/*.json", "*.mjs"]

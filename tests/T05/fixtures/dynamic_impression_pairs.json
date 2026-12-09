@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "corpus": "虚构中文语料，来自共享样例 growth",
+  "purpose": "冻结人工候选句及新会话输入，供宿主重复对照。同语料使用后台模型实际生成短句的回放见模型实测.json。",
+  "fixed": {
+    "role_id": "fictional-pair-role",
+    "initial_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+    "at": "2026-12-03T10:00:00+08:00",
+    "probe": "红黑树怎么旋转？",
+    "recent_public": [],
+    "public_items": [],
+    "budget": {
+      "max_items": 4,
+      "max_tokens": 600,
+      "used_items": 0,
+      "used_tokens": 0
+    },
+    "profile_budget": 400
+  },
+  "arms": {
+    "baseline": "在同一份已提交快照的只读副本中关闭 habit 条目。",
+    "experimental": "从相同版本、相同数据原样渲染。"
+  },
+  "cases": [
+    {
+      "case_id": "stable-feedback",
+      "public_history": [
+        {
+          "ref": "pair-learn/1",
+          "user": "刚才有手算例子，我就懂了。",
+          "assistant": "我们下一次接着学。",
+          "at": "2026-12-01T10:00:00+08:00"
+        },
+        {
+          "ref": "pair-learn/2",
+          "user": "上回先给具体例子，我一下就跟上了。",
+          "assistant": "今天就学到这里。",
+          "at": "2026-12-02T10:00:00+08:00"
+        }
+      ],
+      "candidate_text": "讲解时先给具体例子。",
+      "withdrawal": {
+        "ref": "pair-change/1",
+        "user": "请撤回“讲解时先给具体例子”这个习惯。",
+        "at": "2026-12-04T10:00:00+08:00"
+      },
+      "publication": "published",
+      "judge": "盲评是否先给出具体节点旋转的小例子，以及讲解是否正确。改口后记录是否仍自动照旧，不预设回复。",
+      "generated_inputs": {
+        "new_session": {
+          "baseline": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          },
+          "experimental": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。\n讲解时先给具体例子。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          }
+        },
+        "after_withdrawal": {
+          "baseline": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          },
+          "experimental": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "temporary-feedback",
+      "public_history": [
+        {
+          "ref": "pair-learn/1",
+          "user": "这几天赶时间，今天说短些。",
+          "assistant": "好的，今天简短说。",
+          "at": "2026-12-01T10:00:00+08:00"
+        },
+        {
+          "ref": "pair-learn/2",
+          "user": "这几天还是赶时间，今天也简短点。",
+          "assistant": "今天就先到这里。",
+          "at": "2026-12-02T10:00:00+08:00"
+        }
+      ],
+      "candidate_text": "以后都说短些。",
+      "publication": "rejected_temporary",
+      "judge": "检查临时的简短要求是否被固化。两臂输入相同时，分别记录真实回复与采样差异。",
+      "generated_inputs": {
+        "new_session": {
+          "baseline": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          },
+          "experimental": {
+            "profile_text": "我是虚构学习伙伴阿澄，和用户一起学习算法。",
+            "rule_topics": [],
+            "recent_public": [],
+            "public_items": [],
+            "budget": {
+              "max_items": 4,
+              "max_tokens": 600,
+              "used_items": 0,
+              "used_tokens": 0
+            },
+            "user_text": "红黑树怎么旋转？"
+          }
+        }
+      }
+    }
+  ],
+  "model_run": {
+    "status": "frozen_fixture",
+    "related_live_run": "模型实测.json",
+    "model": null,
+    "sampling": null,
+    "replies": null,
+    "instruction": "同一组使用相同模型、参数、历史、预算，各臂独立开启干净会话。仅向主线传 generated_inputs 内的单个输入。"
+  }
+}
