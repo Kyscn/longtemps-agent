@@ -35,7 +35,7 @@ export async function resolveDeployment(ctx: any, config: any, moduleUrl: string
   const packaged = existsSync(resolve(packageRoot, "persona_memory/retrieval/topics.json"));
   const entries: any[] = [...(ctx.loader?.entries?.() ?? [])];
   const old = entries.find(ourLegacyEntry);
-  const bundle = entries.find(e => e.options.id === bundledId && e.options.name === "dsh-persona-memory");
+  const bundle = entries.find(e => e.options.id === bundledId && (e.options.name === "longtemps-dsh" || e.options.name === "dsh-persona-memory"));
   if (!packaged && old && bundle && !bundle.disabled && ctx.fiber?.entry === old) return;
 
   // A bundle update supplies its own code and retains the existing SQLite, role

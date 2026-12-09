@@ -1,6 +1,6 @@
 {
-  "name": "dsh-persona-memory",
-  "version": "0.6.0-rc.27",
+  "name": "longtemps-dsh",
+  "version": "1.0.0",
   "description": "成长型 AI 人设与跨项目对话记忆，支持自动整理、角色设置和记忆测试台。",
   "type": "module",
   "main": "./dist/index.js",

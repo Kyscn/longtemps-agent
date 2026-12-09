@@ -94,11 +94,12 @@ def main():
     if not (profile / "package.json").is_file():
         raise ValueError("请先打开一次 DeepSeek Harness 桌面版初始化配置，然后完全退出。")
     manifest = json.loads((profile / "package.json").read_text(encoding="utf-8-sig"))
-    if "dsh-persona-memory" in manifest.get("dependencies", {}):
-        selected = "dsh-persona-memory" in manifest.get("dsh", {}).get("profile", {}).get("bundles", [])
-        print("DSH 插件管理器已安装 dsh-persona-memory。" if selected else
-              "安装包已登记，请在 DSH 侧边栏的插件页启用 dsh-persona-memory。")
-        return 0 if selected else 1
+    for pkg_name in ("longtemps-dsh", "dsh-persona-memory"):
+        if pkg_name in manifest.get("dependencies", {}):
+            selected = pkg_name in manifest.get("dsh", {}).get("profile", {}).get("bundles", [])
+            print(f"DSH 插件管理器已安装 {pkg_name}。" if selected else
+                  f"安装包已登记，请在 DSH 侧边栏的插件页启用 {pkg_name}。")
+            return 0 if selected else 1
     if not ENTRY.is_file():
         raise ValueError(f"插件尚未构建，请在 {PROJECT / 'dsh'} 运行 npm run build。")
     data_dir = args.data_dir.expanduser().resolve()

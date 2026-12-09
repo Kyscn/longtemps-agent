@@ -34,7 +34,7 @@ test("the browser factory registers both DSH settings locations and keeps React 
     window:{__ModuleLoader__:{load:entry=>{wire.entry=entry;}}},
     setTimeout:callback=>pending.push(callback),
   });
-  assert.equal(wire.entry.id,"dsh-persona-memory");
+  assert.equal(wire.entry.id,"longtemps-dsh");
   const client = wire.entry.factory(id=>{assert.equal(id,"react");return {};});
   const registrations=[], opened=[];
   let executed, current="source";
@@ -45,7 +45,7 @@ test("the browser factory registers both DSH settings locations and keeps React 
     register:(options,render)=>registrations.push({options,render}),
   }});
   assert.equal(registrations[0].options.name,"settings.section");
-  assert.equal(registrations[1].options.key,"dsh-persona-memory");
+  assert.equal(registrations[1].options.key,"longtemps-dsh");
   assert.equal(registrations[0].render,registrations[1].render);
   const target="egg-"+"b".repeat(24);
   executed("source","egg",{kind:"success",text:"彩蛋会话 "+target+"\n继续。"});

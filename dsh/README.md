@@ -1,4 +1,4 @@
-# DSH Host Adapter (`dsh-persona-memory`)
+# DSH Host Adapter (`longtemps-dsh`)
 
 This directory contains the official **DeepSeek Harness (DSH)** host plugin adapter for **Longtemps** (`persona_memory`).
 
@@ -12,12 +12,12 @@ npm run build
 npm run package
 ```
 
-`npm run package` builds the TypeScript host adapter into `dist/` and produces a deterministic plugin tarball (`dsh-persona-memory-<version>.tgz`).
+`npm run package` builds the TypeScript host adapter into `dist/` and produces a deterministic plugin tarball (`longtemps-dsh-<version>.tgz`).
 
 ## Install in DeepSeek Harness (DSH)
 
 1. Open **Plugins → Add Plugin** in the DSH sidebar.
-2. Provide the path to the built `dsh-persona-memory-<version>.tgz` package and enable it.
+2. Provide the path to the built `longtemps-dsh-<version>.tgz` package and enable it.
 3. By default, Longtemps stores its SQLite WAL memory database under the DSH plugin data directory (`persona-memory/memory.sqlite3`, or `~/.persona-memory/memory.sqlite3` when running standalone). Uninstalling the plugin preserves your local database.
 
 ## Automated Tests

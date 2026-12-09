@@ -62,17 +62,17 @@ def verify(package, legacy, upgrade_from=None):
         print("Add Plugin:",artifact.name,flush=True)
         run(["headless","--patch",str(overlay),"--json","本地安装检查。"])
         result = json.loads(report.read_text(encoding="utf8"))
-        assert result.get("bundle")=="dsh-persona-memory" and artifact.name==f"dsh-persona-memory-{result.get('version')}.tgz",result
+        assert result.get("bundle")=="longtemps-dsh" and artifact.name==f"longtemps-dsh-{result.get('version')}.tgz",result
         if upgrade_from:
             # Upgrade outside a model's pre-step. The official CLI replaces the
             # existing dependency while preserving the enabled bundle entry.
             print("Update installed bundle:",package.name,flush=True)
             run(["plugin","--profile","headless","add","--offline","--ignore-scripts",str(package)])
         manifest = json.loads((profile/"package.json").read_text(encoding="utf8"))
-        assert "dsh-persona-memory" in manifest["dsh"]["profile"]["bundles"]
-        package_root = profile/"node_modules/dsh-persona-memory"
+        assert "longtemps-dsh" in manifest["dsh"]["profile"]["bundles"]
+        package_root = profile/"node_modules/longtemps-dsh"
         version = json.loads((package_root/"package.json").read_text(encoding="utf8"))["version"]
-        assert package.name==f"dsh-persona-memory-{version}.tgz",version
+        assert package.name==f"longtemps-dsh-{version}.tgz",version
         for path in ("dist/index.js","dist/client.js","persona_memory/app/service.py","cordis.patch.yml"):
             assert (package_root/path).is_file(),path
         inspection = tmp/"inspection.json"

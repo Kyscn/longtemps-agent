@@ -1,5 +1,5 @@
 // DSH serves this browser half through its authenticated app and its shared React runtime.
-(window as any).__ModuleLoader__.load({id:"dsh-persona-memory", factory(require: any) {
+(window as any).__ModuleLoader__.load({id:"longtemps-dsh", factory(require: any) {
   const React = require("react");
   const h = React.createElement;
   const {useState, useEffect, useRef} = React;
@@ -247,7 +247,7 @@
 
   function WeeklyReplay() {
     const [report,setReport]=useState(null),[baseline,setBaseline]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState("");
-    const key="dsh-persona-memory/week-replay-v1";
+    const key="longtemps-dsh/week-replay-v1";
     useEffect(()=>{try{setBaseline(JSON.parse(localStorage.getItem(key)||"null"));}catch{}},[]);
     async function run(){setBusy(true);setError("");try{setReport(await request("replay",{}));}catch(e:any){setError(e.message);}finally{setBusy(false);}}
     return h("section",{className:"dpm-stack"},h("h3",null,"七天对话回放"),
@@ -359,7 +359,7 @@
   }
   function apply(ctx: any) {
     ctx.slots.inject("settings.section",()=>ctx.slots.register({name:"settings.section",id:"persona-memory",label:()=>"人设与记忆",order:36},Panel));
-    ctx.slots.inject("plugins.bundle.config",()=>ctx.slots.register({name:"plugins.bundle.config",key:"dsh-persona-memory"},Panel));
+    ctx.slots.inject("plugins.bundle.config",()=>ctx.slots.register({name:"plugins.bundle.config",key:"longtemps-dsh"},Panel));
     ctx.slots.inject("conversation.chat.assistant-actions",()=>ctx.slots.register({name:"conversation.chat.assistant-actions",
       id:"persona-memory-basis",order:35,inject:(sessionId:string)=>({sessionId})},ReplyBasis));
     // The generic slash card clips a long single-line reply and only expands multiline

@@ -241,7 +241,7 @@ try {
   await uploadSample();
   console.log("DSH opened the egg, answered native text and /dream, forwarded a misplaced /dream privately, and returned to the original chat.");
   await page.getByRole("button",{name:/^(插件|Plugins)$/i}).first().click();
-  await page.getByText("dsh-persona-memory",{exact:true}).first().click();
+  await page.getByText("longtemps-dsh",{exact:true}).first().click();
   await page.locator("[data-plugin-config] .dpm-panel").getByRole("button",{name:"使用说明"}).waitFor();
   console.log("DSH settings and installed plugin detail page, text/file save and reimport, toggles, guide and both memory previews passed.");
   await testRoles(/第二座/);
