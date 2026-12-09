@@ -77,6 +77,8 @@ python visualizer/server.py --db ./quickstart_memory.sqlite3
 python visualizer/server.py
 ```
 
+![Longtemps 只读记忆网可视化挂件 — 4 步检索轨迹与 600B 主盒预算](./docs/assets/visualizer-demo.png)
+
 ---
 
 ## 实测基准与验收数据

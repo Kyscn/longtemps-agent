@@ -1,5 +1,7 @@
 # Longtemps Memory Network Visualizer
 
+![Longtemps Read-Only Memory Network Visualizer](../docs/assets/visualizer-demo.png)
+
 A zero-dependency, **strictly read-only** local web visualizer for inspecting Longtemps memory graphs, semantic edges, three-color graylist states (green / yellow / red), standing agreements, private regression cases, and 4-step retrieval traces within the 600-byte UTF-8 core budget.
 
 ## Safety Invariants

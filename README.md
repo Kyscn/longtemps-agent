@@ -77,6 +77,8 @@ Or launch the **Read-Only Memory Network Visualizer** in zero-config **Demo Mode
 python visualizer/server.py
 ```
 
+![Longtemps Read-Only Memory Network Visualizer — 4-Step Retrieval Trace & 600B Core Budget](./docs/assets/visualizer-demo.png)
+
 ---
 
 ## Benchmarks & Verification
