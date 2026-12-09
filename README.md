@@ -48,6 +48,10 @@ flowchart LR
     DB -. "Read-Only Snapshot" .-> VIS["Local Memory Network Visualizer"]
 ```
 
+> **Want to integrate Longtemps into your own agent stack or read the core mechanisms?**
+> - **[Minimal Host Integration Contract (`docs/INTEGRATION.md`)](./docs/INTEGRATION.md)** — exact 4-method RPC boundary, ~35-line runnable Python host skeleton, and MCP / LangGraph mapping.
+> - **[Core Design Highlights (`docs/DESIGN_HIGHLIGHTS.md`)](./docs/DESIGN_HIGHLIGHTS.md)** — deep-dive into write-time quote gating, scoped hot-memory tail gating, and the three-color graylist with direct code anchors.
+
 ---
 
 ## 30-Second Quickstart
@@ -97,6 +101,8 @@ A 60-day multi-session companion benchmark (**51 sessions, 356 turns, 134 ledger
 | **`v1.0` (`0.6.0-rc.27`)** | *Frozen replay (no new blind QA re-run)*: **`79/79`** core boxes byte-identical to `rc.26` | **`38 / 38`** irrelevant tail broadcasts eliminated (`arc_03+04` tail **`10,752 B → 188 B`**; **`296 B`** full exception preservation) | **`9`** | **`6 / 11`** | **`29 / 30`** |
 
 > **Key takeaway**: At **26.8× input token compression**, Longtemps shows **no statistically significant accuracy gap vs. stuffing all extracted memory cards into the prompt** (`32/79` vs `37/79`, McNemar `p = 0.473`), while `rc.27` eliminates 100% of out-of-scope agreement nagging (`38/38`).
+>
+> **Evaluation Scope & Boundary**: `C3` is an author-constructed synthetic 60-day companion benchmark (mitigated via 4-vendor zero-self-judging and frozen checkpoints). It specifically validates long-horizon live extraction (`extract=1`), standing-agreement scoping, anti-injection gating, and cross-session updates — it is **not** a third-party public leaderboard and complements (rather than replaces) public benchmarks (`PerLTQA` / `LongMemEval` below, plus the standalone `extract=1` `LongMemEval-S` harness planned for `v1.0.1`).
 
 ### 2. Public Benchmarks (`PerLTQA + LongMemEval-EN/ZH`, `extract=0` Retrieval & Delivery)
 
@@ -157,7 +163,7 @@ longtemps-agent/
 ├── examples/            # 30-second zero-API-key quickstart (`quickstart.py`)
 ├── tests/               # 793 Python unit/integration/regression tests
 ├── evaluation/          # Local replay & gate audit harness
-├── docs/                # Architecture Decision Records (`ADR.md`)
+├── docs/                # Architecture & integration docs (`ADR.md`, `INTEGRATION.md`, `DESIGN_HIGHLIGHTS.md`)
 └── contracts/           # Interface alignment records (`changes.md`)
 ```
 

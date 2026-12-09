@@ -48,6 +48,10 @@ flowchart LR
     DB -. "单向只读隔离快照" .-> VIS["本地记忆网可视化挂件"]
 ```
 
+> **想把 Longtemps 接进自己的 Agent 框架，或深入查看三项核心机制？**
+> - **[最小宿主接入契约（`docs/INTEGRATION.md`）](./docs/INTEGRATION.md)** — 明确列出 4 个最小 RPC 边界、约 35 行零依赖可运行 Python 接入骨架，以及 MCP / LangGraph 挂载要点。
+> - **[核心机制深度拆解（`docs/DESIGN_HIGHLIGHTS.md`）](./docs/DESIGN_HIGHLIGHTS.md)** — 拆解写入时确定性引述门控、作用域热尾门控与三色灰名单的设计取舍与源码锚点。
+
 ---
 
 ## 30 秒快速上手
@@ -97,6 +101,8 @@ python visualizer/server.py
 | **`v1.0`（`0.6.0-rc.27`）** | *冻结回放，无新盲答*：与 `rc.26` 相比 **`79/79`** 主盒逐字节一致 | 消除 **`38 / 38`** 次无关尾挂广播（后两篇尾挂 **`10,752 B → 188 B`**；命中代拟请求时 **`296 B`** 完整保住禁令与二次确认例外） | **`9`** | **`6 / 11`** | **`29 / 30`** |
 
 > **核心结论**：在高达 **26.8 倍的输入 Token 压缩比**下，Longtemps 与「把全部已提取记忆卡一股脑塞进上下文」相比**无统计学显著差距**（`32/79` vs `37/79`，McNemar `p = 0.473`），同时 `rc.27` 彻底清除了 38 次作用域外的无关提醒。
+>
+> **评测边界说明**：`C3` 是项目自建的 60 天合成陪伴基准（通过四厂商零自判与冻结检查点降低偏差），专门用于验证真实宿主 `extract=1`、跨会话改口、反注入与长期约定作用域门控；它**不是**第三方公开排行榜，与下方的 `PerLTQA` / `LongMemEval`（以及 `v1.0.1` 规划的仓库内公开 `LongMemEval-S` 全量 `extract=1` 评测套）互为补充，而非替代关系。
 
 ### 2. 公开基准（`PerLTQA + LongMemEval-EN/ZH`，`extract=0` 检索与交付层评测）
 
@@ -157,7 +163,7 @@ longtemps-agent/
 ├── examples/            # 30 秒零 API Key 快速上手脚本（`quickstart.py`）
 ├── tests/               # 793 项 Python 自动化测试
 ├── evaluation/          # 本地回放与门控审计工具
-├── docs/                # 架构决策记录（`ADR.md`）
+├── docs/                # 架构与接入文档（`ADR.md`、`INTEGRATION.md`、`DESIGN_HIGHLIGHTS.md`）
 └── contracts/           # 接口对齐记录（`changes.md`）
 ```
 
