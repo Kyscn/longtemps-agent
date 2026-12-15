@@ -44,7 +44,7 @@ def verify_legacy(source, folder):
     now = "2026-12-04T16:00:00+08:00"
     with Service(target, folder/"roles", clock=lambda:now) as svc:
         db = svc.store._db
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 11 and inventory(db) == before
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 13 and inventory(db) == before
         receipts = []
         for (_, mid), digest in before.items():
             card, = svc.store.get_records({"role_id":role}, [mid])
@@ -57,7 +57,7 @@ def verify_legacy(source, folder):
             assert db.execute("SELECT count(*) FROM active_fts WHERE active_fts MATCH ? AND role=? AND key=?",
                               (query,role,mid)).fetchone()[0]==1
             receipts.append({"id_sha256":hashlib.sha256(mid.encode()).hexdigest(),"row_sha256":digest,"fts_hit":True})
-        ctx=dict(role_id=role,user_id="synthetic-rc4-upgrade",session_id="upgrade-isolated",turn_id="1",origin="main")
+        ctx=dict(role_id=role,user_id="synthetic-rc4-upgrade",session_id="upgrade-isolated",turn_id="1",origin="main",audience_context="private",local_judgment="ok")
         worker={**ctx,"origin":"worker"}
         def rpc(method,who,**payload):
             v=svc.handle(dict(type="request",contract="1.0",request_id="rc4-upgrade-"+method,method=method,
@@ -79,7 +79,7 @@ def verify_legacy(source, folder):
         assert (row["owner_role"],row["owner_name"],row["writer_version"],row["extractor_model"],row["skill_rev"])==(
             "user",None,VERSION,"ollama/synthetic",skill_digest("consolidation_scoring"))
         assert row["birth_recorded_at"]==now and row["birth_emotion_stamp"]=="neutral" and json.loads(row["source_memory_ids"])==[]
-        return {"source_sha256":BACKUP_SHA,"old_schema":6,"new_schema":9,"before":54,"preserved":54,
+        return {"source_sha256":BACKUP_SHA,"old_schema":6,"new_schema":db.execute("PRAGMA user_version").fetchone()[0],"before":54,"preserved":54,
                 "fts_hits":54,"after_synthetic_write":55,"old_null_owner":54,"old_changed":0,
                 "per_card":receipts,"synthetic_lineage":row}
 

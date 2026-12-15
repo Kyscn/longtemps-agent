@@ -123,7 +123,7 @@ def prewarm(embed):
 
 
 def context(session, turn, worker=False):
-    return dict(role_id="benchmark", user_id="reader", session_id=session, turn_id=turn,
+    return dict(audience_context="private", local_judgment="ok", role_id="benchmark", user_id="reader", session_id=session, turn_id=turn,
                 origin="worker" if worker else "main")
 
 

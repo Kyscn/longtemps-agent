@@ -68,9 +68,9 @@ test("entities feedback keeps literal or inherited names and offers an empty lis
 test("three durable appends wake extraction before a long idle timer and flush settles the next turn",async()=>{
   const hooks=new Map(), calls=[];
   const ctx={on:(k,cb)=>hooks.set(k,cb),systemPrompt:{section(){},context(){}},commands:{register(){}},tools:{register(){}},logger:{warn(){}}};
-  const client={close(){}, async call(method,c,p){calls.push([method,c,p]);return method==="turn.prepare"?{public_items:[]} : {};}};
+  const client={close(){}, async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};calls.push([method,c,p]);return method==="turn.prepare"?{public_items:[]} : {};}};
   attach(ctx,client,{topics:[],autoDelayMs:86400000,autoBatchTurns:3});
-  const agent={session:{id:"chat",header:{}},model:{current:()=>model}};
+  const agent={session:{id:"chat",header:{audience_context:"private",local_judgment:"ok",}},model:{current:()=>model}};
   const turn=async n=>{
     const msg={role:"user",id:"u"+n,source:{kind:"user"},content:[{type:"text",text:"我记录了今天的散步路线。"}]};
     hooks.get("agent/inbox/claimed")({agent,message:msg,turn:n});

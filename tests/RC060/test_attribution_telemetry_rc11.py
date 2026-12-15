@@ -22,7 +22,7 @@ class AttributionTelemetryTests(unittest.TestCase):
         self.peer = Service(root/"db", root/"roles",clock=lambda:self.now)
         self.addCleanup(self.peer.close)
         self.addCleanup(self.service.close)
-        self.ctx = dict(role_id="r",user_id="u",session_id="s",turn_id="t",origin="main")
+        self.ctx = dict(role_id="r",user_id="u",session_id="s",turn_id="t",origin="main",audience_context="private",local_judgment="ok")
         self.worker = {**self.ctx,"origin":"worker"}
         self.index = 0
 

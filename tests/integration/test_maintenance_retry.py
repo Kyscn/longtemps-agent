@@ -15,7 +15,7 @@ class MaintenanceRetryTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
         self.svc = self.open()
-        self.ctx = {"role_id":"role-a","session_id":"worker","turn_id":"r1","origin":"worker"}
+        self.ctx = {"audience_context":"private","local_judgment":"ok","role_id":"role-a","session_id":"worker","turn_id":"r1","origin":"worker"}
         old = {"version":"p0001","profile_version":"p0001","status":"historical","entries":[],
                "initial_text":"我是读书伙伴。"}
         current = {**old,"version":"p0002","profile_version":"p0002","status":"current"}

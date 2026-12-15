@@ -207,7 +207,8 @@ function causeLines(state:any,budget:number) {
 }
 
 export function askingAboutPast(text="") {
-  if(wantsFiction(text) || /^\s*(?:假如|如果|要是|假设|设想|试想)/u.test(text))return false;
+  if(wantsFiction(text) || /^\s*(?:我(?:本人)?|本人)?(?:假如|如果|要是|万一|假设|设想|试想)/u.test(text) &&
+      !/哪|什么|几[次天号]|谁|查查|复述|原话|盘点|多少/u.test(text))return false;
   if(!/[？?]|[吗么呢吧]|什么|哪|几|谁|如何|怎么|多少|多久|还记得|记不记得|有没有|是否|是不是|记得不|想不起|想知道|来着|说说|回顾|回忆|复述|帮我查|原话|约定的时间/u.test(text))return false;
   return /我(?:叫|姓|今年|生日|的生日|的名字)|昨天|那次|我的原话|我们的约定|上次|以前|之前|亲自|亲口|说过|提过|告诉过|还记得|记不记得|我有没有.{0,24}过|已经.{0,12}了[吗吧]|我的.{0,16}(?:是什么|在哪|叫什么)|我(?:最|平时|通常|一般|曾经)?(?:喜欢|爱吃|住|养|用|去过|约定|最爱).{0,14}(?:什么|哪|谁|几|吗|么|[？?])/u.test(text);
 }
@@ -369,6 +370,7 @@ function hotMaterial(s:any) {
   const p=s.prepared,hot=p.hot_memory??{};
   const tone=visible(hot.mood?.emotion_tone)||carriedTone(p)||"平静";
   let text="【情绪约束】\n仅影响语气与亲近度。"+Array.from(tone).slice(0,32).join("")+"\n"+groupHeading(sharedProject(p.public_items??[]));
+  if(s.baseOnly)text="【情绪约束】\n仅影响语气与亲近度。"+Array.from(tone).slice(0,32).join("");
   const care=hot.care_state??p.care_state;
   const careIds:string[]=[];
   if(care?.active===true && typeof care.record_id==="string" && ["acute","elevated"].includes(care.severity)){
@@ -381,8 +383,17 @@ function hotMaterial(s:any) {
   const extras:string[]=[];
   if(s.memoryAction)extras.push(line({操作:s.memoryAction.action,状态:s.memoryAction.state==="ready"?"已生效":"尚未生效"}));
   if(s.notice)extras.push(visible(s.notice));
-  if(p.followup?.question)extras.push("可选追问："+visible(p.followup.question));
+  if(!s.baseOnly && p.followup?.question)extras.push("可选追问："+visible(p.followup.question));
   const cause=causeLines(s,Math.max(0,599-bytes(text)));
+  if(s.baseOnly){
+    const used=s.ledgerCue?.text ? bytes(s.ledgerCue.text)+1 : 0;
+    const room=Math.max(0,600-used);
+    if(bytes(text)>room && !care?.active)text="【语气】"+Array.from(tone).slice(0,12).join("");
+    const refs=bytes(text+"\n"+cause.text)<=room?cause.refs:[];
+    if(refs.length)text+="\n"+cause.text;
+    for(const row of [...facts,...extras])if(bytes(text+"\n"+row)<=room)text+="\n"+row;
+    return {text,refs,careIds,used:bytes(text)};
+  }
   let complete=true;
   const asks=askingAboutPast(s.text);
   if(needsNotice(s))text+="\n"+empty+"\n"+emptyRecallNotice;

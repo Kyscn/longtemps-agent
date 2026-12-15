@@ -29,7 +29,7 @@ function fixture(client,settings,stream) {
     llm:{stream:stream ?? (async function*(){throw new Error("fixture has no external model");})}};
   attach(ctx,client,{topics:[],settings,autoDelayMs:5});
   async function turn(id,n,reason="completed") {
-    const agent={session:{id,header:{cwd:"F:/虚构/"+id}},model:{current:()=>({model:"fixture",provider:"local"})}};
+    const agent={session:{id,header:{audience_context:"private",local_judgment:"ok",cwd:"F:/虚构/"+id}},model:{current:()=>({model:"fixture",provider:"local"})}};
     const msg={role:"user",id:"m"+n,source:{kind:"user"},content:[{type:"text",text:"测试"}]};
     hooks.get("agent/inbox/claimed")({message:msg,turn:n,agent});
     await hooks.get("system-prompt/assemble")({}, {agent}, async()=>({sections:[],contexts:[]}));
@@ -45,7 +45,7 @@ function fixture(client,settings,stream) {
 test("review follows the durable append and a new chat can enter while it runs",async()=>{
   const calls=[],requests=[];
   const started=Promise.withResolvers(), release=Promise.withResolvers();
-  const client={close(){},async call(method,c,p) {
+  const client={close(){},async call(method,c,p) {if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     calls.push({method,sid:c.session_id,p});
     if(method==="turn.prepare") return {public_items:[],emotion_review_job:{job_id:"job-"+c.session_id,
       purpose:"persona-memory:affect",messages:[{role:"system",content:"当前角色的最高意志"}]}};
@@ -81,7 +81,7 @@ test("review follows the durable append and a new chat can enter while it runs",
 
 test("post-append affect errors settle without a preview or raw model diagnostics",async()=>{
   let review;
-  const client={close(){},async call(method,c,p){
+  const client={close(){},async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="turn.prepare")return {public_items:[],emotion_job:{job_id:"affect-1",
       purpose:"persona-memory:affect",messages:[{role:"system",content:"判断角色的感受"}]}};
     if(method==="turn.append")assert.equal(p.emotion_review,undefined);
@@ -108,7 +108,7 @@ test("post-append affect errors settle without a preview or raw model diagnostic
 
 test("calm and protected turns append without an affect call, and a quiet active turn may ease",async()=>{
   const appends=[],requests=[];
-  const client={close(){},async call(method,c,p){
+  const client={close(){},async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="turn.prepare")return {public_items:[],emotion_review_required:c.session_id==="active",
       emotion_review_job:{job_id:"job-"+c.session_id,purpose:"persona-memory:affect",messages:[]}};
     if(method==="turn.append")appends.push([c.session_id,p.emotion_review]);
@@ -134,7 +134,7 @@ test("calm and protected turns append without an affect call, and a quiet active
 test("an idle role refreshes its file at the next boundary and stops scheduling when it is calm",async()=>{
   let count=0;
   const settled=Promise.withResolvers();
-  const clock=moodClock({async call(method,ctx) {
+  const clock=moodClock({async call(method,ctx) {if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     assert.equal(method,"emotion.refresh");
     assert.equal(ctx.role_id,"role-a");
     if(++count===1) return {next_change_at:new Date(Date.now()+20).toISOString()};
@@ -152,7 +152,7 @@ test("an idle role refreshes its file at the next boundary and stops scheduling 
 test("every completed turn schedules consolidation, including a turn arriving during an active worker",async()=>{
   const calls=[], started=Promise.withResolvers(), release=Promise.withResolvers(), done=Promise.withResolvers();
   let maintenances=0;
-  const client={close(){},async call(method,c,p){
+  const client={close(){},async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     calls.push([method,c,p]);
     if (method==="turn.prepare") return {public_items:[]};
     if (method==="maintenance.run") {
@@ -180,12 +180,12 @@ test("master and egg switches gate automatic work and previously opened egg sess
   let enabled=false;
   const settings={flags:()=>({enabled,eggEnabled:false})};
   const calls=[];
-  const f=fixture({async call(m){calls.push(m);return {};},close(){}},settings);
+  const f=fixture({async call(m){if(m==="ledger.privacy")return {locked:false,restricted_history:false};calls.push(m);return {};},close(){}},settings);
   await f.turn("one",1);
   assert.deepEqual(calls,[]);
   enabled=true;
   for (const [name,id,input] of [["egg","one",""],["dream","egg-old","你好"]]) {
-    const result=await f.commands.get(name).handler({agent:{session:{id}},rawInput:input,commandId:"test"});
+    const result=await f.commands.get(name).handler({agent:{session:{id,header:{audience_context:"private",local_judgment:"ok"}}},rawInput:input,commandId:"test"});
     assert.match(result.text,/已关闭/);
   }
   assert.deepEqual(calls,[]);
@@ -194,7 +194,7 @@ test("master and egg switches gate automatic work and previously opened egg sess
 
 test("a queued message uses its own first DSH arrival time when memory is enabled",async()=>{
   const captured=[];
-  const f=fixture({async call(method,_c,p){if(method==="turn.prepare"){captured.push(p);return {public_items:[]};}return {};},close(){}});
+  const f=fixture({async call(method,_c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};if(method==="turn.prepare"){captured.push(p);return {public_items:[]};}return {};},close(){}});
   try {
     for(const time of [Date.UTC(2026,11,1,11,42),Date.UTC(2026,11,1,12,1)]) {
       f.hooks.get("session/event")({id:"q"},{type:"agent/inbox/spliced",time,data:{inserted:[

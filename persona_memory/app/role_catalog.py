@@ -45,6 +45,30 @@ def _has_table(db, name):
 FOUNDATION_TABLES = ("memory_lineage", "reply_basis_index", "hot_memory_snapshots", "care_records",
                      "persona_ledger", "assistant_speech_drawer", "runtime_telemetry", "private_regression_cases")
 
+LEDGER_TABLES = ("v2_raw_spans", "v2_bitemporal_events", "v2_sovereignty_log", "v2_pending_commits",
+                 "v2_commit_rejects", "v2_mood_effects", "v2_watermarks", "v2_cue_links", "v2_claim_evidence")
+
+
+def _fence_ledger(db):
+    for table in LEDGER_TABLES:
+        if not _has_table(db, table):
+            continue
+        _fence_role_inserts(db, table)
+        db.execute(f"""CREATE TRIGGER IF NOT EXISTS pm_fence_update_{table} BEFORE UPDATE ON {table}
+                       WHEN EXISTS(SELECT 1 FROM pm_characters WHERE id IN (OLD.role,NEW.role) AND state!='live')
+                       BEGIN SELECT RAISE(ABORT,'role retired'); END""")
+    # Only the catalog's deletion transaction can discard a user's governance history.
+    db.execute("DROP TRIGGER IF EXISTS v2_keep_decisions")
+    db.execute("""CREATE TRIGGER v2_keep_decisions BEFORE DELETE ON v2_sovereignty_log
+                  WHEN NOT EXISTS(SELECT 1 FROM pm_characters WHERE id=OLD.role AND state='deleting')
+                  BEGIN SELECT RAISE(ABORT,'role purge required'); END""")
+    db.execute("DROP TRIGGER IF EXISTS v2_keep_span")
+    db.execute("""CREATE TRIGGER v2_keep_span BEFORE DELETE ON v2_raw_spans
+                  WHEN NOT EXISTS(SELECT 1 FROM pm_characters WHERE id=OLD.role AND state='deleting')
+                   AND NOT EXISTS(SELECT 1 FROM v2_sovereignty_log WHERE role=OLD.role AND target_turn_id=OLD.turn_id
+                                  AND action_type='TOMBSTONE_DELETE')
+                  BEGIN SELECT RAISE(ABORT,'tombstone required'); END""")
+
 
 def _fence_role_inserts(db, table):
     db.execute(f"""CREATE TRIGGER IF NOT EXISTS pm_fence_{table} BEFORE INSERT ON {table}
@@ -60,6 +84,9 @@ def _fence_network_links(db):
 
 
 def _clear_partition(db, role):
+    if _has_table(db, LEDGER_TABLES[0]):
+        db.execute("PRAGMA secure_delete=ON")
+        db.execute("DELETE FROM v2_raw_spans WHERE role=?", (role,))
     if _has_table(db, "memory_nodes"):
         if _has_table(db, "memory_links"):
             db.execute("""DELETE FROM memory_links
@@ -68,6 +95,14 @@ def _clear_partition(db, role):
         db.execute("DELETE FROM memory_nodes WHERE role_id=?", (role,))
     for table in _role_tables(db):
         db.execute('DELETE FROM "' + table.replace('"', '""') + '" WHERE role=?', (role,))
+
+
+    from ..store.source_erasure import rebuild
+    rebuild(db)
+
+
+class RoleFilesBusy(PermissionError):
+    """Filesystem access denied while removing a retiring role."""
 
 
 class RoleCatalog:
@@ -99,6 +134,8 @@ class RoleCatalog:
                               BEGIN SELECT RAISE(ABORT,'role retired'); END""")
             if _has_table(db, "memory_links"):
                 _fence_network_links(db)
+            if _has_table(db, LEDGER_TABLES[0]):
+                _fence_ledger(db)
 
     def folder(self, role):
         require(safe_component(role), "角色标识无效")
@@ -177,29 +214,31 @@ class RoleCatalog:
                 shutil.copy2(settings,dest/"plugin-settings"/settings.name)
             from persona_memory.store.api import open_store
             with open_store(str(dest/"memory.sqlite3")) as target, target._transaction(True) as copy:
-                def copy_rows(ident, rows):
-                    marks = ",".join("?" for _ in rows.description)
-                    copy.executemany(f"INSERT INTO {ident} VALUES({marks})", rows)
+                copy.execute("PRAGMA defer_foreign_keys=ON")
+                def copy_rows(table, where, *, order=None):
+                    ident = '"' + table.replace('"', '""') + '"'
+                    columns = [row["name"] for row in db.execute(f"PRAGMA table_info({ident})")]
+                    names = ",".join('"' + col.replace('"', '""') + '"' for col in columns)
+                    marks = ",".join("?" for _ in columns)
+                    rows = db.execute(f"SELECT {names} FROM {ident} WHERE {where} ORDER BY {order or names}", (role,))
+                    copy.executemany(f"INSERT INTO {ident}({names}) VALUES({marks})", rows)
 
-                for table in _role_tables(db):
-                    ident='"'+table.replace('"','""')+'"'
-                    copy_rows(ident, db.execute(f"SELECT * FROM {ident} WHERE role=?", (role,)))
+                for table in sorted(_role_tables(db)):
+                    copy_rows(table, "role=?", order="permission_version" if table=="v2_sovereignty_log" else None)
                 if _has_table(db, "memory_nodes"):
-                    # Copy node_id with the other columns so every link retains its endpoints.
-                    copy_rows("memory_nodes", db.execute("SELECT * FROM memory_nodes WHERE role_id=? ORDER BY node_id", (role,)))
+                    copy_rows("memory_nodes", "role_id=?", order="node_id")
                     if _has_table(db, "memory_links"):
-                        copy_rows("memory_links", db.execute("""SELECT l.* FROM memory_links l
-                                  JOIN memory_nodes a ON a.node_id=l.src_id
-                                  JOIN memory_nodes b ON b.node_id=l.dst_id
-                                  WHERE a.role_id=? AND b.role_id=?""", (role,role)))
+                        copy_rows("memory_links", """EXISTS (SELECT 1 FROM memory_nodes a JOIN memory_nodes b
+                                  ON a.role_id=b.role_id WHERE a.node_id=src_id AND b.node_id=dst_id AND a.role_id=?)""")
                 for (ddl,) in db.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name LIKE 'pm_role_%' "
-                                          "OR type='table' AND name IN ('pm_characters','pm_chat_owners')"):
+                                          "OR type='table' AND name IN ('pm_characters','pm_chat_owners') ORDER BY name"):
                     copy.execute(ddl)
                 name=db.execute("SELECT name FROM pm_characters WHERE id=?",(role,)).fetchone()[0]
-                copy.execute("INSERT INTO pm_characters VALUES(?,?,'live')",(role,name))
-                copy.execute("INSERT INTO pm_role_selection VALUES(1,?,?,1)",(role,role))
-                copy.executemany("INSERT INTO pm_chat_owners VALUES(?,?)",
-                                 db.execute("SELECT session,owner_id FROM pm_chat_owners WHERE owner_id=?",(role,)))
+                copy.execute("INSERT INTO pm_characters(id,name,state) VALUES(?,?,'live')",(role,name))
+                copy.execute("INSERT INTO pm_role_selection(singleton,active,legacy,revision) VALUES(1,?,?,1)",(role,role))
+                if _has_table(copy, LEDGER_TABLES[0]):
+                    _fence_ledger(copy)
+                copy_rows("pm_chat_owners","owner_id=?",order="session")
                 require(copy.execute("PRAGMA integrity_check").fetchone()[0]=="ok","备份校验失败")
                 require(not copy.execute("PRAGMA foreign_key_check").fetchall(), "备份外键校验失败")
             _check_tree(self.data,dest)
@@ -214,7 +253,8 @@ class RoleCatalog:
     def delete(self,p):
         role,token=p.get("id"),p.get("token")
         require(isinstance(token,str) and safe_component(role),"缺少删除确认")
-        with self.service.store._transaction(True) as db:
+        store=self.service.store
+        with store.ledger_index.send_gate.hold(), store._transaction(True) as db:
             if db.execute("SELECT 1 FROM pm_role_deleted WHERE token=?",(token,)).fetchone():
                 return self.snapshot(db)
             row=db.execute("SELECT c.name,c.state,t.revision,s.active,s.revision AS current_revision FROM pm_role_challenges t "
@@ -223,7 +263,6 @@ class RoleCatalog:
             require(row and p.get("name")==row["name"],"请核对角色名并再次确认","denied")
             folder=self.folder(role)
             settings=_inside(self.data,self.data/"plugin-settings"/(role+".json"))
-            _check_tree(self.data,folder)
             if row["state"]=="live":
                 require(row["revision"]==row["current_revision"],"角色列表已经更新","conflict")
                 db.execute("UPDATE pm_characters SET state='deleting' WHERE id=?",(role,))
@@ -234,13 +273,29 @@ class RoleCatalog:
                     if not other:
                         db.execute("INSERT INTO pm_characters VALUES(?,'新角色','live')",(active,))
                 db.execute("UPDATE pm_role_selection SET active=?,revision=revision+1",(active,))
-        # Tombstone first: on sharing violations / interrupted operations the owner can retry.
-        with self.service.store._transaction(True) as db:
+        # The committed deleting state fences all publishers until retry.
+        store.ledger_index.observe("H7",role=role,main_in_transaction=False,side_in_transaction=False)
+        store.ledger_index.invalidate(role)
+        try:
             if folder.exists():
                 _check_tree(self.data,folder)
                 shutil.rmtree(folder)
+            publication=self.service.workspace.absolute()/"程序数据"/role/"文件发布"
+            _check_tree(self.data,publication)
+            if publication.exists():
+                shutil.rmtree(publication)
             settings.unlink(missing_ok=True)
+        except PermissionError as error:
+            # A locked file is retryable; it is not an authority denial.
+            raise RoleFilesBusy("role files in use") from error
+        with store.ledger_index.send_gate.hold(), store._transaction(True) as db:
             _clear_partition(db,role)
+        store.checkpoint_truncate()
+        with store.ledger_index.send_gate.hold(), store._transaction(True) as db:
+            if folder.exists() or publication.exists() or settings.exists() or any(
+                    db.execute(f'SELECT 1 FROM "{table}" WHERE role=? LIMIT 1',(role,)).fetchone()
+                    for table in _role_tables(db)) or db.execute("PRAGMA integrity_check").fetchone()[0]!="ok":
+                raise RoleFilesBusy("incomplete removal")
             db.execute("UPDATE pm_characters SET name='',state='deleted' WHERE id=?",(role,))
             db.execute("INSERT OR IGNORE INTO pm_role_deleted SELECT token FROM pm_role_challenges WHERE id=?",(role,))
             db.execute("DELETE FROM pm_role_challenges WHERE id=?",(role,))

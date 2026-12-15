@@ -36,7 +36,7 @@ let workerCycle;
 let ranConcurrentWorker = false;
 const makeAgent = (id) => {
   let selected = { model: "fixture", provider: "local-delta" };
-  return { session: { id, header: {} },
+  return { session: { id, header: {audience_context:"private",local_judgment:"ok"} },
     model: { current: () => selected, select: (value) => { selected = value; } },
     ctx: { tools: { restrict() {} } } };
 };

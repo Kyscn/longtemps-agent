@@ -15,7 +15,7 @@ class PublishedIdentityTest(unittest.TestCase):
         root = Path(tmp.name)
         self.service = Service(root/"memory.db", root/"roles")
         self.addCleanup(self.service.close)
-        self.ctx = {"role_id":"role-a", "session_id":"maintenance", "turn_id":"r1", "origin":"worker"}
+        self.ctx = {"audience_context":"private","local_judgment":"ok","role_id":"role-a", "session_id":"maintenance", "turn_id":"r1", "origin":"worker"}
         read_initial(root/"roles", "role-a")
         self.role = root/"roles"/"角色资料"/"role-a"
         self.manual = self.role/INITIAL

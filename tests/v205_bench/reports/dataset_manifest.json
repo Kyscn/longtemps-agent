@@ -1,0 +1,31 @@
+{
+  "cases": 120,
+  "categories": {
+    "companion": 18,
+    "concurrency": 12,
+    "inventory": 18,
+    "packing": 18,
+    "privacy": 30,
+    "retrieval": 24
+  },
+  "families": 40,
+  "files": {
+    "adapters/v1.py": "f9d931b64083eb9826dde2125db2539a478288c30db5c1bf8c79ddd477d74d68",
+    "adapters/v2.py": "dc7642eb20ddc26405445c669cc4283b2f0b6048aac52fc6410df69fd646018e",
+    "adapters/worker.py": "15518df957ebb865e4484930a514b071203f9a126c6b4e7a38cbaf012ab6f239",
+    "concurrency_probe.py": "e264e48ef9f6d6e73a06d7e76d7ce1354b8c5c838fb56191aba4912476950c9d",
+    "datasets/dev_synthetic_v1.json": "518bfd636c4389d72d800ecf53aa08ee6edcc44c8af80ceb03ef1f6cfe6d0906",
+    "embedders.py": "4b32e57afece0a4afce4aff17fcac4a4f7b75d0675d0afcc3a58f325af5946d8",
+    "overlap_check.py": "33bae4ab2a8666f1074cfaff7fd2a626a55f7424b209cc23f6cb0aa406e16297",
+    "report.py": "bd697699cfa44e4ee54f00224dff69e334fce982160f3d079dd0048b17d21c8c",
+    "runner.py": "b689549d4089b0dc2e13a7312bb210a779b564914083216847f040ccb4b5ec0a",
+    "scorer.py": "1ce680438a54e07db6d51f4a22923e7d07e81d7c9a1250cb8dd04c303ec87b80"
+  },
+  "groups": 4,
+  "pins": {
+    "v1": "57f028f4e4bdcfbdb24983dd801da5eb945f20df",
+    "v2": "fb6bac540bc1543f2cf80e15500dd877b36ad878"
+  },
+  "protocol": "scorer.py",
+  "utf8_bytes": 600
+}

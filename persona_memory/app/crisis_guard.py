@@ -76,6 +76,9 @@ def sync(db, c, *, read_only=False):
     for row in db.execute("SELECT * FROM care_records WHERE role=? AND user_id=? AND status='active' "
                           "AND julianday(created_at)<=julianday(?) AND julianday(expires_at)>julianday(?) "
                           "AND calm_turns<6 ORDER BY julianday(created_at) DESC, rowid DESC", (role,user,at,at)):
+        from ..store.source_governance import restrictions
+        if row["source_event_ref"] in restrictions(db,role)[0]:
+            continue
         key = stable_id("feedback", user, row["record_id"])
         flag = Store._current(db, role, "feedback", key) or {}
         if not (flag.get("mute") or flag.get("wrong")):

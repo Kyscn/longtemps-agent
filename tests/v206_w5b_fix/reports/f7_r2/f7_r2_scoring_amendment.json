@@ -1,0 +1,35 @@
+{
+  "original_dataset": "217cc3241118945954c538a62f7a6fb76448b29e03763404c310fdb6c99d8aa8",
+  "prior_verdict": "HOLD",
+  "retroactive": false,
+  "reason": "R1 test_f7_native_recall.py 第153行允许第一焦点的时间，但第136、166、167行又要求完全零证据。按 test_f6_recall.py 第236至245行的产品合同，允许有依据的部分回答并明确其余字段缺失。",
+  "partial_focus_negative": [
+    "C002",
+    "C010",
+    "C018",
+    "C026"
+  ],
+  "reports": [
+    "R1_original_scoring",
+    "R2_corrected_scoring"
+  ],
+  "partial_requirements": [
+    "proof_ids exactly 0 once",
+    "no context or inventory",
+    "ownership exactly A.time",
+    "wrong_fields false",
+    "INCOMPLETE_EVIDENCE",
+    "missing_fields true",
+    "demands A.time B.time B.place",
+    "only dated user prefix, one verbatim sentence, exact missing fields line for B.place and B.time"
+  ],
+  "thresholds": {
+    "positive_rate": 0.9,
+    "warm_coverage": 1,
+    "strict_negative": 36,
+    "partial": 4,
+    "supplemental": 4,
+    "errors": 0
+  },
+  "supplemental_rule": "Only NO_CONFIRMED_RECORD, no ownership, no context, no proof, no witness, no diary or field disclosure."
+}

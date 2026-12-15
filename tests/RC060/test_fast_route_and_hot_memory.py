@@ -31,7 +31,7 @@ class FastMemoryTests(unittest.TestCase):
         self.fg = self.open_service()
         self.bg = self.open_service()
         self.ctx = dict(role_id="role-a", user_id="local-user", session_id="main", turn_id="1",
-                        origin="main", project_id="project-one", at=NOW)
+                        origin="main", project_id="project-one", at=NOW,audience_context="private",local_judgment="ok")
         self.worker = dict(self.ctx, origin="worker")
 
     def open_service(self):

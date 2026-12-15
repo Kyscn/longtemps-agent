@@ -47,7 +47,7 @@ def _output(reply, *, with_files=False):
     shape(len(encoded(reply)) <= 512_000, "model output exceeds size limit")
     allowed = {"job_id", "proposals", "observations"}
     if with_files:
-        allowed.add("document_changes")
+        allowed.update(("document_changes","annotations"))
     shape(not (reply.keys() - allowed), "unexpected response keys")
     shape(isinstance(reply.get("proposals"), list) and len(reply["proposals"]) <= 128,
           "expected proposals array with at most 128 items")

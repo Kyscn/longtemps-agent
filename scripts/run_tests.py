@@ -1,4 +1,4 @@
-"""Build the DSH host renderer and run all 13 Python suites (799 tests) + optional Node suites (189 tests)."""
+"""Build the DSH host renderer and run the discovered Python suites and optional Node suites."""
 
 from __future__ import annotations
 

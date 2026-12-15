@@ -12,7 +12,7 @@ import { attach } from "../../dist/host/plugin.js";
 const statement = "好，你记住，有一只可爱的小猫咪，叫做“咕噜”。还有一只可爱的小狗狗，叫做“呼呼”";
 const question = "我和你说过一只可爱的小猫咪，同时我还说起另一个生物，那是什么，叫什么名字";
 const context = (sid, origin = "main") => ({
-  role_id: "role-a", session_id: sid, turn_id: sid + "/r1/1", origin,
+  audience_context:"private",local_judgment:"ok",role_id: "role-a", session_id: sid, turn_id: sid + "/r1/1", origin,
 });
 
 test("new chat with a carried feeling uses the real service and the first host prompt", async t => {
@@ -65,7 +65,7 @@ test("new chat with a carried feeling uses the real service and the first host p
   }}, {topics: []});
 
   async function firstPrompt(sid, text) {
-    const agent = {session: {id: sid}};
+    const agent = {session: {id: sid,header:{audience_context:"private",local_judgment:"ok"}}};
     const message = {id: "1", role: "user", source: {kind: "user"}, content: [{type: "text", text}]};
     hooks.get("agent/inbox/claimed")({agent, message, turn: 1});
     const assembly = {sections: [], contexts: []};

@@ -15,7 +15,9 @@ def _validator_digest():
     # A change to the instructions, evidence adapter protocol or validator starts
     # a new budget. Existing receipts remain available for diagnosis.
     from persona_memory.consolidation import jobs
-    result = sha256(b"extract-slots-v3/v2.1-owner-role")
+    result = sha256(b"extract-slots-v4/annotation-coverage-1")
+    for name in ("annotations.py","inventory_grammar.py"):
+        result.update((Path(__file__).parents[1]/"ledger"/name).read_bytes())
     for name in ("jobs.py", "api.py", "fields.py", "grounding.py", "atomic.py", "intents.py", "sources.py",
                  "corrections.py", "projection.py", "lexicon.py", "lexicon.default.json"):
         result.update(Path(jobs.__file__).with_name(name).read_bytes())
@@ -135,4 +137,5 @@ def report(s, c, p):
         updated.pop("job")
         updated["status"] = state
     return s.commit(c, p["op_id"], snap, [change("batches", key, health), change("batches", job_id, updated)],
-                    result={"state":state, "attempts":ordinal})
+                    result={"state":state, "attempts":ordinal},
+                    annotation_request=dict(job_id=job_id,state="QUARANTINED" if state=="quarantined" else "REJECTED"))

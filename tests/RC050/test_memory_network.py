@@ -49,7 +49,7 @@ class NetworkTest(unittest.TestCase):
         self.store.close()
         self.store=open_store(str(self.path))
         db=self.store._db
-        self.assertEqual(11,db.execute("PRAGMA user_version").fetchone()[0])
+        self.assertEqual(13,db.execute("PRAGMA user_version").fetchone()[0])
         self.assertEqual(before,data(db))
         for i in range(54):
             key=hashlib.sha256(embedding_text(memory(i)).encode()).hexdigest()

@@ -108,6 +108,9 @@ def select_public(s,c,e,snap,slots,recent,phase):
             return items
     if shared and attached:
         return []
+    if not _legacy_history(e):
+        e["shared_reading_missing"]=shared
+        return []
     items=ordinary_public(s,c,e,snap,spec,muted,phase,shared)
     if shared:
         if items:
@@ -298,21 +301,33 @@ def shared_scope():
 def _fast_profile(s,c):
     from persona_memory.persona.api import render_profile
     with s.store._transaction() as db:
-        profile=s.store._current(db,c["role_id"],"profiles","current") or {}
+        profile=s.store._visible_current(db,c["role_id"],"profiles","current") or {}
         entries=profile.get("entries",[])
         def heads(collection,keys):
-            return {k:v for k in set(keys) if (v:=s.store._current(db,c["role_id"],collection,k,live_only=True))}
+            return {k:v for k in set(keys) if (v:=s.store._visible_current(db,c["role_id"],collection,k,live_only=True))}
         memories=heads("memories",(k for row in entries for k in row.get("memory_ids",[])))
         evidence=heads("evidence",(k for row in entries for k in row.get("source_refs",[])))
     return render_profile({**c,"profiles":{"current":profile},"memories":memories,"evidence":evidence,
                            "topic_table":topics()},c["at"],with_identity=True)
 
 
+def _legacy_history(e):
+    delivery=e.get("delivery")
+    return not delivery or delivery["backend"]=="legacy" and delivery["intent"]!="QUIET"
+
+
+def _state_snapshot(s,c,e):
+    from . import hot_memory
+    if not _legacy_history(e):
+        return hot_memory.read_state(s,c)
+    return hot_memory.read_snapshot(s,c,query_text=e["text"],recent_public=e.get("recent_public"))
+
+
 def _fast_prepare(s,c,e,p,route):
     import time
     from . import hot_memory,inner_life
     started=time.perf_counter()
-    hot=hot_memory.read_snapshot(s,c,query_text=e["text"],recent_public=e.get("recent_public"))
+    hot=_state_snapshot(s,c,e)
     elapsed=(time.perf_counter()-started)*1000
     published=_fast_profile(s,c)
     tone=(inner_life.deferred_review(c,e,published["character_text"],hot["mood"]) if p.get("defer_emotion") is True else
@@ -347,7 +362,7 @@ def prepare(s,c,p,*,replay_event=None):
             pending=db.execute("SELECT 1 FROM heads h JOIN versions v USING(role,collection,key,revision) "
                 "WHERE h.role=? AND h.collection='clarifications' AND h.retired=0 AND "
                 "coalesce(json_extract(v.value,'$.status'),'pending') NOT IN ('resolved','closed','answered','cancelled','retired') LIMIT 1",(c["role_id"],)).fetchone()
-            binding=s.store._current(db,c["role_id"],"bindings",c["session_id"]) or {}
+            binding=s.store._visible_current(db,c["role_id"],"bindings",c["session_id"]) or {}
         if pending or binding.get("state","normal") not in ("normal","main","idle"):
             route={"route":"slow","reason":"pending_or_bound"}
     e["route"]=route["route"]
@@ -374,18 +389,23 @@ def prepare(s,c,p,*,replay_event=None):
                 e["reply_to"] = last["assistant_event_ref"]
     if replay_event is None:
         modes.advance_event(s,c,e,snap)
-    snap = profile_snapshot(s,c,s.snapshot(c),e)
-    published = render_profile(snap,c["at"],with_identity=True)
+    from .explicit_memory import _CHECK
+    if _legacy_history(e) or snap["clarifications"] or _CHECK.fullmatch(e["text"]):
+        snap = profile_snapshot(s,c,s.snapshot(c),e)
+        published = render_profile(snap,c["at"],with_identity=True)
+    else:
+        snap.update(ctx=c,topic_table=topics())
+        published=_fast_profile(s,c)
     direct_allowed = p.get("allow_direct_answer") is True
     from persona_memory.skills import skill_digest
-    if (not p.get("with_inner_state") or e.get("affect_version")==skill_digest("affect")) and (e.get("prepared_epoch") == snap["epoch"] and e.get("direct_allowed",False) == direct_allowed
+    history=_legacy_history(e)
+    if e.get("prepared_delivery")==e.get("delivery") and e.get("permission_identity")==tuple(c.get(k) for k in ("audience_context","local_judgment","paragraph_boundary")) and (not p.get("with_inner_state") or e.get("affect_version")==skill_digest("affect")) and (e.get("prepared_epoch") == snap["epoch"] and e.get("direct_allowed",False) == direct_allowed
             and bool(e.get("inner_enabled")) == bool(p.get("with_inner_state"))):
         # Older saved turn bindings predate the character projection metadata.
         if c["origin"]=="main":
             current=e["prepared"]
             if current.get("hot_memory") is not None:
-                from .hot_memory import read_snapshot
-                current["hot_memory"]=read_snapshot(s,c,query_text=e["text"],recent_public=e.get("recent_public"))
+                current["hot_memory"]=_state_snapshot(s,c,e)
                 current["care_state"]=current["hot_memory"]["care_state"]
             else:
                 current["care_state"]=crisis_guard.read(s,c)
@@ -407,10 +427,10 @@ def prepare(s,c,p,*,replay_event=None):
     if sharing:
         mood=None
         e["mood_question"]=None
-    question = None if mood or sharing or quoted_question(e["text"]) else speech_question(e,c)
+    question = None if not history or mood or sharing or quoted_question(e["text"]) else speech_question(e,c)
     e["speech_question"] = question
-    e["anchor_hot_enabled"] = p.get("with_inner_state") is True
-    items = [] if question or mood else select_public(s,c,e,snap,{},e["recent_public"],"prefetch")
+    e["anchor_hot_enabled"] = history and p.get("with_inner_state") is True
+    items = [] if question or mood or not (history or sharing) else select_public(s,c,e,snap,{},e["recent_public"],"prefetch")
     result = {"route":"slow","route_reason":route["reason"],"profile_text":published["text"],"roleplay_active":published["roleplay_active"],
               "rule_topics":published["rule_topics"],
               "public_items":items,"budget":budget(e)}
@@ -420,12 +440,12 @@ def prepare(s,c,p,*,replay_event=None):
         result.update(shared_scope())
     elif question:
         result.update(speak(s,c,e,question))
-    elif not sharing and direct_allowed and not mood and not e.get("quote_lookup"):
+    elif history and not sharing and direct_allowed and not mood and not e.get("quote_lookup"):
         from .exact_answer import identifier_answer
         answer = identifier_answer(s,c,e)
         if answer:
             result.update(answer)
-    if not sharing and not question and not mood and not result.get("verified_answer") and not e.get("quote_lookup"):
+    if history and not sharing and not question and not mood and not result.get("verified_answer") and not e.get("quote_lookup"):
         from persona_memory.associations import projection
         from persona_memory.retrieval.api import build_query
         from persona_memory.retrieval.named_fact import named_fact_query
@@ -447,7 +467,7 @@ def prepare(s,c,p,*,replay_event=None):
     if p.get("with_inner_state") is True:
         from .inner_life import prepare as prepare_emotion
         from . import hot_memory,inner_life
-        result["hot_memory"]=hot_memory.read_snapshot(s,c,query_text=e["text"],recent_public=e.get("recent_public"))
+        result["hot_memory"]=_state_snapshot(s,c,e)
         profile=published["character_text"] if published["roleplay_active"] else ""
         if p.get("defer_emotion") is True:
             result.update(inner_life.deferred_review(c,e,profile,result["hot_memory"]["mood"]))
@@ -465,10 +485,10 @@ def prepare(s,c,p,*,replay_event=None):
         elif not sharing and published["roleplay_active"] and "verified_answer" not in result and direct_allowed:
             from .self_facts import answer as self_answer
             known=self_answer(e["text"],published["text"],items,
-                              recent=e.get("recent_public",()), related=result.get("related_memory",""))
+                              recent=e.get("recent_public",()) if history else (), related=result.get("related_memory",""))
             if known:
                 result["verified_answer"]=known
-        if not sharing and published["roleplay_active"] and not (result.get("verified_answer") or result.get("question")):
+        if history and not sharing and published["roleplay_active"] and not (result.get("verified_answer") or result.get("question")):
             from .followups import suggest
             offered=suggest(s,c,e,snap)
             if offered:
@@ -481,7 +501,7 @@ def prepare(s,c,p,*,replay_event=None):
     if direct_allowed and not sharing and not e.get("care_source"):
         from .explicit_memory import receipt
         result.update(receipt(s,c,e,snap))
-    if not sharing and not result.get("verified_answer") and not items and not result.get("related_memory"):
+    if history and not sharing and not result.get("verified_answer") and not items and not result.get("related_memory"):
         from .speech_recall import recent_detail
         utterance=recent_detail(s,c,e)
         if utterance:
@@ -498,7 +518,7 @@ def prepare(s,c,p,*,replay_event=None):
         from ..retrieval.material import prepared_wire
         e["used_tokens"]=len(prepared_wire(result,e["text"],c["session_id"]).encode())
         result["budget"]=budget(e)
-    e.update(prepared=result, prepared_epoch=snap["epoch"], direct_allowed=direct_allowed)
+    e.update(prepared=result, prepared_delivery=e.get("delivery"), prepared_epoch=snap["epoch"], direct_allowed=direct_allowed)
     return result
 
 
@@ -575,8 +595,7 @@ def append(s,c,p):
                 ("user_event_ref","user_text","assistant_event_ref","assistant_text","completed_at")),
                 "历史回合内容已存在", "conflict")
         return {"turn_ref":key,"epoch":snap["epoch"],"duplicate":True}
-    number = 1 + max((t.get("turn",0) for t in prior.values()
-                      if t.get("session_id") == c["session_id"]),default=0)
+    number = s.store.next_turn_number(c, collection)
     turn = {k:p[k] for k in ("user_event_ref","user_text","assistant_event_ref","assistant_text","completed_at")}
     turn.update(evidence(c,e), ref=p["user_event_ref"], turn=number, completed=True,
                 turn_seq=number, turn_ref=key, role_id=c["role_id"])
@@ -615,11 +634,11 @@ def append(s,c,p):
     # 原始时间取宿主的完成时间；已预登记的用户消息保留其真实到达时间。
     if "used_items" not in e:
         turn["at"] = p["completed_at"]
-    if not egg and any(w in e["text"] for w in ("？","?","哪","什么","回忆")):
+    if not egg and _legacy_history(e) and any(w in e["text"] for w in ("？","?","哪","什么","回忆")):
         from .modes import target
         turn["discussed_event_ref"] = target(s,c,e,None)[0]
     old_evidence = s.store.records(c,"evidence") if not egg else {}
-    changes = [change(collection,key,turn)]
+    changes = [dict(change(collection,key,turn), create_turn=True)]
     exports = [{"object_kind":"egg_turn" if egg else "turn","object_id":key}]
     if egg:
         summary_key,summary = egg_summary(c,prior,turn)

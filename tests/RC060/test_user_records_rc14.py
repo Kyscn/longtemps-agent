@@ -31,7 +31,7 @@ class UserRecords(unittest.TestCase):
         self.addCleanup(self.s.close)
         self.s.embedding.request = mock_model
         self.ctx = dict(role_id="role-one", session_id="s", user_id="u", turn_id="turn", origin="main",
-                        project_id="studio", at=AT)
+                        project_id="studio", at=AT,audience_context="private",local_judgment="ok")
         self.store = self.s.store
         self.n = 0
 

@@ -6,7 +6,7 @@ LLM API keys):
 
 1. Fact-grounded memory commits with exact quote verification (`turn.append` -> `job.prepare` -> `job.complete`).
 2. Physical safety priority: allergy boundaries stay protected in hot memory even when high-importance rules compete for top slots.
-3. Scoped hot-memory tail gating (`0.6.0-rc.27`):
+3. Scoped hot-memory tail gating:
    - Unrelated casual chat -> standing agreement stays silent; only safety/relevant tail items enter within <= 300 B.
    - Matching external-drafting request -> standing agreement triggers and preserves both bans + written-confirmation exception within <= 300 B.
 4. Strict 600-byte UTF-8 core retrieval box with provenance.
@@ -138,7 +138,15 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
     workspace.mkdir(parents=True, exist_ok=True)
 
     service = Service(db_path, workspace, clock=lambda: now, small_library=True)
-    worker_ctx = {"role_id": ROLE_ID, "user_id": USER_ID, "session_id": "worker", "turn_id": "worker/1", "origin": "worker"}
+    # 仅用于本地虚构示例。实际集成必须由可信宿主状态决定听众范围与本地判断，
+    # 严禁由模型声明或全局硬编码放行。
+    demo_context = {
+        "role_id": ROLE_ID,
+        "user_id": USER_ID,
+        "audience_context": "private",
+        "local_judgment": "ok",
+    }
+    worker_ctx = {**demo_context, "session_id": "worker", "turn_id": "worker/1", "origin": "worker"}
     counter = 0
 
     def call(method: str, ctx: dict, payload: dict) -> dict:
@@ -148,7 +156,7 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
 
     try:
         print("=" * 72)
-        print("Longtemps v1.0 Quickstart — Pure Python Stdlib + SQLite WAL (0 API Keys)")
+        print("Longtemps v2.0.0 Quickstart — Pure Python Stdlib + SQLite WAL (0 API Keys)")
         print("=" * 72)
 
         # 1. Record three realistic conversation turns
@@ -159,7 +167,7 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
         ]
         for sid, ref, user_text, assistant_text in turns:
             now += timedelta(minutes=1)
-            ctx = {"role_id": ROLE_ID, "user_id": USER_ID, "session_id": sid, "turn_id": ref, "origin": "main"}
+            ctx = {**demo_context, "session_id": sid, "turn_id": ref, "origin": "main"}
             call(
                 "turn.append",
                 ctx,
@@ -240,7 +248,7 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
         # 3. Turn A: Unrelated personal writing -> scoped agreement stays SILENT, allergy stays PROTECTED
         now += timedelta(hours=2)
         q_unrelated = "帮我写一张给妈妈的生日贺卡"
-        ctx_a = {"role_id": ROLE_ID, "user_id": USER_ID, "session_id": "s3", "turn_id": "s3/t1", "origin": "main"}
+        ctx_a = {**demo_context, "session_id": "s3", "turn_id": "s3/t1", "origin": "main"}
         prep_a = call(
             "turn.prepare",
             ctx_a,
@@ -257,7 +265,7 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
 
         # 4. Turn B: Matching external drafting request -> standing agreement triggers with FULL exception clause
         q_trigger = "把这些结果润色成可以交给客户的版本"
-        ctx_b = {"role_id": ROLE_ID, "user_id": USER_ID, "session_id": "s4", "turn_id": "s4/t1", "origin": "main"}
+        ctx_b = {**demo_context, "session_id": "s4", "turn_id": "s4/t1", "origin": "main"}
         prep_b = call(
             "turn.prepare",
             ctx_b,
@@ -277,7 +285,7 @@ def run_quickstart(keep_db: Path | None = None, force: bool = False) -> None:
 
         # 5. Turn C: Exact memory lookup inside the strict 600-byte UTF-8 core box
         q_recall = "上次汤太咸的那家面馆叫什么？"
-        ctx_c = {"role_id": ROLE_ID, "user_id": USER_ID, "session_id": "s5", "turn_id": "s5/t1", "origin": "main"}
+        ctx_c = {**demo_context, "session_id": "s5", "turn_id": "s5/t1", "origin": "main"}
         call(
             "turn.prepare",
             ctx_c,

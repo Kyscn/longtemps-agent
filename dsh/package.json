@@ -1,6 +1,6 @@
 {
   "name": "longtemps-dsh",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "description": "成长型 AI 人设与跨项目对话记忆，支持自动整理、角色设置和本地记忆网入口。",
   "type": "module",
   "main": "./dist/index.js",

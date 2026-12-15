@@ -255,7 +255,7 @@ class OnDiskTest(unittest.TestCase):
                 with self.assertRaises(StoreError):
                     reopened.rpc_receipt(CTX, op, "different")
                 self.assertEqual({op}, set(reopened.records(CTX, "batches")))
-                self.assertEqual(11, reopened._db.execute("pragma user_version").fetchone()[0])
+                self.assertEqual(13, reopened._db.execute("pragma user_version").fetchone()[0])
 
     def test_outbox_fixed_versions_lease_and_restart(self):
         with tempfile.TemporaryDirectory() as tmp:

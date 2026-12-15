@@ -517,6 +517,10 @@
       setDraft({
         enabled:value.enabled,
         eggEnabled:value.eggEnabled,
+        privacyMode:value.privacyMode===true,
+        autoConsolidate:value.autoConsolidate!==false,
+        localOnlyMode:value.localOnlyMode===true,
+        allowHostTools:value.allowHostTools ?? true,
         source:value.source || "text",
         text:value.text || "",
         path:value.path || "",
@@ -577,10 +581,10 @@
       }
     }
 
-    const toggle = (name: string, description: string, value: boolean, onChange: any) => h("label", {className:"dpm-toggle"},
+    const toggle = (name: string, description: string, value: boolean, onChange: any, disabled=false) => h("label", {className:"dpm-toggle"},
       h("input", {
         type:"checkbox",
-        checked:value,
+        checked:value,disabled,
         onChange:(e: any) => onChange(e.target.checked),
       }),
       h("span", {className:"dpm-toggle-copy"},
@@ -614,6 +618,11 @@
       h("fieldset", {disabled:busy, className:"dpm-fieldset"},
         h("div", {className:"dpm-toggle-grid"},
           toggle("启用人设与记忆", "启用角色扮演、逐字记忆整理、长期约定与跨对话关联。", draft.enabled, (value: boolean) => change("enabled", value)),
+          toggle("隐私模式", "对所有角色生效。仅将当轮输入交给可信本地模型，暂停记忆和后台任务。", draft.privacyMode, (v:boolean)=>change("privacyMode",v)),
+          toggle("自动整理记忆", "为当前角色自动整理已保存的聊天。关闭后仍可手动整理。", draft.autoConsolidate, (v:boolean)=>change("autoConsolidate",v)),
+          toggle("仅使用本地模型", "当前角色仅使用本地模型和记忆工具。", draft.localOnlyMode, (v:boolean)=>change("localOnlyMode",v)),
+          toggle("允许使用宿主联网与其他工具（外网隔离）", draft.localOnlyMode ? "仅使用本地模型时已阻止宿主工具。" : "工具原文单独保存，不计入个人经历。",
+            !draft.localOnlyMode && draft.allowHostTools, (v:boolean)=>change("allowHostTools",v), draft.localOnlyMode),
           toggle("启用记忆彩蛋", "允许通过 /egg 与 /dream 进入独立保存的记忆彩蛋会话。", draft.eggEnabled, (value: boolean) => change("eggEnabled", value)),
         ),
         h("div", {className:"dpm-source-grid" + (draft.source === "file" ? "" : " is-single")},
@@ -676,7 +685,34 @@
     );
   }
 
-  function MemoryGraph({initialQueue}: any) {
+  function StarGraph({roleId}:any) {
+    const [graph,setGraph]=useState<any>(null);
+    const [error,setError]=useState("");
+    const [revision,reload]=useState(0);
+    useEffect(()=>{
+      const controller=new AbortController();
+      setGraph(null); setError("");
+      request("star-graph",roleId ? {roleId} : undefined,controller.signal)
+        .then(value=>{ if (!controller.signal.aborted) setGraph(value); })
+        .catch(cause=>{ if (!controller.signal.aborted) setError(cause.message); });
+      return ()=>controller.abort();
+    },[roleId,revision]);
+    const nodes=graph?.nodes ?? [];
+    const events=nodes.filter((n:any)=>n.kind==="event");
+    const hubs=nodes.filter((n:any)=>n.kind!=="event");
+    const layer=(title:string,rows:any[])=>h("div",null,h("h4",null,title+" · "+rows.length),
+      rows.length>0 && h("ul",null,...rows.map(n=>h("li",{key:JSON.stringify([n.kind,n.key])},n.label))));
+    return h("section",{className:"dpm-card dpm-stack","aria-label":"只读星图"},
+      h("div",{className:"dpm-card-head"},h("div",null,h("h3",null,"只读星图"),
+        h("p",{className:"dpm-muted"},"按当前角色的读取权限展示事件和关联线索。")),
+        btn("刷新星图",{onClick:()=>{setGraph(null);setError("");reload(revision+1);}})),
+      error ? h("p",{role:"alert"},error) : !graph ? h("p",{role:"status"},"正在读取星图…") :
+      nodes.length ? h(React.Fragment,null,h("p",null,nodes.length+" 个节点 · "+graph.links.length+" 条连边"),
+        h("div",{className:"dpm-toggle-grid"},layer("事件",events),layer("枢纽",hubs))) :
+      h("p",{className:"dpm-muted"},"当前角色暂无可展示的记忆节点。"));
+  }
+
+  function MemoryGraph({initialQueue,roleId}: any) {
     const [rawUrl, setRawUrl] = useState(() => {
       try { return localStorage.getItem(VISUALIZER_STORAGE_KEY) || DEFAULT_VISUALIZER_URL; }
       catch { return DEFAULT_VISUALIZER_URL; }
@@ -773,6 +809,7 @@
     const progress = ratio(queue?.processed, queue?.total);
 
     return h("div", {className:"dpm-stack"},
+      h(StarGraph,{roleId}),
       h("section", {className:"dpm-card dpm-stack", "aria-label":"打开本地记忆网"},
         h("div", {className:"dpm-card-head"},
           h("div", null,
@@ -1336,7 +1373,7 @@
           role:"tabpanel",
           id:"dpm-panel-graph",
           "aria-labelledby":"dpm-tab-graph",
-        }, h(MemoryGraph, {key:roleId, initialQueue:queue})),
+        }, h(MemoryGraph, {key:roleId, roleId, initialQueue:queue})),
         tab === "guide" && h("div", {
           className:"dpm-stack",
           role:"tabpanel",

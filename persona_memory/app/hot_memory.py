@@ -47,8 +47,8 @@ def _flags(s,db,c,targets=None):
         rows=s.store._records(db,c["role_id"],"feedback").values()
     else:
         keys=(stable_id("feedback",c["user_id"],target) for target in set(targets) if target)
-        rows=(s.store._current(db,c["role_id"],"feedback",key) or {} for key in keys)
-    return {r["target"] for r in rows if r.get("user_id")==c["user_id"] and (r.get("mute") or r.get("wrong"))}
+        rows=(s.store._visible_current(db,c["role_id"],"feedback",key) or {} for key in keys)
+    return s.store._restricted(db,c["role_id"])[0] | {r["target"] for r in rows if r.get("user_id")==c["user_id"] and (r.get("mute") or r.get("wrong"))}
 
 
 def _exempt(m):
@@ -169,7 +169,7 @@ def _eligible(s,db,c,m,lineage,hidden):
         if (not hit.get("text") or hit.get("restricted") and not hit.get("only_hidden_slice")
                 or not any(x["memory_id"]==mid for x,_ in hit.get("memories",()))):
             return None
-        source=s.store._current(db,role,"evidence",ref) or {}
+        source=s.store._visible_current(db,role,"evidence",ref) or {}
         locations.append(source)
     projects={p["project_id"] for p in locations if p.get("project_id")}
     global_scope=m.get("scope") in ("global","every_turn") and not m.get("attachment") and not m.get("private")
@@ -225,7 +225,7 @@ def refresh_snapshot(s,c,*,unmuted=None):
         with s.store._transaction() as db:
             check_persisted_role(db,role)
             epoch=s.store._epoch(db,role)
-            if (s.store._current(db,role,"subconscious","mood") or {}).get("revision")!=rev:
+            if (s.store._visible_current(db,role,"subconscious","mood") or {}).get("revision")!=rev:
                 continue
             hidden=s.store._hidden_targets(db,role,c["user_id"]);selected=[]
             for raw,owner in db.execute("SELECT d.value,l.owner_role FROM active_docs d LEFT JOIN memory_lineage l "
@@ -283,7 +283,7 @@ def update_cooldown_on_append(s,c,*,mentioned_ids,user_text,turn_counter,transac
         current=list(dict.fromkeys(mentioned_ids))
         role=c["role_id"]
         for mid in set(previous+current):
-            memory=store._current(db,role,"memories",mid,live_only=True)
+            memory=store._visible_current(db,role,"memories",mid,live_only=True)
             if not memory:continue
             if mid in current:
                 db.execute("UPDATE memory_lineage SET last_mentioned_turn=?,updated_at=? WHERE role=? AND memory_id=?",
@@ -302,24 +302,34 @@ def update_cooldown_on_append(s,c,*,mentioned_ids,user_text,turn_counter,transac
 
 
 def read_snapshot(s,c,*,filter_cooldown=True,query_text=None,recent_public=None):
+    return _snapshot(s,c,True,filter_cooldown,query_text,recent_public)
+
+
+def read_state(s,c):
+    return _snapshot(s,c,False)
+
+
+def _snapshot(s,c,history,filter_cooldown=True,query_text=None,recent_public=None):
     from . import mood_dynamics as dynamics
     result={"mood":{"emotion_text":"平静","emotion_tone":"平静","items":[]},"top_memories":[],"care_state":{},
             "turn_counter":0,"snapshot_version":0,"source_epoch":0}
     with s.store._transaction() as db:
-        row = _row(db,c)
-        dirty = row is not None and row["source_epoch"] < 0
+        row = _row(db,c) if history else None
+        dirty = history and row is not None and row["source_epoch"] < 0
     preview = refresh_snapshot(s,c) if dirty else None
     result["care_state"]=crisis_guard.read(s,c)
     with s.store._transaction() as db:
-        row=_row(db,c)
+        row=(_row(db,c) if history else db.execute(
+            "SELECT mood_json,turn_counter,snapshot_version,source_epoch FROM hot_memory_snapshots WHERE role=? AND user_id=?",
+            (c["role_id"],c["user_id"])).fetchone())
         if row:
             for k in ("snapshot_version","source_epoch","turn_counter"):result[k]=row[k]
         role=c["role_id"]
         mood=json.loads(row["mood_json"]) if row else {}
-        top=json.loads(row["top_memories_json"])[:3] if row else []
+        top=json.loads(row["top_memories_json"])[:3] if history and row else []
         if dirty and getattr(s.store, "read_only", False):
             top = preview or []
-        stored=s.store._current(db,role,"subconscious","mood") or {}
+        stored=s.store._visible_current(db,role,"subconscious","mood") or {}
         live={x["ref"]:x for x in dynamics.live(stored.get("items",[]),c["at"]) if instant(x["at"])<=instant(c["at"])} if stored.get("user_id")==c["user_id"] else {}
         if mood.get("revision")!=stored.get("revision"):
             # A pre-upgrade database or a legacy writer may have no corresponding cached mood.

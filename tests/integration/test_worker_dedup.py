@@ -91,6 +91,11 @@ class WorkerDedupTest(unittest.TestCase):
             self.assertTrue(reply["ok"],reply)
             return reply["result"]
         args = {"purpose":"extract","source_session_id":"s2"}
+        denied=self.service.handle({"type":"request","contract":"1.0","request_id":"unauthorized",
+                                    "context":self.ctx,"method":"job.prepare","payload":args})
+        self.assertFalse(denied["ok"])
+        self.assertEqual(denied["error"]["code"],"denied")
+        self.ctx.update(audience_context="private",local_judgment="ok")
         job = rpc("job.prepare",args)["job"]
         previous = json.loads(job["messages"][-1]["content"])["candidates"]
         self.assertEqual(["m-matched"],[r["memory_id"] for r in previous])

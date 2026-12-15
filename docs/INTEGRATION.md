@@ -1,122 +1,61 @@
-# Minimal Host Integration Contract
+# Longtemps v2.0.0 · Integration / 接入
 
-Longtemps ships with an official **DeepSeek Harness (DSH)** adapter (`dsh/`), but the core engine (`persona_memory`) is host-agnostic and runs on **pure Python 3.11+ stdlib + SQLite WAL** with zero third-party dependencies.
+## 1 · Standalone Python / 独立使用
 
-This document specifies the **exact minimum boundary** required to integrate Longtemps into any Python/TypeScript/MCP/LangGraph/OpenAI Agents host so you can evaluate integration cost upfront.
+Use Python 3.11+ with SQLite FTS5. Set `PYTHONDONTWRITEBYTECODE=1` and run `python -B -X utf8 examples/quickstart.py` from the source root. [The example](../examples/quickstart.py) needs no API key. It uses a temporary database and supplied extraction results to demonstrate standalone hot memory and core retrieval. It does not exercise the full DSH ledger or streaming delivery checks. For a real integration, derive `audience_context` and `local_judgment` from trusted host state on each request. Never let the model declare them or hard-code blanket permission. The snippet below checks service readiness.
 
----
-
-## 1. What Your Host Must Provide vs. What Longtemps Handles
-
-| Responsibility | Provided by Your Host | Handled by Longtemps (`persona_memory`) |
-| --- | --- | --- |
-| Identity & Routing | `role_id`, `user_id`, `session_id`, `turn_id` | Strict per-user / per-role / per-project isolation |
-| Foreground Chat Turn | Pass user text before replying & append final reply after | 600B UTF-8 core box prefetch, `<= 300 B` scoped hot tail, 3-turn cooldown, deduplication |
-| Optional Background Extraction | Call your chosen LLM using `job.prepare` bundle and pass JSON proposals to `job.complete` | Deterministic quote verification (`direct_statement`), speaker isolation, three-color graylist, SQLite WAL migrations (`v1..v11`) |
-| Optional Local Vectors | None required (BM25 + graph works out of the box); optional local Ollama (`qwen3-embedding:0.6b`) | Hybrid RRF fusion + 2-hop semantic graph expansion |
-
----
-
-## 2. The Minimal 4-Method RPC Contract
-
-Every call goes through `Service.handle(envelope)` in [`persona_memory/app/service.py`](../persona_memory/app/service.py) using contract `"1.0"`:
+使用 Python 3.11 及以上版本和支持 FTS5 的 SQLite。在源码根目录按上述命令运行，无需密钥。示例使用临时库和预置提取结果，仅演示独立热记忆与核心检索，未覆盖 DSH 完整账本和流式护栏。实际接入时，每次请求的听众范围与本地判断都必须由可信宿主状态决定，严禁由模型声明或全局硬编码放行。下方代码可单独检查服务是否就绪。
 
 ```python
-{
-    "type": "request",
-    "contract": "1.0",
-    "request_id": "<unique-id>",
-    "method": "<method-name>",
-    "context": {
-        "role_id": "assistant-a",
-        "user_id": "user-1",
-        "session_id": "s1",
-        "turn_id": "s1/t1",
-        "origin": "main",  # "main" for foreground chat, "worker" for background jobs
-    },
-    "payload": { ... },
-}
-```
-
-### Core Loop (4 Methods)
-
-1. **`turn.prepare`** — *Before generating a reply*
-   - **Required payload**: `user_event_ref`, `user_text`, `recent_public` (list of recent public turn strings/dicts).
-   - **Recommended flags**: `with_inner_state=True`, `defer_emotion=True`.
-   - **Returns**: `public_items` (bounded core-box items) and `hot_memory.top_memories` (scoped `<= 300 B` tail candidates after safety priority & scope gating).
-2. **`turn.append`** — *After generating a reply*
-   - **Required payload**: `op_id`, `user_event_ref`, `user_text`, `assistant_event_ref`, `assistant_text`, `completed_at` (timezone-aware ISO-8601).
-   - **Effect**: Persists the immutable evidence turn (anchored for quote verification) and advances the 3-turn hot-memory cooldown transactionally.
-3. **`memory.query`** — *On-demand explicit recall (tool call)*
-   - **Required payload**: `user_event_ref`, `query` (`intent`, `asked_key`, `topics`, `scene_cues`, etc.).
-   - **Security invariant**: Must be called for a `user_event_ref` already authorized by `turn.prepare` in that turn (prevents unauthorized ad-hoc DB probing).
-   - **Returns**: Verified `public_items` packed strictly within the **600-byte UTF-8** budget (`token_count <= 600`).
-4. **`job.prepare` + `job.complete`** — *Async background consolidation (`origin="worker"`)*
-   - `job.prepare` (`{"purpose": "extract", "source_session_id": "..."}`) returns unextracted turns and evidence refs.
-   - Your host LLM emits structured `proposals` with `evidence_refs` and verbatim `quotes`.
-   - `job.complete` (`{"op_id": "...", "job_id": "...", "output": {"proposals": [...]}}`) deterministically verifies every quote, enforces speaker isolation, assigns Green/Yellow graylist states, and commits atomically.
-   - Follow with `hot_memory.refresh_snapshot(service, worker_ctx_with_at)` to refresh the physical 3-slot hot snapshot.
-
-### Optional Governance Hooks
-
-- **`reply.basis`** (`session`, `message`): Re-verifies which committed memories actually supported a past reply ([`persona_memory/app/reply_basis.py`](../persona_memory/app/reply_basis.py)).
-- **`memory.action`** (`op_id`, `action`, `user_event_ref`, `target_hint`): Supports user-triggered `"wrong"` / `"mute"` / undo actions, turning mistaken cards red and capturing reversible private regression cases ([`persona_memory/app/regression_capture.py`](../persona_memory/app/regression_capture.py)).
-- **`regression.list` / `regression.replay`** (`origin="worker"`): Read-only (`PRAGMA query_only=ON`) replay checks ensuring red-carded memories stay blocked.
-
----
-
-## 3. Minimal Runnable Python Host (~35 Lines, 0 External Deps)
-
-```python
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from persona_memory.app.service import Service
-from persona_memory.app import hot_memory
-from persona_memory.retrieval.answer_value import hot_text
 
-TZ = timezone(timedelta(hours=8))
-now = datetime(2026, 12, 9, 10, 0, tzinfo=TZ)
-
-def rpc(svc, rid, method, ctx, payload):
-    res = svc.handle({"type": "request", "contract": "1.0", "request_id": rid,
-                      "method": method, "context": ctx, "payload": payload})
-    assert res["ok"], res
-    return res["result"]
-
-with Service(Path("./my_agent.sqlite3"), Path("./my_workspace"), clock=lambda: now) as svc:
-    ctx = {"role_id": "agent-1", "user_id": "u1", "session_id": "s1", "turn_id": "s1/t1", "origin": "main"}
-    # 1. Prepare context before LLM reply
-    prep = rpc(svc, "r1", "turn.prepare", ctx, {
-        "user_event_ref": "s1/t1", "user_text": "我对花生油严重过敏。",
-        "recent_public": [], "with_inner_state": True, "defer_emotion": True,
-    })
-    prompt_snippet = hot_text(prep["hot_memory"]["top_memories"], prep.get("public_items", []))
-    # 2. Persist completed turn after LLM reply
-    now += timedelta(minutes=1)
-    rpc(svc, "r2", "turn.append", ctx, {
-        "op_id": "op-s1-t1", "user_event_ref": "s1/t1", "user_text": "我对花生油严重过敏。",
-        "assistant_event_ref": "s1/t1-reply", "assistant_text": "记住了，以后会严格避开花生油。",
-        "completed_at": now.isoformat(),
-    })
-    # 3. Query on demand in a later session (prepare first to authorize the turn's user_event_ref)
-    ctx_s2 = {**ctx, "session_id": "s2", "turn_id": "s2/t1"}
-    rpc(svc, "r3", "turn.prepare", ctx_s2, {
-        "user_event_ref": "s2/t1", "user_text": "今晚点外卖要注意什么？",
-        "recent_public": [], "with_inner_state": True, "defer_emotion": True,
-    })
-    recall = rpc(svc, "r4", "memory.query", ctx_s2, {
-        "user_event_ref": "s2/t1",
-        "query": {"intent": "exact", "asked_key": "allergy", "topics": ["饮食"], "scene_cues": ["过敏"]},
-    })
-    print("Recall items:", len(recall.get("public_items", [])), "Prompt bytes:", len(prompt_snippet.encode("utf-8")))
+with TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    service = Service(root / "demo.sqlite3", root / "roles")
+    try:
+        reply = service.handle({
+            "type": "request", "contract": "1.0", "request_id": "demo",
+            "method": "health", "context": {}, "payload": {}
+        })
+        assert reply["ok"] and reply["result"]["ready"]
+    finally:
+        service.close()
 ```
 
-For a complete end-to-end runnable script including background `job.prepare` / `job.complete`, quote-grounded allergy & standing-agreement commits, and scoped tail gating, see [`examples/quickstart.py`](../examples/quickstart.py).
+Use the example’s `_rpc` helper as a reference for `Service.handle` envelopes and error handling. Check the reply before treating a call as committed. Main schema `user_version=13`.
 
----
+参考示例的 `_rpc` 构造请求并处理错误。只有成功回执才能作为提交依据。主库架构版本为 13。
 
-## 4. Mapping to Other Ecosystems (MCP / LangGraph / OpenAI Agents)
+## 2 · Ledger host / 账本宿主
 
-- **MCP Server**: Expose `memory.query` as a read tool, `turn.prepare` / `turn.append` as session hooks or lifecycle tools, and run `job.prepare` → LLM extraction → `job.complete` in a background worker loop.
-- **LangGraph / OpenAI Agents**: Inject `turn.prepare` output into a pre-model hook (ephemeral tail appended after the prompt prefix so KV-cache stays intact) and call `turn.append` in a post-model node.
-- **Non-Python Hosts (Node / Go / Rust)**: Spawn `persona_memory` as a local JSON-RPC sidecar over stdin/stdout (see [`dsh/src/host/client.ts`](../dsh/src/host/client.ts) for the production reference implementation).
+| Step / 步骤 | Contract / 契约 |
+|---|---|
+| Identity / 身份 | Bind `role_id`, `session_id`, `turn_id`, origin, audience and local judgment. Use distinct event references per speaker. 宿主绑定身份和听众，为不同说话人分配独立事件引用。 |
+| Read / 读取 | Check `ledger.privacy` before `ledger.prepare_cue`. Supply `text` and the user event reference. Check mode, evidence status and `proof_ids`. Respect silence, missing fields and external labels. 先查权限，再取线索。静音、缺项和外部来源标记都要保留。 |
+| Record / 记录 | `turn.append` takes `op_id`, user and assistant event references, texts and `completed_at`. Use `ledger.ingest_turn` for authorized source spans and `ledger.record_external_tool` for separate external material. 重试同一操作复用编号和内容，账本原文与工具材料分别写入。 |
+| Extract / 整理 | `job.prepare` with `purpose=extract` yields work when available. Have a worker produce structured output. Submit `op_id`, `job_id` and `output` to `job.complete`. Check accepted results and source anchors. 后台取得任务并生成结构化结果，提交后核查被接受的条目及引文。 |
+| Refresh / 刷新 | Schedule `ledger.sync_index` outside the foreground. Revalidate before publishing or delivering. 后台同步索引，发布和交付前复核授权。 |
+
+**Permission rules / 授权规则** · The effective audience is private only if all supplied inputs agree. For local judgment, `error` takes precedence over `offline`, then `uncertain`, then `ok`. Invalid values fail closed. Managed requests bind a runtime ID and global, role, session and turn generations. Discard a stale result even when the transport reported success.
+
+听众判断取严格交集。缺失或冲突不能扩大权限。受管请求须匹配运行实例及全局、角色、会话、回合四级代次。传输成功也要丢弃失效结果。参见[授权实现](../dsh/src/host/runtime-authority.ts)与[账本接口](../persona_memory/ledger/rpc.py)。
+
+<a id="embeddings"></a>
+
+### Local embeddings / 本地向量
+
+Default `hybrid` can contact Ollama at `127.0.0.1:11434` for `qwen3-embedding:0.6b`. For optional integration, make that model available in your local Ollama installation and verify its name in `ollama list`. Unavailable embeddings can fall back to lexical matching. Set `PERSONA_MEMORY_RETRIEVAL_ARM=lexical` before constructing the Python service to select lexical retrieval. This setting does not disable every host startup operation.
+
+默认混合检索会尝试连接本机服务。可选集成时在本地 Ollama 安装对应模型，用 `ollama list` 核对名称。服务不可用时可以回退到词法匹配。在实例化服务前设置上述环境变量可选择词法路径。宿主另有预热及同步调用，该设置不能当作全局断网开关。
+
+## 3 · DSH adapter / 专属行为
+
+[The adapter](../dsh/src/host/plugin.ts) requests 500 UTF-8 bytes for ordinary cues, 260 during active care and 600 for inventories. Explicit forced recall defaults to 600. The elastic limit is 1,500 bytes. The host separately checks material size, evidence ownership and delivery state.
+
+普通线索预算 500 字节，关怀状态 260 字节，盘点 600 字节，强制召回默认 600 字节，弹性上限 1,500 字节。不能据此推断整个提示词的大小。
+
+The DSH entry enables ledger recall by default. Protected streams may be buffered, rewritten or blocked. Session flush coordinates pending work. Role and setting changes invalidate stale tickets. Disposal cancels work and closes clients.
+
+DSH 入口默认启用账本召回。受保护的流可以缓冲、改写或阻断。会话刷新协调未完成任务，角色和设置变化会使旧凭据失效，卸载运行实例时取消任务并关闭客户端。[安装与校验](../dsh/README.md)

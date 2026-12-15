@@ -1,13 +1,13 @@
 import {runEgg, runIsolatedRecall} from "../isolation/api.ts";
 import {stageFailure, textContent, WorkerFailure} from "./models.ts";
-import {containsSensitiveMaterial} from "./privacy.ts";
+import {containsSensitiveMaterial,credentialValue} from "./privacy.ts";
 
 export const isEggSession = (id: string) => /^egg[-_]/u.test(id);
 const disabled = "彩蛋已关闭，可在插件设置中启用。";
 const reopen = "这个彩蛋当前没有开启。请在原聊天输入 /egg，再继续发言。";
 const enterNotice = (id: string) => "彩蛋会话 "+id+"\n在「记忆彩蛋」直接聊天，也可以输入 /dream 加台词。输入 /egg exit 返回原聊天。";
 
-export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addCommand,roles,selectEgg}: any) {
+export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addCommand,roles,selectEgg,allowEgg,control}: any) {
   const enabled = () => flags().enabled && flags().eggEnabled;
   const replies = new Map<string,Promise<string>>();
   const openings = new Map<string,Promise<any>>();
@@ -45,6 +45,7 @@ export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addComman
   async function route(i: any, action: string) {
     const sid = String(i.agent.session.id);
     const c = trusted(sid,String(i.commandId),isEggSession(sid) ? "egg" : "main",i.agent);
+    if(c.audience_context!=="private" || c.local_judgment!=="ok")throw new WorkerFailure("彩蛋需要独处授权。");
     try {
       if(roles && !isEggSession(sid)) await roles.bind(i.agent.session,c.role_id);
       return await client.call("session.egg",c,{action,...(action==="locate" ? {} : {op_id:sid+"/"+i.commandId+"-egg"})});
@@ -60,6 +61,10 @@ export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addComman
     signal?.throwIfAborted();
     const sid = String(agent.session.id), ref = sid+"/"+turn;
     const c = trusted(sid,turn,"egg",agent);
+    if(credentialValue(text))throw new WorkerFailure("彩蛋不能记录凭证。");
+    const revocation=control?.(c.role_id,sid)?.signal;
+    if(revocation)signal=signal?AbortSignal.any([signal,revocation]):revocation;
+    if(c.audience_context!=="private" || c.local_judgment!=="ok")throw new WorkerFailure("彩蛋需要独处授权。");
     const p = {user_event_ref:ref,user_text:text,recent_public:[]};
     const send = sender(agent,true,signal,{isEgg:true,sensitive:sensitive || containsSensitiveMaterial(text)});
     let stage = "准备彩蛋对话";
@@ -109,6 +114,7 @@ export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addComman
   }
 
   addCommand("egg","打开记忆彩蛋，或用 exit 返回原聊天",async (i:any)=>{
+    if (!allowEgg(i.agent,i))throw new WorkerFailure("彩蛋需要独处授权。");
     const arg = i.rawInput.trim();
     if (arg && arg!=="exit") throw new WorkerFailure("输入 /egg 进入彩蛋，或输入 /egg exit 返回原聊天。");
     if (!arg && !enabled()) return disabled;
@@ -120,6 +126,7 @@ export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addComman
 
   addCommand("dream","向独立彩蛋会话发送台词",async (i:any)=>{
     if (!enabled()) return disabled;
+    if (!allowEgg(i.agent,i))throw new WorkerFailure("彩蛋需要独处授权。");
     const text = i.rawInput.trim();
     if (!text) throw new WorkerFailure("请在 /dream 后加上台词，例如 /dream 你好。");
     if (isEggSession(String(i.agent.session.id))) return reply(i.agent,String(i.commandId),text,i.signal);
@@ -153,6 +160,7 @@ export function attachEgg(ctx: any, client: any, {flags,trusted,sender,addComman
     const decision = await next();
     if (decision.kind!=="enter") return decision;
     const messages = event.messages.filter((m:any)=>m.role==="user" && m.source?.kind==="user");
+    if (!allowEgg(event.agent,event))throw new WorkerFailure("彩蛋需要独处授权。");
     if (!messages.length) return {kind:"reject"};
     if (messages.some((m:any)=>m.content.some((b:any)=>b.type!=="text")))
       throw new WorkerFailure("彩蛋目前支持文字消息，请用文字发言。");

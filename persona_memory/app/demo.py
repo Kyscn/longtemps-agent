@@ -29,7 +29,7 @@ def contains(value, text):
 
 
 def context(session, turn=1, origin="main"):
-    return {"role_id": ROLE, "session_id": session, "turn_id": f"{session}/r{turn:06d}", "origin": origin}
+    return {"audience_context":"private","local_judgment":"ok","role_id": ROLE, "session_id": session, "turn_id": f"{session}/r{turn:06d}", "origin": origin}
 
 
 def creation(ref, quote, kind, body, attrs, **fields):

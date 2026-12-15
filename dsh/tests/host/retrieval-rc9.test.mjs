@@ -57,13 +57,13 @@ test("provider receives the tail once while the frozen session and following tur
   ctx.llm.stream=req=>hooks.get("llm/stream")(req,async function*(){
     out.push(req.messages);yield {type:"finish",reason:{kind:"stop"}};
   });
-  const client={async call(method,c,p){
+  const client={async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="turn.prepare")return {public_items:[],hot_memory:{top_memories:p.user_text==="发票应该寄到哪个窗口？"?[{...hot[2],body:"我生病了，暂时不能去看医生。"},...hot.slice(0,2)]:[]}};
     if(method==="turn.append")writes.push(p);
     return {};
   },close(){}};
   attach(ctx,client,{topics:[],expressionGuard:false,autoDelayMs:60000});
-  const agent={session:{id:"tail-test"}},history=[];
+  const agent={session:{id:"tail-test",header:{audience_context:"private",local_judgment:"ok"}}},history=[];
   try{
     for(const [index,text] of ["发票应该寄到哪个窗口？","晚上好"].entries()){
       const msg=Object.freeze({role:"user",id:String(index),source:{kind:"user"},content:[{type:"text",text}]});

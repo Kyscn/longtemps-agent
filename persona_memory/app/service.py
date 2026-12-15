@@ -2,12 +2,22 @@ import json
 import logging
 import threading
 import uuid
-from collections import OrderedDict
+from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from ..ledger.recall_request import RecallPlan
+from collections import OrderedDict, defaultdict
+from copy import copy, deepcopy
 from pathlib import Path
 
 from .common import DEFAULT_POLICY, Problem, change, digest, instant, require, safe_component, stable_id, utcnow
 
 INPUTS = {
+    "permission.check": (), "ledger.privacy": ("text",), "ledger.sync_index": (), "ledger.star_graph": (), "ledger.prepare_cue": ("text",),
+    "ledger.append_annotation": ("op_id","job_id","annotations"),
+    "ledger.record_external_tool": ("op_id","text","source_domain"),
+    "ledger.ingest_turn": ("op_id","text"), "ledger.forget_entity": ("op_id","entity_key"),
     "embedding.sync": ("model_space",), "embedding.prewarm": (), "embedding.backfill": (),
     "telemetry.record": ("metric_key",),
     "job.status": (),
@@ -50,6 +60,31 @@ def check_persisted_role(db, role):
         require(row and row[0]=="live", "角色已删除", "denied")
 
 
+@dataclass(frozen=True, slots=True)
+class _TurnPlan:
+    key: tuple[str, str, str]
+    owner: str
+    ref: str | None
+    anchor: int
+    backend: str | None
+    generation: int
+    governance: int
+    plan: "RecallPlan"
+    intent: str | None = None
+
+    def __getitem__(self, name):
+        # conversation.prepare and legacy consumers use mapping-style access.
+        return getattr(self, name)
+
+    @property
+    def text(self):
+        return self.plan.text
+
+    def summary(self):
+        return dict(plan_version=self.plan.version, plan_digest=self.plan.digest,
+                    history_dependency=self.plan.history_dependency)
+
+
 class Service:
     def __init__(self, db, workspace, clock=None, *, small_library=False):
         from persona_memory.retrieval.local_embedding import LocalEmbedding
@@ -63,21 +98,48 @@ class Service:
         if str(db) != ":memory:":
             Path(db).parent.mkdir(parents=True, exist_ok=True)
         self.store = HotMemoryStore(str(db))
+        if self.retrieval_arm=="hybrid":
+            self.store.model_space=self.embedding.space
+            from persona_memory.retrieval.local_embedding import LedgerEncoder
+            self.store.embedder=LedgerEncoder(self.embedding)
         self.workspace = Path(workspace)
         self.workspace.mkdir(parents=True, exist_ok=True)
+        self.store.workspace = self.workspace
+        self.store.managed = "LONGTEMPS_AUTH_FILE" in os.environ
         self.clock = clock or utcnow
         self.capacity = {"high_water":12,"low_water":9} if small_library else {}
         self.instance = uuid.uuid4().hex
         self.events = OrderedDict()
+        self._pending_plans = OrderedDict()
+        self.turn_permissions = {}
+        self.blocked_turns = set()
         self.recall_jobs = {}
         self.lock = threading.RLock()
+        self.catalog_lock = threading.RLock()
+        self.permission_generation = defaultdict(int)
+        self._cache_authority = {}
+        self._session_revision = defaultdict(int)
+        self._closed = False
+        self._inflight = 0
         self.last_trace = []
         self.role_catalog = None
+        from .runtime_authority import watch
+        self._watch_stop=watch(self) if self.store.managed else None
         # Load static foreground code before advertising a ready service. No role data or model is read.
         from persona_memory.persona.api import render_profile
         from . import conversation, inner_life, router
 
     def close(self):
+        with self.lock:
+            if self._closed:
+                return
+            self._closed=True
+            if self._watch_stop:self._watch_stop.set()
+            pending=self._inflight
+        if not pending:
+            self._release()
+
+    def _release(self):
         self.store.close()
         if getattr(self,"media_temp",None):
             self.media_temp.cleanup()
@@ -88,7 +150,23 @@ class Service:
     def __exit__(self, *_):
         self.close()
 
-    def handle(self, envelope):
+    def handle(self,envelope):
+        with self.lock:
+            if self._closed:
+                return dict(type="response",contract="1.0",request_id=envelope.get("request_id")
+                            if isinstance(envelope,dict) else None,ok=False,
+                            error=dict(code="unavailable",message="服务已关闭",retryable=False))
+            self._inflight+=1
+        try:
+            return self._handle(envelope)
+        finally:
+            with self.lock:
+                self._inflight-=1
+                release=self._closed and not self._inflight
+            if release:
+                self._release()
+
+    def _handle(self, envelope):
         request = envelope if isinstance(envelope, dict) else {}
         rid = request.get("request_id")
         reply = {"type":"response", "contract":"1.0", "request_id":rid if isinstance(rid,str) else None}
@@ -100,17 +178,49 @@ class Service:
             require(isinstance(method, str) and method in INPUTS, "未知方法")
             require(isinstance(p,dict) and isinstance(supplied,dict) and
                     all(key in p for key in INPUTS[method]), "请求缺少必要字段")
-            with self.lock:
-                if method == "health":
-                    result = {"service":"persona_memory", "ready":True}
-                else:
-                    ctx = self.context(supplied, method)
-                    ctx["request_hash"] = digest([method, {k:ctx[k] for k in
-                        ("role_id","session_id","turn_id","origin")}, p])
-                    result = self.dispatch(method, ctx, p)
+            if method == "health":
+                result = {"service":"persona_memory", "ready":True}
+            else:
+                ctx = self.context(supplied, method)
+                from persona_memory.ledger.audience_privacy import permissions
+                ctx.update(permissions(ctx,p))
+                if method.startswith("job.") or method=="ledger.append_annotation":
+                    ctx["manual"]=supplied.get("manual") is True
+                    if method=="job.prepare" and ctx["manual"]:
+                        require(p.get("reason")=="manual","非手动领取","denied")
+                ctx["request_hash"] = digest([method, {k:ctx[k] for k in
+                    ("role_id","session_id","turn_id","origin","paragraph_boundary","audience_context","local_judgment") if k in ctx}, p])
+                if method in ("job.complete","ledger.append_annotation"):
+                    ctx["request_hash"]=digest([ctx["request_hash"],ctx["user_id"],ctx.get("manual",False)])
+                from . import runtime_authority
+                with runtime_authority.bind(supplied, method):
+                    if (method not in ("role.manage","ledger.sync_index") and not method.startswith("ledger.")
+                            or method in ("ledger.append_annotation","ledger.prepare_cue","ledger.privacy")):
+                        self._bind_sources(ctx,supplied)
+                    generation=self._bind_permissions(ctx,method,p)
+                    if method=="ledger.prepare_cue" and not runtime_authority.external_enabled():
+                        p={**p,"allow_external":False}
+                    if ctx["origin"]=="main":
+                        ctx["_generation"]=generation
+                        ctx["_backend"]=runtime_authority.recall_backend() or p.get("recall_backend")
+                        if method == "ledger.privacy":
+                            ctx["_plan_for_turn"] = self._plan_for_turn
+                        if method == "turn.prepare" and (ctx["_backend"] or self._has_plan(ctx)):
+                            with self.store._transaction() as db:
+                                ctx["_delivery"] = self._plan_for_turn(db, ctx, p["user_text"], p["user_event_ref"])
+                        if method in ("memory.query","recall.prepare","ledger.prepare_cue"):
+                            denied=self._check_delivery(ctx,method,p)
+                            if denied is not None:
+                                return {**reply,"ok":True,"result":denied}
+                    result=self._run_request(method,ctx,p,generation)
             return {**reply, "ok":True, "result":result}
         except Exception as exc:
-            code = getattr(exc, "code", None)
+            from .runtime_authority import RuntimeDenied
+            if (isinstance(exc,RuntimeDenied) and request.get("method")=="ledger.sync_index"
+                    and isinstance(request.get("context"),dict) and request["context"].get("origin")=="worker"):
+                from ..ledger.index_status import blocked
+                return {**reply,"ok":True,"result":blocked({})}
+            code = "denied" if isinstance(exc,PermissionError) else getattr(exc, "code", None)
             if code not in {"invalid_input","conflict","denied","not_found","unavailable"}:
                 if isinstance(exc, (ValueError, KeyError, TypeError)):
                     code = "invalid_input"
@@ -137,10 +247,13 @@ class Service:
         require(isinstance(ctx.get("turn_id"),str) and bool(ctx["turn_id"]), "回合无效")
         origin = ctx.get("origin")
         require(origin in ("main","egg","worker"), "未知来源")
-        internal = method.startswith(("job.","embedding.","regression.")) or method in ("emotion.settle","maintenance.run","lab.preview","lab.replay","reply.basis","project.backfill","role.manage","emotion.refresh")
+        if method.startswith("ledger."):
+            require(origin==("worker" if method in ("ledger.star_graph", "ledger.sync_index", "ledger.append_annotation") else "main"),"账本调用来源未授权","denied")
+        internal = method in ("permission.check","ledger.star_graph", "ledger.sync_index", "ledger.append_annotation") or method.startswith(("job.","embedding.","regression.")) or method in ("emotion.settle","maintenance.run","lab.preview","lab.replay","reply.basis","project.backfill","role.manage","emotion.refresh")
         require((internal and origin == "worker") or (not internal and origin != "worker"),
                 "调用来源不符合方法约定", "denied")
         c = {k:ctx[k] for k in ("role_id","session_id","turn_id","origin")}
+        c.update((key, ctx[key]) for key in ("audience_context", "local_judgment", "paragraph_boundary") if key in ctx)
         c.update(project_fields(ctx.get("project_id"), ctx.get("project_name")))
         c.update(at=instant(self.clock()).isoformat(), instance_id=self.instance)
         c["user_id"] = ctx.get("user_id", "local-user")
@@ -148,17 +261,267 @@ class Service:
         c["topic_catalog"] = topics()
         return c
 
-    def dispatch(self, method, c, p):
-        if method == "role.manage":
-            from .role_catalog import RoleCatalog
-            if self.role_catalog is None:
-                self.role_catalog = RoleCatalog(self,c["role_id"])
-            return self.role_catalog.call(p)
-        if self.role_catalog is not None:
-            self.role_catalog.check_live(c["role_id"])
+    def _bind_sources(self,c,supplied):
+        from ..store.source_governance import version
+        from .runtime_authority import generation
+        role,sid=c["role_id"],c["session_id"]
+        with self.store._transaction() as db:
+            stamp=version(db,role)
+        if "governance" in supplied and supplied["governance"]!=stamp:
+            raise PermissionError("source permission changed")
+        c["governance"]=stamp
+        identity=(generation(),stamp)
+        with self.lock:
+            previous=self._cache_authority.get((role,sid))
+            if previous and previous!=identity:
+                self._evict_session(role,sid)
+            self._cache_authority[role,sid]=identity
+
+    def _evict_session(self,role,sid):
+        for key in list(self._pending_plans):
+            if key[:2] == (role,sid):
+                self._pending_plans.pop(key)
+                self.blocked_turns.add(key)
+                self.permission_generation[key] += 1
+        for k in list(self.events):
+            if k[:2]==(role,sid):
+                if self.events[k].get("turn_plan"):
+                    self.blocked_turns.add(k)
+                self.events.pop(k).clear()
+                self.permission_generation[k]+=1
+        self.recall_jobs={k:v for k,v in self.recall_jobs.items()
+                          if v[0]!=sid or v[3]["role_id"]!=role}
+        self._session_revision[role,sid]+=1
+
+    def _bind_permissions(self,c,method,p):
+        from persona_memory.ledger.audience_privacy import permissions, audience_privacy
+        from persona_memory.ledger.lexicon import capture_allowed
+        key=(c["role_id"],c["session_id"],c["turn_id"])
+        if c["origin"]=="worker":
+            if method != "ledger.sync_index":
+                require(c["audience_context"]=="private" and c["local_judgment"]=="ok","权限不足","denied")
+            return
+        # The DB read never holds the event cache lock. Merge again after acquiring
+        # the handoff gate so a concurrent restriction cannot be overwritten.
+        with self.store.ledger_index.send_gate.hold():
+            with self.lock:
+                old=self.turn_permissions.get(key)
+            if old:
+                c.update(permissions(c,old))
+                c["paragraph_boundary"]=old["paragraph_boundary"] and c["paragraph_boundary"]
+            auth={k:c[k] for k in ("audience_context","local_judgment","paragraph_boundary")}
+            locked=auth["audience_context"]!="private" or auth["local_judgment"]!="ok"
+            if not locked and (not method.startswith("ledger.") or method in ("ledger.privacy","ledger.prepare_cue")):
+                from persona_memory.ledger.audience_privacy import restricts_utterance
+                text=p.get("text" if method.startswith("ledger.") else "user_text","")
+                locked=not capture_allowed(text) or restricts_utterance(text)
+            with self.lock:
+                self.turn_permissions[key]=auth
+                if locked:
+                    self.blocked_turns.add(key)
+                if locked or old and old!=auth:
+                    self.permission_generation[key]+=1
+                    self._session_revision[key[:2]]+=1
+                    if self._pending_plans.pop(key,None) or self.events.get(key,{}).get("turn_plan"):
+                        self.blocked_turns.add(key)
+                    state=self.events.pop(key,None)
+                    if state is not None:
+                        state.clear()
+                    self.recall_jobs={k:v for k,v in self.recall_jobs.items()
+                                      if v[0]!=key[1] or v[3]["role_id"]!=key[0]}
+                if key in self.blocked_turns and not method.startswith("ledger."):
+                    raise PermissionError("turn denied")
+                return self.permission_generation[key]
+
+    def _has_plan(self,c):
+        key = c["role_id"], c["session_id"], c["turn_id"]
+        with self.lock:
+            return key in self._pending_plans or bool(self.events.get(key, {}).get("turn_plan"))
+
+    def _plan_for_turn(self, db, c, text, ref=None):
+        from ..ledger.recall_request import plan_recall
+        from ..ledger.rpc import recall_gate
+        from ..store.source_governance import version
+        key = c["role_id"], c["session_id"], c["turn_id"]
+        stamp = version(db, key[0])
+        require(isinstance(text,str) and stamp == c["governance"], "来源已改变", "denied")
+        with self.lock:
+            require(key not in self.blocked_turns and self.permission_generation[key] == c["_generation"],
+                    "权限已改变", "denied")
+            binding = self.events.get(key, {}).get("turn_plan") or self._pending_plans.get(key)
+            if binding is None:
+                binding = _TurnPlan(key, c["user_id"], ref, int(instant(c["at"]).timestamp()),
+                                    c["_backend"], c["_generation"], stamp, plan_recall(text))
+                self._pending_plans[key] = binding
+                if len(self._pending_plans) > 1024:
+                    expired, _ = self._pending_plans.popitem(last=False)
+                    self.blocked_turns.add(expired)
+                    self.permission_generation[expired] += 1
+            require(binding.owner == c["user_id"] and binding.text == text and
+                    binding.governance == stamp and binding.generation == c["_generation"] and
+                    (not ref or not binding.ref or binding.ref == ref) and
+                    (not c["_backend"] or not binding.backend or binding.backend == c["_backend"]),
+                    "回合计划不匹配", "denied")
+        if binding.intent is None:
+            # VERIFY may consult authorized records. Never hold the event lock over a read.
+            gate = recall_gate(db,c,text,plan=binding.plan,anchor=binding.anchor)
+            with self.lock:
+                current = self.events.get(key, {}).get("turn_plan") or self._pending_plans.get(key)
+                require(current and current.plan is binding.plan, "回合已失效", "denied")
+                if current.intent is None:
+                    current = replace(current,intent=gate)
+                    self._pending_plans[key] = current
+                binding = current
+        if ref is not None:
+            binding = replace(binding,ref=ref,backend=binding.backend or c["_backend"])
+        return binding
+
+    def _check_delivery(self,c,method,p):
+        key=c["role_id"],c["session_id"],c["turn_id"]
+        with self.lock:
+            state=self.events.get(key,{})
+            binding=state.get("delivery")
+            if method == "ledger.prepare_cue" and not binding:
+                binding = state.get("turn_plan")
+            standalone = not self.store.managed and not c.get("_backend") and not c.get("_delivery")
+            restricted = c["audience_context"] != "private" or c["local_judgment"] != "ok"
+            if not binding and standalone and key not in self._pending_plans and (
+                    key not in self.blocked_turns or restricted and method == "ledger.prepare_cue"):
+                return None  # Standalone Python callers without a host contract.
+            require(binding and binding["key"]==key and state["origin"]=="main"
+                    and state["owner"]==c["user_id"] and state["ref"]==p.get("user_event_ref")
+                    and binding.generation==c["_generation"] and binding.governance==c["governance"]
+                    and binding.ref==state["ref"] and key not in self.blocked_turns
+                    and binding["backend"]==(c.get("_backend") or binding["backend"]),
+                    "事件未授权","denied")
+        if method=="ledger.prepare_cue":
+            require(binding.backend in (None,"ledger") and p["text"]==binding.text
+                    and p.get("recall_mode")=="hybrid","回忆来源不匹配","denied")
+            require(all(p.get(k,binding.anchor)==binding.anchor for k in ("valid_at","recorded_at")),
+                    "回合时点不匹配","denied")
+            c["_delivery"] = binding
+            self.store.verify_event(c,binding.ref)
         else:
-            with self.store._transaction() as db:
-                check_persisted_role(db,c["role_id"])
+            if binding["backend"]!="legacy" or binding["intent"]=="QUIET":
+                return {"public_items":[]} if method=="memory.query" else {"job":None}
+
+    def _run_request(self,method,c,p,generation):
+        if generation is None:
+            result=self.dispatch(method,c,p)
+            if method=="job.prepare" and self.store.managed:
+                result={**result,"governance":c["governance"]}
+            if method.startswith("job.") and isinstance(result,dict) and result.get("job"):
+                from ..store.source_governance import version
+                with self.store._transaction() as db:
+                    if version(db,c["role_id"])!=c.get("governance"):
+                        raise PermissionError("sources changed")
+            return result
+        key=c["role_id"],c["session_id"],c["turn_id"]
+        session=key[:2]
+        def allowed():
+            from .runtime_authority import check
+            check()
+            with self.lock:
+                return not self._closed and self.permission_generation[key]==generation
+        if method.startswith("ledger.") or method=="telemetry.record":
+            if not allowed():
+                raise PermissionError("permission changed")
+            result=self.dispatch(method,c,p,authorized=allowed)
+            if method in ("ledger.prepare_cue","ledger.privacy"):
+                if method=="ledger.prepare_cue" and c.get("_delivery"):
+                    self._check_delivery(c,method,p)
+                from ..store.source_governance import version
+                with self.store._transaction() as db:
+                    if version(db,key[0])!=c["governance"]:
+                        raise PermissionError("sources changed")
+            if not allowed():
+                raise PermissionError("permission changed")
+            return result
+
+        def same_job(row):
+            return row[0]==key[1] and row[3]["role_id"]==key[0]
+        # Each handler mutates its own private working copy. No live references
+        # can be cleared under it or published after the session advances.
+        with self.lock:
+            if not allowed():
+                raise PermissionError("permission changed")
+            revision=self._session_revision[session]
+            view=copy(self)
+            view.events=OrderedDict((k,deepcopy(v)) for k,v in self.events.items() if k[:2]==session)
+            view.recall_jobs={k:deepcopy(v) for k,v in self.recall_jobs.items() if same_job(v)}
+            view._authorized=allowed
+            previous=self.last_trace
+        result=view.dispatch(method,c,p)
+        with self.store._transaction() as db:
+            check_persisted_role(db,key[0])
+            from ..store.source_governance import version
+            if version(db,key[0])!=c.get("governance"):
+                raise PermissionError("sources changed")
+        if method in ("turn.prepare","memory.query","recall.prepare"):
+            # Re-read persisted session privacy after slow work (including peer writes).
+            self._bind_permissions(c,method,p)
+        with self.lock:
+            if not allowed():
+                raise PermissionError("permission changed")
+            require(self._session_revision[session]==revision,"会话已更新","conflict")
+            self._session_revision[session]+=1
+            for k in list(self.events):
+                if k[:2]==session and k not in view.events:
+                    if self.events[k].get("turn_plan"):
+                        self.blocked_turns.add(k)
+                    self.events.pop(k).clear()
+                    self.permission_generation[k]+=1
+            for k,state in view.events.items():
+                self.events[k]=state
+            while len(self.events)>1024:
+                expired, state = self.events.popitem(last=False)
+                if state.get("turn_plan"):
+                    self.blocked_turns.add(expired)
+                    self.permission_generation[expired] += 1
+            self.recall_jobs={k:v for k,v in self.recall_jobs.items() if not same_job(v)}
+            self.recall_jobs.update(view.recall_jobs)
+            if method == "turn.prepare" and c.get("_delivery"):
+                self._pending_plans.pop(key,None)
+                result = {**result, **c["_delivery"].summary()}
+            if view.last_trace is not previous:
+                self.last_trace=view.last_trace
+            if getattr(view,"media_temp",None) is not None:
+                self.media_temp=view.media_temp
+        return result
+
+    def dispatch(self, method, c, p, *, authorized=None):
+        if method=="role.manage":
+            from .role_catalog import RoleCatalog, RoleFilesBusy
+            with self.catalog_lock:
+                if self.role_catalog is None:
+                    catalog=RoleCatalog(self,c["role_id"])
+                    with self.lock:
+                        self.role_catalog=catalog
+                try:
+                    result=self.role_catalog.call(p)
+                    if p.get("action")=="delete":
+                        role=p["id"]
+                        with self.lock:
+                            for key in list(self.events):
+                                if key[0]==role:
+                                    self.events.pop(key).clear()
+                            for key in list(self._pending_plans):
+                                if key[0]==role:
+                                    self._pending_plans.pop(key)
+                            for key in self.turn_permissions:
+                                if key[0]==role:
+                                    self.permission_generation[key]+=1
+                            self.recall_jobs={k:v for k,v in self.recall_jobs.items() if v[3]["role_id"]!=role}
+                    return result
+                except RoleFilesBusy as error:
+                    raise OSError("role files in use") from error
+        with self.store._transaction() as db:
+            check_persisted_role(db,c["role_id"])
+        if method.startswith("ledger."):
+            from persona_memory.ledger.rpc import dispatch
+            return dispatch(self.store,method,c,p,_authorized=authorized)
+        if method == "permission.check":
+            return {"governance":c["governance"]}
         if method == "embedding.sync":
             return self.embedding.sync_space(p["model_space"])
         if method == "embedding.prewarm":
@@ -289,7 +652,7 @@ class Service:
             if cursor is None:
                 return
 
-    def commit(self,c,op,snap,changes,*,refs=(),exports=(),checks=(),result=None,refresh_mood=True,network_links=(),correction_metric=None,validator_downgrades=0,regression_case=None):
+    def commit(self,c,op,snap,changes,*,refs=(),exports=(),checks=(),result=None,refresh_mood=True,network_links=(),correction_metric=None,validator_downgrades=0,regression_case=None,annotation_request=None):
         body = {"op_id":op,"expected_epoch":snap["epoch"],"preconditions":list(checks),
                 "changes":changes,"evidence_refs":list(dict.fromkeys(refs)),
                 "export_keys":list(exports),"request_hash":c["request_hash"],"rpc_result":result or {}}
@@ -297,7 +660,15 @@ class Service:
         if regression_case:body["regression_case"]=regression_case
         if validator_downgrades:body["validator_downgrades"]=validator_downgrades
         if network_links:body["network_links"]=list(network_links)
-        receipt = self.store.commit(c,body)
+        if annotation_request:
+            body["annotation_request"]=annotation_request
+        if hasattr(self,"_authorized") or annotation_request:
+            with self.store.ledger_index.send_gate.hold():
+                if hasattr(self,"_authorized") and not self._authorized():
+                    raise PermissionError("permission changed")
+                receipt = self.store.commit(c,body)
+        else:
+            receipt = self.store.commit(c,body)
         if refresh_mood and any(w["collection"] == "memories" or (w["collection"],w["key"]) == ("profiles","current")
                                 for w in changes):
             from .inner_life import refresh_saved
@@ -322,7 +693,7 @@ class Service:
             require(host and host[0], "用户回合已失效", "denied")
             for i in indexes:
                 require(type(i) is int and 0<=i<len(ids) and isinstance(ids[i],str), "未登记的附件", "denied")
-                row = self.store._current(db,c["role_id"],"memories",ids[i],live_only=True) or {}
+                row = self.store._visible_current(db,c["role_id"],"memories",ids[i],live_only=True) or {}
                 item = row.get("attachment") or {}
                 require(item.get("source_user")==c["user_id"] and item.get("sha256") and
                         ids[i]==stable_id("media",c["role_id"],c["session_id"],ref,i,item["sha256"]),
@@ -342,6 +713,11 @@ class Service:
     def register(self,c,p,*,completing=False):
         k = (c["role_id"],c["session_id"],c["turn_id"])
         state = self.events.get(k)
+        identity=tuple(c.get(k) for k in ("audience_context","local_judgment","paragraph_boundary"))
+        if state and state.get("permission_identity")!=identity:
+            state.clear()
+            self.events.pop(k,None)
+            state=None
         require(isinstance(p["user_text"],str) and isinstance(p["user_event_ref"],str)
                 and p["user_event_ref"], "用户事件无效")
         require(not state or state.get("owner",c["user_id"]) == c["user_id"], "当前回合所属用户不符", "denied")
@@ -365,9 +741,17 @@ class Service:
                 at = instant(p["user_spoken_at"]).isoformat()
             state = {**project,"owner":c["user_id"],"ref":p["user_event_ref"],"text":p["user_text"],"origin":c["origin"],
                      "at":at,"seen":[],"used_items":0,"used_tokens":0}
+            state["permission_identity"]=identity
             self.events[k] = state
             if len(self.events)>1024:
                 self.events.popitem(last=False)
+        if not completing and c.get("_delivery"):
+            binding = c["_delivery"]
+            require(binding.backend in (None,"ledger","legacy") and binding.key == k
+                    and binding.ref == state["ref"] and binding.text == state["text"]
+                    and state.setdefault("turn_plan",binding)==binding, "回合策略已改变","denied")
+            if binding.backend:
+                state["delivery"] = binding
         return state
 
     def export(self,role_id):
@@ -381,6 +765,8 @@ class Service:
                 return count
             for job in jobs:
                 snapshot = self.store.snapshot_for_export(job)
+                from .runtime_authority import check
+                check()
                 receipt = publish(job,snapshot,self.workspace)
                 receipt["lease_token"] = job["lease_token"]
                 self.store.ack_export(receipt)

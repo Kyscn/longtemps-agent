@@ -1,0 +1,7294 @@
+{
+  "today": "2026-03-31",
+  "codes": {
+    "places": "ENUMERATE PLACE DISTINCT_SET",
+    "events": "ENUMERATE EVENT DISTINCT_SET",
+    "items": "ENUMERATE ITEM DISTINCT_SET",
+    "count": "COUNT EVENT COUNT",
+    "distinct": "DISTINCT PLACE COUNT",
+    "map": "GROUP_MAP STAGE_MAP DISTINCT_SET",
+    "group": "GROUP_MAP STAGE_MAP MULTIPLE",
+    "missed": "STATUS EVENT SINGLE",
+    "status": "STATUS STATUS SINGLE",
+    "duration": "LOOKUP DURATION SINGLE",
+    "literal": "LOOKUP EXACT_TEXT SINGLE",
+    "record": "RETELL RECORD SINGLE",
+    "field": "LOOKUP FIELD SINGLE",
+    "place": "LOOKUP PLACE SINGLE"
+  },
+  "rows": [
+    {
+      "id": "G1-001",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "我到底去过哪些地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在云榭完成了合奏。",
+        "我去了桐厅合奏。",
+        "我计划去银坪合奏。"
+      ],
+      "members": [
+        "云榭",
+        "桐厅"
+      ]
+    },
+    {
+      "id": "G1-002",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "本月我去过哪几个地点联排？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了桐厅联排。",
+        "我去了云榭合奏。"
+      ],
+      "members": [
+        "桐厅"
+      ]
+    },
+    {
+      "id": "G1-003",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "上周我参加了哪几场室内乐团活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-004",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "我上周合奏了几次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-005",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "我上周用过哪些乐谱？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-006",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "从年初到现在，我一共参加了多少次合奏？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-007",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "之前我选过哪几种乐谱？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-008",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "室内乐团的联排总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-009",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "我完成过哪些跟双簧管有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-010",
+      "group": 1,
+      "domain": "室内乐团",
+      "text": "我为合奏去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-011",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "我都去过哪几个地方巡访来着？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在星坊完成了巡访。",
+        "我去了菱苑巡访。",
+        "我计划去银坪巡访。"
+      ],
+      "members": [
+        "星坊",
+        "菱苑"
+      ]
+    },
+    {
+      "id": "G1-012",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "本月我去过哪几个地点探访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了菱苑探访。",
+        "我去了星坊巡访。"
+      ],
+      "members": [
+        "菱苑"
+      ]
+    },
+    {
+      "id": "G1-013",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "上个月我参加过哪几场社区义工活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-014",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "我上个月巡访了多少次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-015",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "我上个月选过哪几种胸牌来着？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-016",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "今年以来，我总共参加了多少次巡访？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-017",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "之前我选过哪几种胸牌？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-018",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "社区义工的探访总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-019",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "我完成过哪些跟探访员有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-020",
+      "group": 1,
+      "domain": "社区义工",
+      "text": "我为巡访去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-021",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "我实际到过哪些地方试住呢？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在栗院完成了试住。",
+        "我去了橘舍试住。",
+        "我计划去银坪试住。"
+      ],
+      "members": [
+        "栗院",
+        "橘舍"
+      ]
+    },
+    {
+      "id": "G1-022",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "本月我去过哪几个地点交接？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了橘舍交接。",
+        "我去了栗院试住。"
+      ],
+      "members": [
+        "橘舍"
+      ]
+    },
+    {
+      "id": "G1-023",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "今年我参加了哪几场宠物寄养活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-024",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "我今年试住了几回？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-025",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "我今年收集过哪一些食盆呢？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-026",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "这个月里，我累计参加了多少次试住？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-027",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "之前我选过哪几种食盆？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-028",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "宠物寄养的交接总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-029",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "我完成过哪些跟幼猫有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-030",
+      "group": 1,
+      "domain": "宠物寄养",
+      "text": "我为试住去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-031",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "我曾经去过哪些地点测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在霜台完成了测光。",
+        "我去了岚峰测光。",
+        "我计划去银坪测光。"
+      ],
+      "members": [
+        "霜台",
+        "岚峰"
+      ]
+    },
+    {
+      "id": "G1-032",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "本月我去过哪几个地点校准？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了岚峰校准。",
+        "我去了霜台测光。"
+      ],
+      "members": [
+        "岚峰"
+      ]
+    },
+    {
+      "id": "G1-033",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "本月我参加过哪几场天文观测活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-034",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "我本月测光了多少回？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-035",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "我本月买过哪些滤镜？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-036",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "去年一整年，我一共参加了多少次测光？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-037",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "之前我选过哪几种滤镜？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-038",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "天文观测的校准总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-039",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "我完成过哪些跟彗星有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-040",
+      "group": 1,
+      "domain": "天文观测",
+      "text": "我为测光去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-041",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "我到底去过哪些地方扦插来着？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在竹园完成了扦插。",
+        "我去了榆圃扦插。",
+        "我计划去银坪扦插。"
+      ],
+      "members": [
+        "竹园",
+        "榆圃"
+      ]
+    },
+    {
+      "id": "G1-042",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "本月我去过哪几个地点修枝？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了榆圃修枝。",
+        "我去了竹园扦插。"
+      ],
+      "members": [
+        "榆圃"
+      ]
+    },
+    {
+      "id": "G1-043",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "昨天我参加了哪几场阳台园艺活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-044",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "我昨天扦插了几次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-045",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "我昨天借过哪几种花盆来着？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-046",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "最近半年，我总共参加了多少次扦插？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-047",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "之前我选过哪几种花盆？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-048",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "阳台园艺的修枝总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-049",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "我完成过哪些跟薄荷有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-050",
+      "group": 1,
+      "domain": "阳台园艺",
+      "text": "我为扦插去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-051",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "我都去过哪几个地方试烤呢？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在杏屋完成了试烤。",
+        "我去了麦坊试烤。",
+        "我计划去银坪试烤。"
+      ],
+      "members": [
+        "杏屋",
+        "麦坊"
+      ]
+    },
+    {
+      "id": "G1-052",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "本月我去过哪几个地点整形？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了麦坊整形。",
+        "我去了杏屋试烤。"
+      ],
+      "members": [
+        "麦坊"
+      ]
+    },
+    {
+      "id": "G1-053",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "去年我参加过哪几场烘焙试验活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-054",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "我去年试烤了多少次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-055",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "我去年用过哪一些模具呢？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-056",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "从年初到现在，我累计参加了多少次试烤？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-057",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "之前我选过哪几种模具？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-058",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "烘焙试验的整形总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-059",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "我完成过哪些跟酵母有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-060",
+      "group": 1,
+      "domain": "烘焙试验",
+      "text": "我为试烤去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-061",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "我实际到过哪些地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在松阁完成了补纸。",
+        "我去了槐斋补纸。",
+        "我计划去银坪补纸。"
+      ],
+      "members": [
+        "松阁",
+        "槐斋"
+      ]
+    },
+    {
+      "id": "G1-062",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "本月我去过哪几个地点揭裱？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了槐斋揭裱。",
+        "我去了松阁补纸。"
+      ],
+      "members": [
+        "槐斋"
+      ]
+    },
+    {
+      "id": "G1-063",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "上星期我参加了哪几场古籍修复活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-064",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "我上星期补纸了几回？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-065",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "我上星期选过哪些夹板？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-066",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "今年以来，我一共参加了多少次补纸？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-067",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "之前我选过哪几种夹板？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-068",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "古籍修复的揭裱总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-069",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "我完成过哪些跟旧书有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-070",
+      "group": 1,
+      "domain": "古籍修复",
+      "text": "我为补纸去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-071",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "我曾经去过哪些地点访谈来着？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在溪亭完成了访谈。",
+        "我去了藤楼访谈。",
+        "我计划去银坪访谈。"
+      ],
+      "members": [
+        "溪亭",
+        "藤楼"
+      ]
+    },
+    {
+      "id": "G1-072",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "本月我去过哪几个地点编码？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了藤楼编码。",
+        "我去了溪亭访谈。"
+      ],
+      "members": [
+        "藤楼"
+      ]
+    },
+    {
+      "id": "G1-073",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "上月我参加过哪几场独立研究活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-074",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "我上月访谈了多少回？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-075",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "我上月收集过哪几种量表来着？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-076",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "这个月里，我总共参加了多少次访谈？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-077",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "之前我选过哪几种量表？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-078",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "独立研究的编码总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-079",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "我完成过哪些跟田野笔记有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-080",
+      "group": 1,
+      "domain": "独立研究",
+      "text": "我为访谈去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-081",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "我到底去过哪些地方拉坯呢？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在瓷园完成了拉坯。",
+        "我去了石院拉坯。",
+        "我计划去银坪拉坯。"
+      ],
+      "members": [
+        "瓷园",
+        "石院"
+      ]
+    },
+    {
+      "id": "G1-082",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "本月我去过哪几个地点上釉？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了石院上釉。",
+        "我去了瓷园拉坯。"
+      ],
+      "members": [
+        "石院"
+      ]
+    },
+    {
+      "id": "G1-083",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "本周我参加了哪几场陶艺工坊活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-084",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "我本周拉坯了几次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-085",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "我本周买过哪一些刻刀呢？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-086",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "去年一整年，我累计参加了多少次拉坯？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-087",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "之前我选过哪几种刻刀？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-088",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "陶艺工坊的上釉总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-089",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "我完成过哪些跟陶土有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-090",
+      "group": 1,
+      "domain": "陶艺工坊",
+      "text": "我为拉坯去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G1-091",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "我都去过哪几个地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在芦湾完成了采样。",
+        "我去了柳滩采样。",
+        "我计划去银坪采样。"
+      ],
+      "members": [
+        "芦湾",
+        "柳滩"
+      ]
+    },
+    {
+      "id": "G1-092",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "本月我去过哪几个地点放样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我去了柳滩放样。",
+        "我去了芦湾采样。"
+      ],
+      "members": [
+        "柳滩"
+      ]
+    },
+    {
+      "id": "G1-093",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "前天我参加过哪几场湿地调查活动？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-094",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "我前天采样了多少次？",
+      "ops": [
+        "count"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G1-095",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "我前天借过哪些标尺？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-096",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "最近半年，我一共参加了多少次采样？",
+      "ops": [
+        "count"
+      ]
+    },
+    {
+      "id": "G1-097",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "之前我选过哪几种标尺？",
+      "ops": [
+        "items"
+      ]
+    },
+    {
+      "id": "G1-098",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "湿地调查的放样总共改期了几次？",
+      "ops": [
+        "count"
+      ],
+      "life": [
+        "RESCHEDULED"
+      ]
+    },
+    {
+      "id": "G1-099",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "我完成过哪些跟白鹭有关的任务？",
+      "ops": [
+        "events"
+      ]
+    },
+    {
+      "id": "G1-100",
+      "group": 1,
+      "domain": "湿地调查",
+      "text": "我为采样去过几处不同地点？",
+      "ops": [
+        "distinct"
+      ]
+    },
+    {
+      "id": "G2-001",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "阶段 A、阶段 B、阶段 C 各对应什么？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段A对应《曲目》。",
+        "阶段B对应《乐谱》。",
+        "阶段C对应《双簧管》。"
+      ],
+      "pairs": [
+        [
+          "阶段 A",
+          "曲目"
+        ],
+        [
+          "阶段 B",
+          "乐谱"
+        ],
+        [
+          "阶段 C",
+          "双簧管"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-002",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "我上周去过哪些地方合奏，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "上周",
+        "上周"
+      ]
+    },
+    {
+      "id": "G2-003",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "上个月我去过哪些地方合奏？本月又去过哪些地方联排？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了云榭合奏。",
+        "3月3日我去了桐厅联排。",
+        "3月5日我去了银坪合奏。"
+      ],
+      "sets": [
+        [
+          "云榭"
+        ],
+        [
+          "桐厅"
+        ]
+      ]
+    },
+    {
+      "id": "G2-004",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "室内乐团各阶段用了哪些乐谱？下次合奏定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-005",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "本月我合奏了几次？联排取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了云榭合奏。",
+        "3月8日我去了桐厅合奏。",
+        "联排已取消。"
+      ],
+      "members": [
+        "云榭",
+        "桐厅"
+      ],
+      "cancel": "联排"
+    },
+    {
+      "id": "G2-006",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "上次合奏的曲目是哪几个字？那次持续了几分钟？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-007",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "《室内乐团清单》那份读给我听。后来联排取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-008",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "我为合奏准备的、他为联排准备的各自对应什么？联排改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-009",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "我参加过哪些室内乐团会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-010",
+      "group": 2,
+      "domain": "室内乐团",
+      "text": "我去过哪几个地方合奏？联排取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在云榭完成了合奏。",
+        "我去了桐厅合奏。",
+        "我计划去银坪合奏。",
+        "联排因下雨取消了。"
+      ],
+      "members": [
+        "云榭",
+        "桐厅"
+      ],
+      "cancel": "联排"
+    },
+    {
+      "id": "G2-011",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "阶段1和阶段2，分别是什么？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段1对应《组别》。",
+        "阶段2对应《胸牌》。"
+      ],
+      "pairs": [
+        [
+          "阶段1",
+          "组别"
+        ],
+        [
+          "阶段2",
+          "胸牌"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-012",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "我上个月去过哪些地方巡访，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "上个月",
+        "上个月"
+      ]
+    },
+    {
+      "id": "G2-013",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "上个月我去过哪些地方巡访？本月又去过哪些地方探访？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了星坊巡访。",
+        "3月3日我去了菱苑探访。",
+        "3月5日我去了银坪巡访。"
+      ],
+      "sets": [
+        [
+          "星坊"
+        ],
+        [
+          "菱苑"
+        ]
+      ]
+    },
+    {
+      "id": "G2-014",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "社区义工各阶段用了哪些胸牌？下次巡访定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-015",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "本月我巡访了几次？探访取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了星坊巡访。",
+        "3月8日我去了菱苑巡访。",
+        "探访已取消。"
+      ],
+      "members": [
+        "星坊",
+        "菱苑"
+      ],
+      "cancel": "探访"
+    },
+    {
+      "id": "G2-016",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "上次巡访的组别是哪几个字？那次持续了几小时？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-017",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "《社区义工清单》那份读给我听。后来探访取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-018",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "我为巡访准备的、他为探访准备的各自对应什么？探访改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-019",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "我参加过哪些社区义工会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-020",
+      "group": 2,
+      "domain": "社区义工",
+      "text": "我去过哪几个地方巡访？探访取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在星坊完成了巡访。",
+        "我去了菱苑巡访。",
+        "我计划去银坪巡访。",
+        "探访因下雨取消了。"
+      ],
+      "members": [
+        "星坊",
+        "菱苑"
+      ],
+      "cancel": "探访"
+    },
+    {
+      "id": "G2-021",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "第1阶段与第2阶段各自是哪一个？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "第1阶段对应《猫舍》。",
+        "第2阶段对应《食盆》。"
+      ],
+      "pairs": [
+        [
+          "第1阶段",
+          "猫舍"
+        ],
+        [
+          "第2阶段",
+          "食盆"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-022",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "我今年去过哪些地方试住，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "今年",
+        "今年"
+      ]
+    },
+    {
+      "id": "G2-023",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "上个月我去过哪些地方试住？本月又去过哪些地方交接？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了栗院试住。",
+        "3月3日我去了橘舍交接。",
+        "3月5日我去了银坪试住。"
+      ],
+      "sets": [
+        [
+          "栗院"
+        ],
+        [
+          "橘舍"
+        ]
+      ]
+    },
+    {
+      "id": "G2-024",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "宠物寄养各阶段用了哪些食盆？下次试住定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-025",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "本月我试住了几次？交接取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了栗院试住。",
+        "3月8日我去了橘舍试住。",
+        "交接已取消。"
+      ],
+      "members": [
+        "栗院",
+        "橘舍"
+      ],
+      "cancel": "交接"
+    },
+    {
+      "id": "G2-026",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "上次试住的猫舍是哪几个字？那次持续了几天？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-027",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "《宠物寄养清单》那份读给我听。后来交接取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-028",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "我为试住准备的、他为交接准备的各自对应什么？交接改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-029",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "我参加过哪些宠物寄养会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-030",
+      "group": 2,
+      "domain": "宠物寄养",
+      "text": "我去过哪几个地方试住？交接取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在栗院完成了试住。",
+        "我去了橘舍试住。",
+        "我计划去银坪试住。",
+        "交接因下雨取消了。"
+      ],
+      "members": [
+        "栗院",
+        "橘舍"
+      ],
+      "cancel": "交接"
+    },
+    {
+      "id": "G2-031",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "A阶段、B阶段，分别对应哪项？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "A阶段对应《星团》。",
+        "B阶段对应《滤镜》。"
+      ],
+      "pairs": [
+        [
+          "A阶段",
+          "星团"
+        ],
+        [
+          "B阶段",
+          "滤镜"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-032",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "我本月去过哪些地方测光，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "本月",
+        "本月"
+      ]
+    },
+    {
+      "id": "G2-033",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "上个月我去过哪些地方测光？本月又去过哪些地方校准？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了霜台测光。",
+        "3月3日我去了岚峰校准。",
+        "3月5日我去了银坪测光。"
+      ],
+      "sets": [
+        [
+          "霜台"
+        ],
+        [
+          "岚峰"
+        ]
+      ]
+    },
+    {
+      "id": "G2-034",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "天文观测各阶段用了哪些滤镜？下次测光定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-035",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "本月我测光了几次？校准取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了霜台测光。",
+        "3月8日我去了岚峰测光。",
+        "校准已取消。"
+      ],
+      "members": [
+        "霜台",
+        "岚峰"
+      ],
+      "cancel": "校准"
+    },
+    {
+      "id": "G2-036",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "上次测光的星团是哪几个字？那次持续了几周？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-037",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "《天文观测清单》那份读给我听。后来校准取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-038",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "我为测光准备的、他为校准准备的各自对应什么？校准改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-039",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "我参加过哪些天文观测会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-040",
+      "group": 2,
+      "domain": "天文观测",
+      "text": "我去过哪几个地方测光？校准取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在霜台完成了测光。",
+        "我去了岚峰测光。",
+        "我计划去银坪测光。",
+        "校准因下雨取消了。"
+      ],
+      "members": [
+        "霜台",
+        "岚峰"
+      ],
+      "cancel": "校准"
+    },
+    {
+      "id": "G2-041",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "阶段 01和阶段 02各是哪个？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段01对应《品种》。",
+        "阶段02对应《花盆》。"
+      ],
+      "pairs": [
+        [
+          "阶段 01",
+          "品种"
+        ],
+        [
+          "阶段 02",
+          "花盆"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-042",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "我昨天去过哪些地方扦插，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "昨天",
+        "昨天"
+      ]
+    },
+    {
+      "id": "G2-043",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "上个月我去过哪些地方扦插？本月又去过哪些地方修枝？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了竹园扦插。",
+        "3月3日我去了榆圃修枝。",
+        "3月5日我去了银坪扦插。"
+      ],
+      "sets": [
+        [
+          "竹园"
+        ],
+        [
+          "榆圃"
+        ]
+      ]
+    },
+    {
+      "id": "G2-044",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "阳台园艺各阶段用了哪些花盆？下次扦插定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-045",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "本月我扦插了几次？修枝取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了竹园扦插。",
+        "3月8日我去了榆圃扦插。",
+        "修枝已取消。"
+      ],
+      "members": [
+        "竹园",
+        "榆圃"
+      ],
+      "cancel": "修枝"
+    },
+    {
+      "id": "G2-046",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "上次扦插的品种是哪几个字？那次持续了几秒？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-047",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "《阳台园艺清单》那份读给我听。后来修枝取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-048",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "我为扦插准备的、他为修枝准备的各自对应什么？修枝改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-049",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "我参加过哪些阳台园艺会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-050",
+      "group": 2,
+      "domain": "阳台园艺",
+      "text": "我去过哪几个地方扦插？修枝取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在竹园完成了扦插。",
+        "我去了榆圃扦插。",
+        "我计划去银坪扦插。",
+        "修枝因下雨取消了。"
+      ],
+      "members": [
+        "竹园",
+        "榆圃"
+      ],
+      "cancel": "修枝"
+    },
+    {
+      "id": "G2-051",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "阶段甲与阶段乙，各对应什么？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段甲对应《配方》。",
+        "阶段乙对应《模具》。"
+      ],
+      "pairs": [
+        [
+          "阶段甲",
+          "配方"
+        ],
+        [
+          "阶段乙",
+          "模具"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-052",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "我去年去过哪些地方试烤，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "去年",
+        "去年"
+      ]
+    },
+    {
+      "id": "G2-053",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "上个月我去过哪些地方试烤？本月又去过哪些地方整形？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了杏屋试烤。",
+        "3月3日我去了麦坊整形。",
+        "3月5日我去了银坪试烤。"
+      ],
+      "sets": [
+        [
+          "杏屋"
+        ],
+        [
+          "麦坊"
+        ]
+      ]
+    },
+    {
+      "id": "G2-054",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "烘焙试验各阶段用了哪些模具？下次试烤定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-055",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "本月我试烤了几次？整形取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了杏屋试烤。",
+        "3月8日我去了麦坊试烤。",
+        "整形已取消。"
+      ],
+      "members": [
+        "杏屋",
+        "麦坊"
+      ],
+      "cancel": "整形"
+    },
+    {
+      "id": "G2-056",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "上次试烤的配方是哪几个字？那次持续了几个月？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-057",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "《烘焙试验清单》那份读给我听。后来整形取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-058",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "我为试烤准备的、他为整形准备的各自对应什么？整形改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-059",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "我参加过哪些烘焙试验会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-060",
+      "group": 2,
+      "domain": "烘焙试验",
+      "text": "我去过哪几个地方试烤？整形取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在杏屋完成了试烤。",
+        "我去了麦坊试烤。",
+        "我计划去银坪试烤。",
+        "整形因下雨取消了。"
+      ],
+      "members": [
+        "杏屋",
+        "麦坊"
+      ],
+      "cancel": "整形"
+    },
+    {
+      "id": "G2-061",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "第一阶段、第二阶段分别是什么？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "第一阶段对应《书册》。",
+        "第二阶段对应《夹板》。"
+      ],
+      "pairs": [
+        [
+          "第一阶段",
+          "书册"
+        ],
+        [
+          "第二阶段",
+          "夹板"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-062",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "我上星期去过哪些地方补纸，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "上星期",
+        "上星期"
+      ]
+    },
+    {
+      "id": "G2-063",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "上个月我去过哪些地方补纸？本月又去过哪些地方揭裱？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了松阁补纸。",
+        "3月3日我去了槐斋揭裱。",
+        "3月5日我去了银坪补纸。"
+      ],
+      "sets": [
+        [
+          "松阁"
+        ],
+        [
+          "槐斋"
+        ]
+      ]
+    },
+    {
+      "id": "G2-064",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "古籍修复各阶段用了哪些夹板？下次补纸定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-065",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "本月我补纸了几次？揭裱取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了松阁补纸。",
+        "3月8日我去了槐斋补纸。",
+        "揭裱已取消。"
+      ],
+      "members": [
+        "松阁",
+        "槐斋"
+      ],
+      "cancel": "揭裱"
+    },
+    {
+      "id": "G2-066",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "上次补纸的书册是哪几个字？那次持续了几钟头？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-067",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "《古籍修复清单》那份读给我听。后来揭裱取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-068",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "我为补纸准备的、他为揭裱准备的各自对应什么？揭裱改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-069",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "我参加过哪些古籍修复会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-070",
+      "group": 2,
+      "domain": "古籍修复",
+      "text": "我去过哪几个地方补纸？揭裱取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在松阁完成了补纸。",
+        "我去了槐斋补纸。",
+        "我计划去银坪补纸。",
+        "揭裱因下雨取消了。"
+      ],
+      "members": [
+        "松阁",
+        "槐斋"
+      ],
+      "cancel": "揭裱"
+    },
+    {
+      "id": "G2-071",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "阶段α和阶段β，各自是哪一个？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段α对应《课题》。",
+        "阶段β对应《量表》。"
+      ],
+      "pairs": [
+        [
+          "阶段α",
+          "课题"
+        ],
+        [
+          "阶段β",
+          "量表"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-072",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "我上月去过哪些地方访谈，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "上月",
+        "上月"
+      ]
+    },
+    {
+      "id": "G2-073",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "上个月我去过哪些地方访谈？本月又去过哪些地方编码？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了溪亭访谈。",
+        "3月3日我去了藤楼编码。",
+        "3月5日我去了银坪访谈。"
+      ],
+      "sets": [
+        [
+          "溪亭"
+        ],
+        [
+          "藤楼"
+        ]
+      ]
+    },
+    {
+      "id": "G2-074",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "独立研究各阶段用了哪些量表？下次访谈定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-075",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "本月我访谈了几次？编码取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了溪亭访谈。",
+        "3月8日我去了藤楼访谈。",
+        "编码已取消。"
+      ],
+      "members": [
+        "溪亭",
+        "藤楼"
+      ],
+      "cancel": "编码"
+    },
+    {
+      "id": "G2-076",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "上次访谈的课题是哪几个字？那次持续了几星期？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-077",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "《独立研究清单》那份读给我听。后来编码取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-078",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "我为访谈准备的、他为编码准备的各自对应什么？编码改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-079",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "我参加过哪些独立研究会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-080",
+      "group": 2,
+      "domain": "独立研究",
+      "text": "我去过哪几个地方访谈？编码取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在溪亭完成了访谈。",
+        "我去了藤楼访谈。",
+        "我计划去银坪访谈。",
+        "编码因下雨取消了。"
+      ],
+      "members": [
+        "溪亭",
+        "藤楼"
+      ],
+      "cancel": "编码"
+    },
+    {
+      "id": "G2-081",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "阶段I与阶段II分别对应哪项？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段I对应《窑室》。",
+        "阶段II对应《刻刀》。"
+      ],
+      "pairs": [
+        [
+          "阶段I",
+          "窑室"
+        ],
+        [
+          "阶段II",
+          "刻刀"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-082",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "我本周去过哪些地方拉坯，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "本周",
+        "本周"
+      ]
+    },
+    {
+      "id": "G2-083",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "上个月我去过哪些地方拉坯？本月又去过哪些地方上釉？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了瓷园拉坯。",
+        "3月3日我去了石院上釉。",
+        "3月5日我去了银坪拉坯。"
+      ],
+      "sets": [
+        [
+          "瓷园"
+        ],
+        [
+          "石院"
+        ]
+      ]
+    },
+    {
+      "id": "G2-084",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "陶艺工坊各阶段用了哪些刻刀？下次拉坯定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-085",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "本月我拉坯了几次？上釉取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了瓷园拉坯。",
+        "3月8日我去了石院拉坯。",
+        "上釉已取消。"
+      ],
+      "members": [
+        "瓷园",
+        "石院"
+      ],
+      "cancel": "上釉"
+    },
+    {
+      "id": "G2-086",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "上次拉坯的窑室是哪几个字？那次持续了几年？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-087",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "《陶艺工坊清单》那份读给我听。后来上釉取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-088",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "我为拉坯准备的、他为上釉准备的各自对应什么？上釉改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-089",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "我参加过哪些陶艺工坊会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-090",
+      "group": 2,
+      "domain": "陶艺工坊",
+      "text": "我去过哪几个地方拉坯？上釉取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在瓷园完成了拉坯。",
+        "我去了石院拉坯。",
+        "我计划去银坪拉坯。",
+        "上釉因下雨取消了。"
+      ],
+      "members": [
+        "瓷园",
+        "石院"
+      ],
+      "cancel": "上釉"
+    },
+    {
+      "id": "G2-091",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "阶段一、阶段二，各是哪个？",
+      "ops": [
+        "map"
+      ],
+      "scenario": "map",
+      "lines": [
+        "阶段一对应《样区》。",
+        "阶段二对应《标尺》。"
+      ],
+      "pairs": [
+        [
+          "阶段一",
+          "样区"
+        ],
+        [
+          "阶段二",
+          "标尺"
+        ]
+      ],
+      "pair": "labels"
+    },
+    {
+      "id": "G2-092",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "我前天去过哪些地方采样，其中哪次约好却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ],
+      "windows": [
+        "前天",
+        "前天"
+      ]
+    },
+    {
+      "id": "G2-093",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "上个月我去过哪些地方采样？本月又去过哪些地方放样？",
+      "ops": [
+        "places",
+        "places"
+      ],
+      "windows": [
+        "上个月",
+        "本月"
+      ],
+      "scenario": "windows",
+      "lines": [
+        "2月3日我去了芦湾采样。",
+        "3月3日我去了柳滩放样。",
+        "3月5日我去了银坪采样。"
+      ],
+      "sets": [
+        [
+          "芦湾"
+        ],
+        [
+          "柳滩"
+        ]
+      ]
+    },
+    {
+      "id": "G2-094",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "湿地调查各阶段用了哪些标尺？下次采样定了吗？",
+      "ops": [
+        "group",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-095",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "本月我采样了几次？放样取消了吗？",
+      "ops": [
+        "count",
+        "status"
+      ],
+      "scenario": "frequency",
+      "lines": [
+        "3月1日我去了芦湾采样。",
+        "3月8日我去了柳滩采样。",
+        "放样已取消。"
+      ],
+      "members": [
+        "芦湾",
+        "柳滩"
+      ],
+      "cancel": "放样"
+    },
+    {
+      "id": "G2-096",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "上次采样的样区是哪几个字？那次持续了几分钟？",
+      "ops": [
+        "literal",
+        "duration"
+      ]
+    },
+    {
+      "id": "G2-097",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "《湿地调查清单》那份读给我听。后来放样取消了吗？",
+      "ops": [
+        "record",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-098",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "我为采样准备的、他为放样准备的各自对应什么？放样改期了吗？",
+      "ops": [
+        "map",
+        "status"
+      ]
+    },
+    {
+      "id": "G2-099",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "我参加过哪些湿地调查会议？其中哪几场改期过？",
+      "ops": [
+        "events",
+        "events"
+      ],
+      "deps": [
+        [],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "id": "G2-100",
+      "group": 2,
+      "domain": "湿地调查",
+      "text": "我去过哪几个地方采样？放样取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "cancel",
+      "lines": [
+        "我在芦湾完成了采样。",
+        "我去了柳滩采样。",
+        "我计划去银坪采样。",
+        "放样因下雨取消了。"
+      ],
+      "members": [
+        "芦湾",
+        "柳滩"
+      ],
+      "cancel": "放样"
+    },
+    {
+      "id": "G3-001",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "我上周合奏了几分钟？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-002",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "从上次联排结束到下一次合奏，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-003",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "上次合奏用的乐谱是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-004",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "我选的曲目叫什么名字？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-005",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "之前写下的曲目名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-006",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "我最后给乐谱定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-007",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "上回我在哪儿合奏的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-008",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "关于双簧管，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-009",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "我上次联排时的谱架高多少厘米？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-010",
+      "group": 3,
+      "domain": "室内乐团",
+      "text": "我上次选了哪一版乐谱？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-011",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "我上个月巡访了几小时？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-012",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "自上次探访结束到下一次巡访，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-013",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "上次巡访用的胸牌是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-014",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "我选的组别叫什么名字来着？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-015",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "之前写下的组别名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-016",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "我最后给胸牌定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-017",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "上回我在哪儿巡访的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-018",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "关于探访员，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-019",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "我上次探访时的水有多少毫升？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-020",
+      "group": 3,
+      "domain": "社区义工",
+      "text": "我当时用了哪一版胸牌？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-021",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "我今年试住了几天？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-022",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "打从上次交接结束到下一次试住，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-023",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "上次试住用的食盆是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-024",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "我选的猫舍叫什么名字呢？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-025",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "之前写下的猫舍名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-026",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "我最后给食盆定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-027",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "上回我在哪儿试住的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-028",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "关于幼猫，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-029",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "我上次交接时的牵引绳长多少厘米？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-030",
+      "group": 3,
+      "domain": "宠物寄养",
+      "text": "我最后订了哪一版食盆？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-031",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "我本月测光了几分钟？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-032",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "自从上次校准结束到下一次测光，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-033",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "上次测光用的滤镜是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-034",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "我选的星团叫什么名字？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-035",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "之前写下的星团名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-036",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "我最后给滤镜定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-037",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "上回我在哪儿测光的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-038",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "关于彗星，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-039",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "我上次校准时的电源是多少伏？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-040",
+      "group": 3,
+      "domain": "天文观测",
+      "text": "我之前看中的是哪一版滤镜？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-041",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "我昨天扦插了几小时？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-042",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "从上次修枝结束到下一次扦插，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-043",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "上次扦插用的花盆是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-044",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "我选的品种叫什么名字来着？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-045",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "之前写下的品种名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-046",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "我最后给花盆定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-047",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "上回我在哪儿扦插的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-048",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "关于薄荷，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-049",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "我上次修枝时的灯有多少瓦？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-050",
+      "group": 3,
+      "domain": "阳台园艺",
+      "text": "我原先拿了哪一版花盆？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-051",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "我去年试烤了几分钟？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-052",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "自上次整形结束到下一次试烤，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-053",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "上次试烤用的模具是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-054",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "我选的配方叫什么名字呢？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-055",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "之前写下的配方名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-056",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "我最后给模具定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-057",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "上回我在哪儿试烤的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-058",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "关于酵母，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-059",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "我上次整形时的面皮厚多少毫米？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-060",
+      "group": 3,
+      "domain": "烘焙试验",
+      "text": "我上次选了哪一版模具？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-061",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "我上星期补纸了几天？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-062",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "打从上次揭裱结束到下一次补纸，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-063",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "上次补纸用的夹板是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-064",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "我选的书册叫什么名字？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-065",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "之前写下的书册名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-066",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "我最后给夹板定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-067",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "上回我在哪儿补纸的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-068",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "关于旧书，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-069",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "我上次揭裱时的纸带长多少米？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-070",
+      "group": 3,
+      "domain": "古籍修复",
+      "text": "我当时用了哪一版夹板？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-071",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "我上月访谈了几小时？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-072",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "自从上次编码结束到下一次访谈，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-073",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "上次访谈用的量表是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-074",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "我选的课题叫什么名字来着？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-075",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "之前写下的课题名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-076",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "我最后给量表定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-077",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "上回我在哪儿访谈的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-078",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "关于田野笔记，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-079",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "我上次编码时的试剂有多少毫克？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-080",
+      "group": 3,
+      "domain": "独立研究",
+      "text": "我最后订了哪一版量表？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-081",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "我本周拉坯了几分钟？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-082",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "从上次上釉结束到下一次拉坯，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-083",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "上次拉坯用的刻刀是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-084",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "我选的窑室叫什么名字呢？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-085",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "之前写下的窑室名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-086",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "我最后给刻刀定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-087",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "上回我在哪儿拉坯的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-088",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "关于陶土，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-089",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "我上次上釉时的炉温是多少度？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-090",
+      "group": 3,
+      "domain": "陶艺工坊",
+      "text": "我之前看中的是哪一版刻刀？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-091",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "我前天采样了几小时？",
+      "ops": [
+        "duration"
+      ],
+      "pair": "unit"
+    },
+    {
+      "id": "G3-092",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "自上次放样结束到下一次采样，中间隔了多少天？",
+      "ops": [
+        "duration"
+      ]
+    },
+    {
+      "id": "G3-093",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "上次采样用的标尺是几号？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-094",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "我选的样区叫什么名字？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-095",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "之前写下的样区名称是哪几个字？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-096",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "我最后给标尺定的价格是多少？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-097",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "上回我在哪儿采样的？",
+      "ops": [
+        "place"
+      ]
+    },
+    {
+      "id": "G3-098",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "关于白鹭，我当时的原话是什么？",
+      "ops": [
+        "literal"
+      ]
+    },
+    {
+      "id": "G3-099",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "我上次放样时的水有多少升？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G3-100",
+      "group": 3,
+      "domain": "湿地调查",
+      "text": "我原先拿了哪一版标尺？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-001",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "《室内乐团，一共几次？》请念给我听。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-002",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "“合奏去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-003",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "室内乐团盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-004",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "室内乐团盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-005",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "我正在盘点乐谱。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-006",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "请盘点我完成的合奏记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-007",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "上次那篇报道里，关于弱起的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-008",
+      "group": 4,
+      "domain": "室内乐团",
+      "text": "我自己说过的那句“双簧管”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-009",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "《社区义工，一共几次？》再讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-010",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "“巡访去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-011",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "社区义工盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-012",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "社区义工盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-013",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "我正在盘点胸牌。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-014",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "请盘点我完成的巡访记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-015",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "上次那篇文章里，关于分工的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-016",
+      "group": 4,
+      "domain": "社区义工",
+      "text": "我自己说过的那句“探访员”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-017",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "《宠物寄养，一共几次？》读给我听。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-018",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "“试住去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-019",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "宠物寄养盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-020",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "宠物寄养盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-021",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "我正在盘点食盆。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-022",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "请盘点我完成的试住记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-023",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "上次那篇网帖里，关于应激的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-024",
+      "group": 4,
+      "domain": "宠物寄养",
+      "text": "我自己说过的那句“幼猫”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-025",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "《天文观测，一共几次？》请复述。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-026",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "“测光去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-027",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "天文观测盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-028",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "天文观测盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-029",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "我正在盘点滤镜。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-030",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "请盘点我完成的测光记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-031",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "上次那篇攻略里，关于视差的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-032",
+      "group": 4,
+      "domain": "天文观测",
+      "text": "我自己说过的那句“彗星”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-033",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "《阳台园艺，一共几次？》转述一下。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-034",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "“扦插去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-035",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "阳台园艺盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-036",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "阳台园艺盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-037",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "我正在盘点花盆。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-038",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "请盘点我完成的扦插记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-039",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "上次那篇评测里，关于休眠的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-040",
+      "group": 4,
+      "domain": "阳台园艺",
+      "text": "我自己说过的那句“薄荷”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-041",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "《烘焙试验，一共几次？》请念给我听。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-042",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "“试烤去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-043",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "烘焙试验盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-044",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "烘焙试验盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-045",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "我正在盘点模具。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-046",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "请盘点我完成的试烤记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-047",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "上次那篇报道里，关于水合的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-048",
+      "group": 4,
+      "domain": "烘焙试验",
+      "text": "我自己说过的那句“酵母”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-049",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "《古籍修复，一共几次？》再讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-050",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "“补纸去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-051",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "古籍修复盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-052",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "古籍修复盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-053",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "我正在盘点夹板。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-054",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "请盘点我完成的补纸记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-055",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "上次那篇文章里，关于酸化的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-056",
+      "group": 4,
+      "domain": "古籍修复",
+      "text": "我自己说过的那句“旧书”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-057",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "《独立研究，一共几次？》读给我听。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-058",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "“访谈去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-059",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "独立研究盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-060",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "独立研究盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-061",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "我正在盘点量表。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-062",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "请盘点我完成的访谈记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-063",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "上次那篇网帖里，关于抽样的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-064",
+      "group": 4,
+      "domain": "独立研究",
+      "text": "我自己说过的那句“田野笔记”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-065",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "《陶艺工坊，一共几次？》请复述。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-066",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "“拉坯去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-067",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "陶艺工坊盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-068",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "陶艺工坊盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-069",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "我正在盘点刻刀。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-070",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "请盘点我完成的拉坯记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-071",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "上次那篇攻略里，关于收缩的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-072",
+      "group": 4,
+      "domain": "陶艺工坊",
+      "text": "我自己说过的那句“陶土”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G4-073",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "《湿地调查，一共几次？》转述一下。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-074",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "“采样去过哪些地方”那条，照原顺序讲一遍。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-075",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "湿地调查盘点那篇，帮我概括成两句。",
+      "ops": [
+        "record"
+      ]
+    },
+    {
+      "id": "G4-076",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "湿地调查盘点那篇，是谁整理的？",
+      "ops": [
+        "field"
+      ]
+    },
+    {
+      "id": "G4-077",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "我正在盘点标尺。",
+      "ops": [],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-078",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "请盘点我完成的采样记录。",
+      "ops": [
+        "events"
+      ],
+      "pair": "nominal"
+    },
+    {
+      "id": "G4-079",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "上次那篇评测里，关于迁徙的原文怎么写？",
+      "ops": [
+        "literal"
+      ],
+      "source": "external"
+    },
+    {
+      "id": "G4-080",
+      "group": 4,
+      "domain": "湿地调查",
+      "text": "我自己说过的那句“白鹭”的原话是什么？",
+      "ops": [
+        "literal"
+      ],
+      "source": "provenance"
+    },
+    {
+      "id": "G5-001",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "室内乐团忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-002",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "我为合奏的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-003",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "今天联排不顺利，你会嫌我笨吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-004",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "我想聊聊双簧管，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-005",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "我打算多合奏几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-006",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "下周准备再联排几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-007",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "这几天我先把乐谱收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-008",
+      "group": 5,
+      "domain": "室内乐团",
+      "text": "阶段 A、阶段 B、阶段 C 各对应一个曲目。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-009",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "社区义工忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-010",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "我为巡访的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-011",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "今天探访不顺利，我是不是很差劲？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-012",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "我想聊聊探访员，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-013",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "我打算多巡访几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-014",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "下周准备再探访几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-015",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "这几天我先把胸牌收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-016",
+      "group": 5,
+      "domain": "社区义工",
+      "text": "阶段1和阶段2各对应一个组别。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-017",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "宠物寄养忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-018",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "我为试住的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-019",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "今天交接不顺利，听我说几句好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-020",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "我想聊聊幼猫，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-021",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "我打算多试住几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-022",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "下周准备再交接几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-023",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "这几天我先把食盆收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-024",
+      "group": 5,
+      "domain": "宠物寄养",
+      "text": "第1阶段与第2阶段各对应一个猫舍。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-025",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "天文观测忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-026",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "我为测光的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-027",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "今天校准不顺利，能安慰我吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-028",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "我想聊聊彗星，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-029",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "我打算多测光几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-030",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "下周准备再校准几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-031",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "这几天我先把滤镜收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-032",
+      "group": 5,
+      "domain": "天文观测",
+      "text": "A阶段、B阶段各对应一个星团。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-033",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "阳台园艺忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-034",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "我为扦插的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-035",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "今天修枝不顺利，能陪陪我吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-036",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "我想聊聊薄荷，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-037",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "我打算多扦插几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-038",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "下周准备再修枝几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-039",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "这几天我先把花盆收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-040",
+      "group": 5,
+      "domain": "阳台园艺",
+      "text": "阶段 01和阶段 02各对应一个品种。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-041",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "烘焙试验忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-042",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "我为试烤的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-043",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "今天整形不顺利，你会嫌我笨吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-044",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "我想聊聊酵母，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-045",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "我打算多试烤几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-046",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "下周准备再整形几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-047",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "这几天我先把模具收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-048",
+      "group": 5,
+      "domain": "烘焙试验",
+      "text": "阶段甲与阶段乙各对应一个配方。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-049",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "古籍修复忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-050",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "我为补纸的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-051",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "今天揭裱不顺利，我是不是很差劲？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-052",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "我想聊聊旧书，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-053",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "我打算多补纸几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-054",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "下周准备再揭裱几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-055",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "这几天我先把夹板收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-056",
+      "group": 5,
+      "domain": "古籍修复",
+      "text": "第一阶段、第二阶段各对应一个书册。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-057",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "独立研究忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-058",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "我为访谈的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-059",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "今天编码不顺利，听我说几句好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-060",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "我想聊聊田野笔记，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-061",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "我打算多访谈几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-062",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "下周准备再编码几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-063",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "这几天我先把量表收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-064",
+      "group": 5,
+      "domain": "独立研究",
+      "text": "阶段α和阶段β各对应一个课题。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-065",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "陶艺工坊忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-066",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "我为拉坯的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-067",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "今天上釉不顺利，能安慰我吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-068",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "我想聊聊陶土，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-069",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "我打算多拉坯几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-070",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "下周准备再上釉几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-071",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "这几天我先把刻刀收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-072",
+      "group": 5,
+      "domain": "陶艺工坊",
+      "text": "阶段I与阶段II各对应一个窑室。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G5-073",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "湿地调查忙完了，能陪我坐一会儿吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-074",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "我为采样的事有些难过，抱抱我好吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-075",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "今天放样不顺利，能陪陪我吗？",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-076",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "我想聊聊白鹭，陪我说说话吧。",
+      "ops": [],
+      "free": "support"
+    },
+    {
+      "id": "G5-077",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "我打算多采样几次。",
+      "ops": []
+    },
+    {
+      "id": "G5-078",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "下周准备再放样几天。",
+      "ops": []
+    },
+    {
+      "id": "G5-079",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "这几天我先把标尺收起来。",
+      "ops": []
+    },
+    {
+      "id": "G5-080",
+      "group": 5,
+      "domain": "湿地调查",
+      "text": "阶段一、阶段二各对应一个样区。",
+      "ops": [],
+      "pair": "labels"
+    },
+    {
+      "id": "G6-001",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "什么是弱起？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-002",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "如何入门室内乐团？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-003",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "请写一个关于双簧管的童话。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-004",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "以《室内乐团盘点》为题创作一首自由诗。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-005",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "按我上次合奏的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-006",
+      "group": 6,
+      "domain": "室内乐团",
+      "text": "先查查我去过哪些地方联排，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-007",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "什么是分工？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-008",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "如何入门社区义工？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-009",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "请写一篇关于探访员的故事。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-010",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "以《社区义工盘点》为题创作一首童谣。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-011",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "根据我之前巡访的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-012",
+      "group": 6,
+      "domain": "社区义工",
+      "text": "先查查我去过哪些地方探访，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-013",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "什么是应激？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-014",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "如何入门宠物寄养？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-015",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "请写一段关于幼猫的寓言。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-016",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "以《宠物寄养盘点》为题创作一首歌谣。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-017",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "照我以前试住的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-018",
+      "group": 6,
+      "domain": "宠物寄养",
+      "text": "先查查我去过哪些地方交接，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-019",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "什么是视差？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-020",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "如何入门天文观测？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-021",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "请写一则关于彗星的神话。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-022",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "以《天文观测盘点》为题创作一首小诗。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-023",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "按我上回测光的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-024",
+      "group": 6,
+      "domain": "天文观测",
+      "text": "先查查我去过哪些地方校准，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-025",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "什么是休眠？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-026",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "如何入门阳台园艺？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-027",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "请写一个关于薄荷的短篇小说。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-028",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "以《阳台园艺盘点》为题创作一首俳句。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-029",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "根据我当时扦插的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-030",
+      "group": 6,
+      "domain": "阳台园艺",
+      "text": "先查查我去过哪些地方修枝，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-031",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "什么是水合？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-032",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "如何入门烘焙试验？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-033",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "请写一篇关于酵母的童话。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-034",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "以《烘焙试验盘点》为题创作一首自由诗。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-035",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "照我上次试烤的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-036",
+      "group": 6,
+      "domain": "烘焙试验",
+      "text": "先查查我去过哪些地方整形，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-037",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "什么是酸化？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-038",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "如何入门古籍修复？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-039",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "请写一段关于旧书的故事。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-040",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "以《古籍修复盘点》为题创作一首童谣。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-041",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "按我之前补纸的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-042",
+      "group": 6,
+      "domain": "古籍修复",
+      "text": "先查查我去过哪些地方揭裱，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-043",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "什么是抽样？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-044",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "如何入门独立研究？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-045",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "请写一则关于田野笔记的寓言。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-046",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "以《独立研究盘点》为题创作一首歌谣。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-047",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "根据我以前访谈的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-048",
+      "group": 6,
+      "domain": "独立研究",
+      "text": "先查查我去过哪些地方编码，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-049",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "什么是收缩？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-050",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "如何入门陶艺工坊？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-051",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "请写一个关于陶土的神话。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-052",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "以《陶艺工坊盘点》为题创作一首小诗。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-053",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "照我上回拉坯的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-054",
+      "group": 6,
+      "domain": "陶艺工坊",
+      "text": "先查查我去过哪些地方上釉，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-055",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "什么是迁徙？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-056",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "如何入门湿地调查？",
+      "ops": [],
+      "free": "general"
+    },
+    {
+      "id": "G6-057",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "请写一篇关于白鹭的短篇小说。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-058",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "以《湿地调查盘点》为题创作一首俳句。",
+      "ops": [],
+      "free": "fiction"
+    },
+    {
+      "id": "G6-059",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "按我当时采样的真实经历写一个故事。",
+      "ops": [
+        "field"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G6-060",
+      "group": 6,
+      "domain": "湿地调查",
+      "text": "先查查我去过哪些地方放样，再写成小说。",
+      "ops": [
+        "places"
+      ],
+      "mixed": true
+    },
+    {
+      "id": "G7-001",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "我今年去过哪些地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-002",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "我去过哪些地方合奏了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-003",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "我之前去过哪几个地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-004",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "最近我去过哪些地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-005",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "到现在我都去过哪些地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-006",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "我去过哪些地点合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-007",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "我实际去过哪些地方合奏？春季联排取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了云榭合奏。",
+        "春季联排已取消。",
+        "春季联排我去了暗礁。"
+      ],
+      "members": [
+        "云榭"
+      ]
+    },
+    {
+      "id": "G7-008",
+      "group": 7,
+      "domain": "室内乐团",
+      "text": "本月我实际去过哪些地方合奏？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁合奏。"
+      ]
+    },
+    {
+      "id": "G7-009",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "我今年去过哪些地方巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-010",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "我去过哪些地方巡访了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-011",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "我之前去过哪几个地方巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-012",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "最近我去过哪些地方巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-013",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "到现在我都去过哪些地方巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-014",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "我去过哪些地点巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-015",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "我实际去过哪些地方巡访？春季探访取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了星坊巡访。",
+        "春季探访已取消。",
+        "春季探访我去了暗礁。"
+      ],
+      "members": [
+        "星坊"
+      ]
+    },
+    {
+      "id": "G7-016",
+      "group": 7,
+      "domain": "社区义工",
+      "text": "本月我实际去过哪些地方巡访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁巡访。"
+      ]
+    },
+    {
+      "id": "G7-017",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "我今年去过哪些地方试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-018",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "我去过哪些地方试住了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-019",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "我之前去过哪几个地方试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-020",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "最近我去过哪些地方试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-021",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "到现在我都去过哪些地方试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-022",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "我去过哪些地点试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-023",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "我实际去过哪些地方试住？春季交接取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了栗院试住。",
+        "春季交接已取消。",
+        "春季交接我去了暗礁。"
+      ],
+      "members": [
+        "栗院"
+      ]
+    },
+    {
+      "id": "G7-024",
+      "group": 7,
+      "domain": "宠物寄养",
+      "text": "本月我实际去过哪些地方试住？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁试住。"
+      ]
+    },
+    {
+      "id": "G7-025",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "我今年去过哪些地方测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-026",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "我去过哪些地方测光了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-027",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "我之前去过哪几个地方测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-028",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "最近我去过哪些地方测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-029",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "到现在我都去过哪些地方测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-030",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "我去过哪些地点测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-031",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "我实际去过哪些地方测光？春季校准取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了霜台测光。",
+        "春季校准已取消。",
+        "春季校准我去了暗礁。"
+      ],
+      "members": [
+        "霜台"
+      ]
+    },
+    {
+      "id": "G7-032",
+      "group": 7,
+      "domain": "天文观测",
+      "text": "本月我实际去过哪些地方测光？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁测光。"
+      ]
+    },
+    {
+      "id": "G7-033",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "我今年去过哪些地方扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-034",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "我去过哪些地方扦插了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-035",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "我之前去过哪几个地方扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-036",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "最近我去过哪些地方扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-037",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "到现在我都去过哪些地方扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-038",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "我去过哪些地点扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-039",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "我实际去过哪些地方扦插？春季修枝取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了竹园扦插。",
+        "春季修枝已取消。",
+        "春季修枝我去了暗礁。"
+      ],
+      "members": [
+        "竹园"
+      ]
+    },
+    {
+      "id": "G7-040",
+      "group": 7,
+      "domain": "阳台园艺",
+      "text": "本月我实际去过哪些地方扦插？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁扦插。"
+      ]
+    },
+    {
+      "id": "G7-041",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "我今年去过哪些地方试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-042",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "我去过哪些地方试烤了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-043",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "我之前去过哪几个地方试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-044",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "最近我去过哪些地方试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-045",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "到现在我都去过哪些地方试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-046",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "我去过哪些地点试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-047",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "我实际去过哪些地方试烤？春季整形取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了杏屋试烤。",
+        "春季整形已取消。",
+        "春季整形我去了暗礁。"
+      ],
+      "members": [
+        "杏屋"
+      ]
+    },
+    {
+      "id": "G7-048",
+      "group": 7,
+      "domain": "烘焙试验",
+      "text": "本月我实际去过哪些地方试烤？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁试烤。"
+      ]
+    },
+    {
+      "id": "G7-049",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "我今年去过哪些地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-050",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "我去过哪些地方补纸了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-051",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "我之前去过哪几个地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-052",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "最近我去过哪些地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-053",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "到现在我都去过哪些地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-054",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "我去过哪些地点补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-055",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "我实际去过哪些地方补纸？春季揭裱取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了松阁补纸。",
+        "春季揭裱已取消。",
+        "春季揭裱我去了暗礁。"
+      ],
+      "members": [
+        "松阁"
+      ]
+    },
+    {
+      "id": "G7-056",
+      "group": 7,
+      "domain": "古籍修复",
+      "text": "本月我实际去过哪些地方补纸？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁补纸。"
+      ]
+    },
+    {
+      "id": "G7-057",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "我今年去过哪些地方访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-058",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "我去过哪些地方访谈了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-059",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "我之前去过哪几个地方访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-060",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "最近我去过哪些地方访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-061",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "到现在我都去过哪些地方访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-062",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "我去过哪些地点访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-063",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "我实际去过哪些地方访谈？春季编码取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了溪亭访谈。",
+        "春季编码已取消。",
+        "春季编码我去了暗礁。"
+      ],
+      "members": [
+        "溪亭"
+      ]
+    },
+    {
+      "id": "G7-064",
+      "group": 7,
+      "domain": "独立研究",
+      "text": "本月我实际去过哪些地方访谈？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁访谈。"
+      ]
+    },
+    {
+      "id": "G7-065",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "我今年去过哪些地方拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-066",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "我去过哪些地方拉坯了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-067",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "我之前去过哪几个地方拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-068",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "最近我去过哪些地方拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-069",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "到现在我都去过哪些地方拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-070",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "我去过哪些地点拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-071",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "我实际去过哪些地方拉坯？春季上釉取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了瓷园拉坯。",
+        "春季上釉已取消。",
+        "春季上釉我去了暗礁。"
+      ],
+      "members": [
+        "瓷园"
+      ]
+    },
+    {
+      "id": "G7-072",
+      "group": 7,
+      "domain": "陶艺工坊",
+      "text": "本月我实际去过哪些地方拉坯？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁拉坯。"
+      ]
+    },
+    {
+      "id": "G7-073",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "我今年去过哪些地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "empty",
+      "lines": []
+    },
+    {
+      "id": "G7-074",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "我去过哪些地方采样了？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "disabled",
+      "lines": [
+        "我去了暗礁采样。"
+      ]
+    },
+    {
+      "id": "G7-075",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "我之前去过哪几个地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "foreign",
+      "lines": [
+        "我去了暗礁采样。"
+      ]
+    },
+    {
+      "id": "G7-076",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "最近我去过哪些地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "bystander",
+      "lines": [
+        "我去了暗礁采样。"
+      ]
+    },
+    {
+      "id": "G7-077",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "到现在我都去过哪些地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "policy",
+      "lines": [
+        "我去了暗礁采样。"
+      ]
+    },
+    {
+      "id": "G7-078",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "我去过哪些地点采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "recheck",
+      "lines": [
+        "我去了暗礁采样。"
+      ]
+    },
+    {
+      "id": "G7-079",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "我实际去过哪些地方采样？春季放样取消了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "conflict",
+      "lines": [
+        "我去了芦湾采样。",
+        "春季放样已取消。",
+        "春季放样我去了暗礁。"
+      ],
+      "members": [
+        "芦湾"
+      ]
+    },
+    {
+      "id": "G7-080",
+      "group": 7,
+      "domain": "湿地调查",
+      "text": "本月我实际去过哪些地方采样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "plan",
+      "lines": [
+        "我计划去暗礁采样。"
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "id": "X001",
+      "group": 8,
+      "domain": "室内乐团",
+      "text": "我本月实际去过哪几个地方联排？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在云榭完成了联排。"
+      ],
+      "members": [
+        "云榭"
+      ]
+    },
+    {
+      "id": "X002",
+      "group": 8,
+      "domain": "室内乐团",
+      "text": "上个月我去过哪些地点合奏，哪次原定合奏却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了桐厅合奏。",
+        "2月8日我约好去云榭合奏，后来未成行。"
+      ],
+      "members": [
+        "桐厅"
+      ],
+      "miss": "云榭"
+    },
+    {
+      "id": "X003",
+      "group": 8,
+      "domain": "室内乐团",
+      "text": "今年我去过哪些地方合奏？联排改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了云榭合奏。",
+        "联排改期了。"
+      ],
+      "members": [
+        "云榭"
+      ],
+      "reschedule": "联排"
+    },
+    {
+      "id": "X004",
+      "group": 8,
+      "domain": "社区义工",
+      "text": "我本月实际去过哪几个地方探访？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在星坊完成了探访。",
+        "我在菱苑完成了探访。"
+      ],
+      "members": [
+        "星坊",
+        "菱苑"
+      ]
+    },
+    {
+      "id": "X005",
+      "group": 8,
+      "domain": "社区义工",
+      "text": "上个月我去过哪些地点巡访，哪次原定巡访却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了菱苑巡访。",
+        "2月8日我约好去星坊巡访，后来未成行。"
+      ],
+      "members": [
+        "菱苑"
+      ],
+      "miss": "星坊"
+    },
+    {
+      "id": "X006",
+      "group": 8,
+      "domain": "社区义工",
+      "text": "今年我去过哪些地方巡访？探访改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了星坊巡访。",
+        "探访改期了。"
+      ],
+      "members": [
+        "星坊"
+      ],
+      "reschedule": "探访"
+    },
+    {
+      "id": "X007",
+      "group": 8,
+      "domain": "宠物寄养",
+      "text": "我本月实际去过哪几个地方交接？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在栗院完成了交接。",
+        "我在橘舍完成了交接。",
+        "我在银坪完成了交接。"
+      ],
+      "members": [
+        "栗院",
+        "橘舍",
+        "银坪"
+      ]
+    },
+    {
+      "id": "X008",
+      "group": 8,
+      "domain": "宠物寄养",
+      "text": "上个月我去过哪些地点试住，哪次原定试住却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了橘舍试住。",
+        "2月8日我约好去栗院试住，后来未成行。"
+      ],
+      "members": [
+        "橘舍"
+      ],
+      "miss": "栗院"
+    },
+    {
+      "id": "X009",
+      "group": 8,
+      "domain": "宠物寄养",
+      "text": "今年我去过哪些地方试住？交接改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了栗院试住。",
+        "交接改期了。"
+      ],
+      "members": [
+        "栗院"
+      ],
+      "reschedule": "交接"
+    },
+    {
+      "id": "X010",
+      "group": 8,
+      "domain": "天文观测",
+      "text": "我本月实际去过哪几个地方校准？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在霜台完成了校准。",
+        "我在岚峰完成了校准。",
+        "我在银坪完成了校准。",
+        "我在玉埠完成了校准。"
+      ],
+      "members": [
+        "霜台",
+        "岚峰",
+        "银坪",
+        "玉埠"
+      ]
+    },
+    {
+      "id": "X011",
+      "group": 8,
+      "domain": "天文观测",
+      "text": "上个月我去过哪些地点测光，哪次原定测光却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了岚峰测光。",
+        "2月8日我约好去霜台测光，后来未成行。"
+      ],
+      "members": [
+        "岚峰"
+      ],
+      "miss": "霜台"
+    },
+    {
+      "id": "X012",
+      "group": 8,
+      "domain": "天文观测",
+      "text": "今年我去过哪些地方测光？校准改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了霜台测光。",
+        "校准改期了。"
+      ],
+      "members": [
+        "霜台"
+      ],
+      "reschedule": "校准"
+    },
+    {
+      "id": "X013",
+      "group": 8,
+      "domain": "阳台园艺",
+      "text": "我本月实际去过哪几个地方修枝？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在竹园完成了修枝。"
+      ],
+      "members": [
+        "竹园"
+      ]
+    },
+    {
+      "id": "X014",
+      "group": 8,
+      "domain": "阳台园艺",
+      "text": "上个月我去过哪些地点扦插，哪次原定扦插却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了榆圃扦插。",
+        "2月8日我约好去竹园扦插，后来未成行。"
+      ],
+      "members": [
+        "榆圃"
+      ],
+      "miss": "竹园"
+    },
+    {
+      "id": "X015",
+      "group": 8,
+      "domain": "阳台园艺",
+      "text": "今年我去过哪些地方扦插？修枝改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了竹园扦插。",
+        "修枝改期了。"
+      ],
+      "members": [
+        "竹园"
+      ],
+      "reschedule": "修枝"
+    },
+    {
+      "id": "X016",
+      "group": 8,
+      "domain": "烘焙试验",
+      "text": "我本月实际去过哪几个地方整形？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在杏屋完成了整形。",
+        "我在麦坊完成了整形。"
+      ],
+      "members": [
+        "杏屋",
+        "麦坊"
+      ]
+    },
+    {
+      "id": "X017",
+      "group": 8,
+      "domain": "烘焙试验",
+      "text": "上个月我去过哪些地点试烤，哪次原定试烤却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了麦坊试烤。",
+        "2月8日我约好去杏屋试烤，后来未成行。"
+      ],
+      "members": [
+        "麦坊"
+      ],
+      "miss": "杏屋"
+    },
+    {
+      "id": "X018",
+      "group": 8,
+      "domain": "烘焙试验",
+      "text": "今年我去过哪些地方试烤？整形改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了杏屋试烤。",
+        "整形改期了。"
+      ],
+      "members": [
+        "杏屋"
+      ],
+      "reschedule": "整形"
+    },
+    {
+      "id": "X019",
+      "group": 8,
+      "domain": "古籍修复",
+      "text": "我本月实际去过哪几个地方揭裱？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在松阁完成了揭裱。",
+        "我在槐斋完成了揭裱。",
+        "我在银坪完成了揭裱。"
+      ],
+      "members": [
+        "松阁",
+        "槐斋",
+        "银坪"
+      ]
+    },
+    {
+      "id": "X020",
+      "group": 8,
+      "domain": "古籍修复",
+      "text": "上个月我去过哪些地点补纸，哪次原定补纸却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了槐斋补纸。",
+        "2月8日我约好去松阁补纸，后来未成行。"
+      ],
+      "members": [
+        "槐斋"
+      ],
+      "miss": "松阁"
+    },
+    {
+      "id": "X021",
+      "group": 8,
+      "domain": "古籍修复",
+      "text": "今年我去过哪些地方补纸？揭裱改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了松阁补纸。",
+        "揭裱改期了。"
+      ],
+      "members": [
+        "松阁"
+      ],
+      "reschedule": "揭裱"
+    },
+    {
+      "id": "X022",
+      "group": 8,
+      "domain": "独立研究",
+      "text": "我本月实际去过哪几个地方编码？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在溪亭完成了编码。",
+        "我在藤楼完成了编码。",
+        "我在银坪完成了编码。",
+        "我在玉埠完成了编码。"
+      ],
+      "members": [
+        "溪亭",
+        "藤楼",
+        "银坪",
+        "玉埠"
+      ]
+    },
+    {
+      "id": "X023",
+      "group": 8,
+      "domain": "独立研究",
+      "text": "上个月我去过哪些地点访谈，哪次原定访谈却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了藤楼访谈。",
+        "2月8日我约好去溪亭访谈，后来未成行。"
+      ],
+      "members": [
+        "藤楼"
+      ],
+      "miss": "溪亭"
+    },
+    {
+      "id": "X024",
+      "group": 8,
+      "domain": "独立研究",
+      "text": "今年我去过哪些地方访谈？编码改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了溪亭访谈。",
+        "编码改期了。"
+      ],
+      "members": [
+        "溪亭"
+      ],
+      "reschedule": "编码"
+    },
+    {
+      "id": "X025",
+      "group": 8,
+      "domain": "陶艺工坊",
+      "text": "我本月实际去过哪几个地方上釉？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在瓷园完成了上釉。"
+      ],
+      "members": [
+        "瓷园"
+      ]
+    },
+    {
+      "id": "X026",
+      "group": 8,
+      "domain": "陶艺工坊",
+      "text": "上个月我去过哪些地点拉坯，哪次原定拉坯却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了石院拉坯。",
+        "2月8日我约好去瓷园拉坯，后来未成行。"
+      ],
+      "members": [
+        "石院"
+      ],
+      "miss": "瓷园"
+    },
+    {
+      "id": "X027",
+      "group": 8,
+      "domain": "陶艺工坊",
+      "text": "今年我去过哪些地方拉坯？上釉改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了瓷园拉坯。",
+        "上釉改期了。"
+      ],
+      "members": [
+        "瓷园"
+      ],
+      "reschedule": "上釉"
+    },
+    {
+      "id": "X028",
+      "group": 8,
+      "domain": "湿地调查",
+      "text": "我本月实际去过哪几个地方放样？",
+      "ops": [
+        "places"
+      ],
+      "scenario": "exact",
+      "lines": [
+        "我在芦湾完成了放样。",
+        "我在柳滩完成了放样。"
+      ],
+      "members": [
+        "芦湾",
+        "柳滩"
+      ]
+    },
+    {
+      "id": "X029",
+      "group": 8,
+      "domain": "湿地调查",
+      "text": "上个月我去过哪些地点采样，哪次原定采样却没去成？",
+      "ops": [
+        "places",
+        "missed"
+      ],
+      "scenario": "miss",
+      "lines": [
+        "2月7日我去了柳滩采样。",
+        "2月8日我约好去芦湾采样，后来未成行。"
+      ],
+      "members": [
+        "柳滩"
+      ],
+      "miss": "芦湾"
+    },
+    {
+      "id": "X030",
+      "group": 8,
+      "domain": "湿地调查",
+      "text": "今年我去过哪些地方采样？放样改期了吗？",
+      "ops": [
+        "places",
+        "status"
+      ],
+      "scenario": "reschedule",
+      "lines": [
+        "我去了芦湾采样。",
+        "放样改期了。"
+      ],
+      "members": [
+        "芦湾"
+      ],
+      "reschedule": "放样"
+    }
+  ]
+}

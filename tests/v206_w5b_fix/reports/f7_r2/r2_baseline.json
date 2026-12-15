@@ -1,0 +1,48 @@
+{
+  "r1": {
+    "boundary.json": "8497d96d70a722e79a9ffaac9cc50a55b768653a1e13dd1ed0b642280cdf34fb",
+    "cold.json": "300742439faaa682cdd9c364e110e96ca6e92098ec68a103fb73724a984ba7f7",
+    "dataset.json": "217cc3241118945954c538a62f7a6fb76448b29e03763404c310fdb6c99d8aa8",
+    "dev_test_f5_general_fixes.py.log": "6e93c9a5285777f6e01f5023d6d371d8067bfaf1bcd28f063354c77f3f0751e4",
+    "dev_test_f6_recall.py.log": "4bc27b5f665528e154a2f7bc5dfca2499c8987a4f4e6853a445b8b452772d273",
+    "dev_test_f7_exact_text.py.log": "0b4021d55aa216160aa19a0944db61288dcbdf6ab7d95521b48c4a90407b0c54",
+    "dev_test_f7_native_host.mjs.log": "f6882b5510cbf5a9b1877581acc1ecc148b7f46567319d9184a97719fd616495",
+    "dev_test_f7_native_recall.py.log": "a4faea9ecafab0f2fde3d91e54121651583d81371feeeff3fd9614ea1f2ba41e",
+    "dev_test_f7_startup_generation.mjs.log": "19022d8aef9bf088c2ed874eb4357b689f8df5de1c60bed2a43280e3a69d14f0",
+    "dev_test_f7_turn_sequence.py.log": "b2ba8174aecd292fc6908717448d9c1afcb532f44cd0fede4e422c820bfbb5bd",
+    "development.json": "fe3200f6d24c6792db5d615b54a4c60dbc8c9fddf64d6fafba6f5dc1274133fb",
+    "exact.log": "40c9f346c3e116613f2a6ff8ca9af1fcd4167f5e7a32b5cc486ec19264b4a8ef",
+    "f7_dataset_manifest.json": "6b82e1719b7ad71a42c7f72049a14b34d888cde3b6d3b4b68374dda66fe068e1",
+    "f7_native_cases.json": "c7e0b42ec2681d361f0364beb1bb35f3fa787b7ae4bda2135575c9f2085937fc",
+    "f7_summary.json": "f1453e42fad49a67738892327949b0f89902cc851181ad9ee65d52a9e0984d41",
+    "G1.log": "eef10a8cae5be7bf0e318d6053a0f9cbcc1bd7dfc64ffd6f93277756df60cabd",
+    "G2.log": "6ecf26438be46b35f2d4f5a811faa356b0f341a43a739a2ae7ebafa1d1f865f2",
+    "native_80.log": "4ecef8efbdd3e9ad98f3ad23912145be2b2b5d22c51982ed40b5ee0efdf0bd76",
+    "native_host.log": "d0be291e51b0ddba15991c4b21fa2b2407581bc4110997506e5086820f2bf46b",
+    "native_scores.json": "ba5f944dc18263cede10aab12b7b36221ed1cc4bda7b64871c94c85d12f8b4a8",
+    "opening.json": "d8b2dcc746460afae7bafd250bdd34d586a07f9624018b6abbc936a470772cfa"
+  },
+  "required": {
+    "dsh/src/host/plugin.ts": "84c7f8392f881d7984d2980a28ee4b04d5e36a6aa701901fbcbc9ac64dcc42ec",
+    "dsh/src/index.ts": "f8d51111adb2667642280c6e0e938c66d65bd907e00142ac7de1e5b96db5ea65",
+    "persona_memory/app/conversation.py": "5ac0a4c86f5cf8fae655d8ee9a83570e7a22eef8bf00643ee55c66e998b73eea",
+    "persona_memory/ledger/fusion.py": "fdd58cc161564180a77f74747ddcee2c38af2db4cf2971995c3d3be2adcba345",
+    "persona_memory/ledger/hybrid_recall.py": "72f8ab48c1112ee0723c718b560af8e1003f828f2cefafdc541bb306f965d2a0",
+    "persona_memory/ledger/inventory.py": "babc1a86fbcdf475c6e4db7644deed0e7243e7670e92347569ca600517a44317",
+    "persona_memory/ledger/inventory_identity.py": "872ac3a795ad975cfc3e3a777132e81919b45e27d26f6f24d77a2124a11fe988",
+    "persona_memory/ledger/recall_request.py": "c5fecb2656be4a562475d89448d41e5cd84ead16d10890db8531cf6e643fab0",
+    "persona_memory/store/api.py": "26efa73027005e49a546b08b5124eb4cd62398dd81b1cf6bed80e0adbfb2cccc"
+  },
+  "actual": {
+    "dsh/src/host/plugin.ts": "84c7f8392f881d7984d2980a28ee4b04d5e36a6aa701901fbcbc9ac64dcc42ec",
+    "dsh/src/index.ts": "f8d51111adb2667642280c6e0e938c66d65bd907e00142ac7de1e5b96db5ea65",
+    "persona_memory/app/conversation.py": "5ac0a4c86f5cf8fae655d8ee9a83570e7a22eef8bf00643ee55c66e998b73eea",
+    "persona_memory/ledger/fusion.py": "fdd58cc161564180a77f74747ddcee2c38af2db4cf2971995c3d3be2adcba345",
+    "persona_memory/ledger/hybrid_recall.py": "72f8ab48c1112ee0723c718b560af8e1003f828f2cefafdc541bb306f965d2a0",
+    "persona_memory/ledger/inventory.py": "babc1a86fbcdf475c6e4db7644deed0e7243e7670e92347569ca600517a44317",
+    "persona_memory/ledger/inventory_identity.py": "872ac3a795ad975cfc3e3a777132e81919b45e27d26f6f24d77a2124a11fe988",
+    "persona_memory/ledger/recall_request.py": "c5fecb2656be4a562475d789448d41e5cd84ead16d10890db8531cf6e643fab0",
+    "persona_memory/store/api.py": "26efa73027005e49a546b08b5124eb4cd62398dd81b1cf6bed80e0adbfb2cccc"
+  },
+  "relations": "245552d520a9c725128e8d1d5fa5871104ebd24b883c7549f1eebddbbb1e0436"
+}

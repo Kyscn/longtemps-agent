@@ -1,0 +1,7 @@
+{
+  "dsh/src/host/plugin.ts": "94d6f61515fa273286917b5c050fa4128f18a3a40d7e543f11cefa4f9f990e60",
+  "dsh/src/index.ts": "16587c8d9803af67dfb5b012bb6869df84e2dc584095e3029d6fb39997953f39",
+  "persona_memory/store/ledger_index.py": "2b9fdfbf92168ff949d233954b165fb2058a9a30d8f79f3e3800fff32a2ab75d",
+  "persona_memory/retrieval/local_embedding.py": "c045678e63367d92b0ecee4445483861663a725e82df95a85137305021ed3a41",
+  "persona_memory/ledger/index_pipeline.py": "8650d8dc6ccac4d8a7de59aee50ec1af98a440a006d4af70af389f5f62dc6b1b"
+}

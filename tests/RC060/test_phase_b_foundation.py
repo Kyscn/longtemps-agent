@@ -21,7 +21,7 @@ from persona_memory.workspaces import layout
 
 AT = "2026-12-04T10:30:00+08:00"
 SPOKEN = "2026-12-04T10:24:13.015+08:00"
-CTX = dict(role_id="r", user_id="u", session_id="chat", turn_id="first", origin="main", at=AT, instance_id="host")
+CTX = dict(role_id="r", user_id="u", session_id="chat", turn_id="first", origin="main", at=AT, instance_id="host",audience_context="private",local_judgment="ok")
 RAW = "原话保留两行。\n第二行有两个空格  和引号「在这里」。"
 
 
@@ -86,7 +86,7 @@ class FoundationTests(unittest.TestCase):
                 for _ in range(2):
                     with api.open_store(path) as store:
                         db=store._db
-                        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],11)
+                        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],13)
                         old = store.raw_event(CTX,"old")
                         self.assertEqual([old[k] for k in ("user_id","user_text","received_at","completed_at","delivery_status")],
                                          ["u","用户原话",SPOKEN,AT,"completed"])
@@ -117,7 +117,7 @@ class FoundationTests(unittest.TestCase):
             self.assertFalse(db.execute("SELECT 1 FROM sqlite_master WHERE name='memory_lineage'").fetchone())
             db.execute("UPDATE active_docs SET value='{}'")
         with api.open_store(self.path) as store:
-            self.assertEqual(store._db.execute("PRAGMA user_version").fetchone()[0],11)
+            self.assertEqual(store._db.execute("PRAGMA user_version").fetchone()[0],13)
 
     def test_crash_supersede_and_replay_through_rpc(self):
         env = dict(type="request",contract="1.0",request_id="crash",method="turn.prepare",context=CTX,
@@ -297,7 +297,7 @@ class FoundationTests(unittest.TestCase):
                 dest = self.root/f"target-{version}.sqlite3"
                 result = downgrade_database(self.path,dest,version)
                 self.assertEqual((result["source_version"],result["target_version"],result["integrity_check"],
-                                  result["foreign_key_check"],result["pending_events_exported"]),(11,version,"ok",[],1))
+                                  result["foreign_key_check"],result["pending_events_exported"]),(13,version,"ok",[],1))
                 pending, = result["pending_events"]
                 self.assertEqual((pending["event_ref"],pending["received_at"],pending["user_text"],pending["state"]),
                                  ("pending",SPOKEN,RAW,"superseded"))
@@ -314,7 +314,7 @@ class FoundationTests(unittest.TestCase):
                             self.assertFalse(copy.execute("SELECT 1 FROM sqlite_master WHERE name=?",(table,)).fetchone())
                         else:
                             self.assertEqual(copy.execute(f"SELECT * FROM {table} ORDER BY 1,2,3").fetchall(),rows)
-                self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],11)
+                self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],13)
                 self.assertEqual(store.raw_event(CTX,"pending")["user_text"],RAW)
                 before = hashlib.sha256(dest.read_bytes()).digest()
                 with self.assertRaises(FileExistsError):
@@ -325,7 +325,7 @@ class FoundationTests(unittest.TestCase):
                     downgrade_database(dest,invalid,version)
                 self.assertFalse(invalid.exists())
                 with api.open_store(dest) as reopened:
-                    self.assertEqual(reopened._db.execute("PRAGMA user_version").fetchone()[0],11)
+                    self.assertEqual(reopened._db.execute("PRAGMA user_version").fetchone()[0],13)
                     self.assertEqual(reopened._db.execute("SELECT count(*) FROM memory_lineage").fetchone()[0],2)
 
     def test_role_backup_and_fences_during_and_after_deletion(self):

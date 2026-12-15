@@ -17,7 +17,7 @@ from persona_memory.retrieval.local_embedding import DIM, MODEL, LocalEmbedding,
 
 ROOT = Path(__file__).resolve().parents[2]
 NOW = "2026-12-04T10:00:00+08:00"
-WORKER = dict(role_id="role-a",session_id="jobs",turn_id="jobs-1",origin="worker",at=NOW)
+WORKER = dict(role_id="role-a",session_id="jobs",turn_id="jobs-1",origin="worker",at=NOW,audience_context="private",local_judgment="ok")
 MAIN = {**WORKER,"session_id":"chat","origin":"main"}
 WORD = "蓝色文件夹"
 

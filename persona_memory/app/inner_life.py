@@ -370,8 +370,8 @@ def settle_async(s,c,p):
     for attempt in range(4):
         with s.store._transaction() as db:
             check_persisted_role(db,role)
-            turn=s.store._current(db,role,"turns",key) or {}
-            evidence=s.store._current(db,role,"evidence",ref) or {}
+            turn=s.store._visible_current(db,role,"turns",key) or {}
+            evidence=s.store._visible_current(db,role,"evidence",ref) or {}
             require(turn.get("completed") and turn.get("origin")=="main" and turn.get("user_id")==user and
                     turn.get("session_id")==c["session_id"] and turn.get("turn_id")==c["turn_id"] and
                     turn.get("completed_at")==p["completed_at"] and turn.get("affect_job_id")==p["job_id"] and
@@ -381,8 +381,8 @@ def settle_async(s,c,p):
             host=db.execute("SELECT 1 FROM host_events WHERE role=? AND user_id=? AND session=? AND turn_id=? "
                             "AND event_ref=? AND origin='main' AND delivery_status='completed'",(role,user,c["session_id"],c["turn_id"],ref)).fetchone()
             require(host,"用户回合尚未完成","denied")
-            mind=s.store._current(db,role,"subconscious","mood") or {}
-            profile=s.store._current(db,role,"profiles","current") or {}
+            mind=s.store._visible_current(db,role,"subconscious","mood") or {}
+            profile=s.store._visible_current(db,role,"profiles","current") or {}
             epoch=s.store._epoch(db,role)
         ctx={**c,"request_hash":digest([op,p["job_id"]]),**{k:turn[k] for k in ("project_id","project_name") if k in turn}}
         prior=s.store.rpc_receipt(ctx,op,ctx["request_hash"])

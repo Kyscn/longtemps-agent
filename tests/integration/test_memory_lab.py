@@ -11,7 +11,7 @@ class MemoryLabTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.svc=Service(":memory:",Path(tmp.name))
         self.addCleanup(self.svc.close)
-        self.ctx={"role_id":"role-a","session_id":"settings-panel","turn_id":"test","origin":"worker"}
+        self.ctx={"audience_context":"private","local_judgment":"ok","role_id":"role-a","session_id":"settings-panel","turn_id":"test","origin":"worker"}
 
     def call(self,p,**context):
         return self.svc.handle({"type":"request","contract":"1.0","request_id":"lab","method":"lab.preview",

@@ -78,6 +78,8 @@ function resultDeclaration(job:any) {
   const documents={document_request:{type:"object",properties:{action:{type:"string"},query:{type:"string"},
     path:{type:"string"},offset:{type:"integer"}},required:["action"]}};
   const extraction={proposals,observations,document_changes:records,
+    annotations:arrayOf(record({source_ref:stringField,quote:stringField,left_anchor:stringField,place:stringField,
+      action:stringField,object:stringField,scope:stringField,time_surface:stringField},["source_ref","quote"])),
     memory_lookup:{type:"object",properties:{query:{type:"string"}},required:["query"]}};
   const properties=job.purpose==="extract"?{...extraction,...documents}:
     job.purpose==="clarify"?{proposals:records,...documents}:
@@ -339,6 +341,7 @@ async function processJobs(client: any, c: any, sender: any, reason: string, pol
           ...(reason==="settings"?{profile_kind:"initial"}:{})});
         if(rescue && prepared?.state==="blocked")continue;
         job=prepared?.job;
+        if(prepared?.governance!==undefined)c.governance=prepared.governance;
       } catch(error) { throw stageFailure(stage+"：领取任务",error); }
       if (!job) break;
       if (job.purpose !== purpose || job.role_id !== c.role_id) throw stageFailure(stage,coded("INVALID_TASK"));
@@ -352,9 +355,12 @@ async function processJobs(client: any, c: any, sender: any, reason: string, pol
       let attempt = validationAttempts ? retryExtraction(view.job,job.retry_diagnostic) : view.job;
       for (let pass=0; pass<2; pass++) {
         let text, extractorModel: string | undefined;
-        const send=(request:any)=>{
+        const send=async(request:any)=>{
           extractorModel=undefined;
-          return sender(request,(id:string)=>{extractorModel=id;});
+          if(c.governance!==undefined)await client.call("permission.check",c,{});
+          const response=await sender(request,(id:string)=>{extractorModel=id;});
+          if(c.governance!==undefined)await client.call("permission.check",c,{});
+          return response;
         };
         try { text=await runWithDocuments(client,c,send,attempt,lookup); }
         catch(error:any) {

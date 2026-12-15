@@ -139,7 +139,7 @@ def backfill_user_records(service, ctx, *, legacy_public_refs=()):
     with store._transaction() as db:
         require(store._epoch(db, role) == snap["epoch"], "历史索引版本已变化", "conflict")
         hidden = store._hidden_targets(db, role, user)
-        for turn in store._records(db, role, "turns").values():
+        for turn in store._visible_records(db, role, "turns").values():
             if not eligible_turn(turn) or turn.get("user_id") != user:
                 continue
             ref = turn.get("user_event_ref")

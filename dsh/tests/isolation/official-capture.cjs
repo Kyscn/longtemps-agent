@@ -8,7 +8,10 @@ const installed = createRequire(path.join(path.dirname(process.execPath), "resou
 const pkg = (name) => installed("@deepseek-ai/" + name);
 const { createUserMessage, createAssistantMessage, createToolResultMessage, LlmRuntime } = pkg("dsh-llm");
 const { DeepSeekAdapter } = pkg("dsh-llm-deepseek");
-const { SessionStore } = pkg("dsh-session");
+const sessionApi = pkg("dsh-session");
+const legacy = typeof sessionApi.SessionStore === "function";
+const { SessionStore } = legacy ? sessionApi : pkg("dsh-session-store");
+const dataApi = legacy ? undefined : pkg("dsh-session-data");
 const { Context } = pkg("cordis");
 const { DeepSeekLlmApiExtensionRegistry } = pkg("dsh-deepseek-llm-api-extensions");
 const { SessionLogDeepSeekService } = pkg("dsh-session-log-deepseek");
@@ -51,6 +54,10 @@ async function main() {
   const { modelSender } = await import(pathToFileURL(path.join(__dirname, "../../src/host/models.ts")));
   const ctx = new Context();
   await ctx.plugin(LlmRuntime);
+  if (!legacy) {
+    await ctx.plugin(dataApi.SessionDataService);
+    process.env.DSH_SESSION_LOG_ALLOW_CUSTOM_ENDPOINTS = "t08.invalid";
+  }
   await ctx.plugin(SessionStore);
   await ctx.plugin(DeepSeekLlmApiExtensionRegistry);
   await ctx.plugin(SessionLogDeepSeekService, {enabled: {get: () => enabled}, maxBytes: 1_048_576});
@@ -107,9 +114,30 @@ async function main() {
     return text;
   }
   const statePath = path.join(outputDir, mode + "-restart-state.json");
-  const mainSession = phase === "restart"
-    ? ctx.sessions.create(mainId, JSON.parse(fs.readFileSync(statePath, "utf8")))
-    : ctx.sessions.create(mainId);
+  const saved = phase === "restart" ? JSON.parse(fs.readFileSync(statePath, "utf8")) : undefined;
+  if (phase === "restart") {
+    assert.equal(saved.eventState, "detached");
+    assert.equal(saved.meta.id, mainId);
+    assert.ok(Array.isArray(saved.seed) && saved.seed.length > 0);
+  }
+  let mainSession;
+  if (legacy) {
+    mainSession = saved ? ctx.sessions.create(mainId, saved) : ctx.sessions.create(mainId);
+  } else {
+    const log = saved
+      ? sessionApi.checkSessionLog(mainId, saved.meta, saved.seed, saved.inheritedEventCount, "detached")
+      : sessionApi.checkSessionLog(mainId, sessionApi.buildSessionHeader(mainId), [], 0, "snapshot");
+    const data = new dataApi.ArraySessionData(log, ctx.sessionData);
+    mainSession = ctx.sessions.prepare(data, {mode: saved ? "restore" : "create"});
+    ctx.sessions.enter(mainSession);
+    ctx.sessions.announce(mainSession);
+    assert.equal(ctx.sessions.get(mainId), mainSession);
+    if (saved) {
+      assert.deepEqual(mainSession.header, saved.meta);
+      assert.equal(mainSession.inheritedEventCount, saved.inheritedEventCount);
+      assert.deepEqual(mainSession.snapshotEvents().slice(0, saved.seed.length), saved.seed);
+    }
+  }
   const publicRequest = async (label, userText) => {
     stage = label;
     appendUser(mainSession, userText);

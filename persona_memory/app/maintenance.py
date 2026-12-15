@@ -83,8 +83,9 @@ def _capacity(s,c,p,snap):
     old_pressure = snap["batches"].get("capacity",{})
     # Capacity is per role. Foreground snapshots intentionally omit other users' attachments.
     rows = list(s.store.records(c,"memories",curated=True).values()) if c.get("origin")=="worker" else list(snap["memories"].values())
-    in_use = {item["memory_id"] for (role,_,_),state in s.events.items()
-              if role==c["role_id"] and not state.get("finished") for item in state["seen"]}
+    with s.lock:
+        in_use = {item["memory_id"] for (role,_,_),state in s.events.items()
+                  if role==c["role_id"] and not state.get("finished") for item in state["seen"]}
     correcting = {key for q in snap["clarifications"].values() if q.get("requested_action")=="correct"
                   and q.get("status") in ("pending","asked") and instant(q["expires_at"])>instant(c["at"])
                   for key in q.get("candidate_revisions",{})}

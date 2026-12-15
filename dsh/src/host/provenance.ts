@@ -1,9 +1,11 @@
+import { permitted,resolveTrustedPermissions } from "./permissions.ts";
 import { isAbsolute, win32 } from "node:path";
 
 /** Resolve legacy session IDs against the host's immutable headers without loading transcripts. */
 export async function backfillProjects(ctx: any, client: any, workerContext: any): Promise<number> {
   try {
-    const worker = {...workerContext,origin:"worker"};
+    const worker = {...workerContext,...resolveTrustedPermissions(workerContext),origin:"worker"};
+    if(!permitted(worker))return 0;
     const {missing_sessions} = await client.call("project.backfill",worker,{sessions:[]});
     if (!missing_sessions?.length) return 0;
     const wanted = new Set<string>(missing_sessions);

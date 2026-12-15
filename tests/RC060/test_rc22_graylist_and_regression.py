@@ -351,11 +351,11 @@ class C2Tests(unittest.TestCase):
         for _ in range(2):
             with open_store(path) as migrated:
                 db = migrated._db
-                self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],11)
+                self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0],13)
                 with self.assertRaisesRegex(sqlite3.IntegrityError,"role retired"):
                     db.execute("INSERT INTO private_regression_cases VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                                ("role-a","z","u","s","t","m","active","unknown","x","x","{}"))
-        REPORT["R-2 migration"] = dict(source_version=10,target_version=11,reopen_count=2,fence=True)
+        REPORT["R-2 migration"] = dict(source_version=10,target_version=13,reopen_count=2,fence=True)
 
     def test_t1_general_tag_retrieves_specific_card(self):
         words = "我平时喜欢用陶埙"

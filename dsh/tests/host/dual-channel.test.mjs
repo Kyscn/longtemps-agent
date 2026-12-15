@@ -24,7 +24,7 @@ async function until(predicate,timeout=6000) {
     await delay(10);
   }
 }
-const worker={role_id:"role-a",user_id:"local-user",session_id:"jobs",turn_id:"w",origin:"worker"};
+const worker={audience_context:"private",local_judgment:"ok",role_id:"role-a",user_id:"local-user",session_id:"jobs",turn_id:"w",origin:"worker"};
 const control={...worker,session_id:"chat",turn_id:"turn",origin:"main"};
 const prepare={user_event_ref:"ref",user_text:"以前的文件夹放在哪里",recent_public:[]};
 const query={user_event_ref:"ref",query:{intent:"open",entities:["文件夹"]}};
@@ -61,7 +61,7 @@ LocalEmbedding.request=request
   let disposed=false;
   try {
     let ready=false;
-    const applying=apply(ctx,{projectRoot,dataDir:data,recoveryDelayMs:60_000,
+    const applying=apply(ctx,{startupPermissions:{audience_context:"private",local_judgment:"ok"},projectRoot,dataDir:data,recoveryDelayMs:60_000,
       pythonEnv:{PYTHONPATH:shim,PM_TEST_ROOT:projectRoot,PM_TEST_DATA:data,DSH_HOME:join(data,"isolated-home")}}).then(()=>{ready=true;});
     await until(()=>existsSync(entered));
     assert.ok(ready,"apply still waits for the model");
@@ -71,7 +71,7 @@ LocalEmbedding.request=request
     assert.deepEqual(fg.options.args,bg.options.args);
     assert.deepEqual([fg.options.timeoutMs,bg.options.timeoutMs],[30000,90000]);
     const first={fg:fg.child.pid,bg:bg.child.pid};
-    const agent={session:{id:"ordinary",header:{}},model:{current:()=>undefined}};
+    const agent={session:{id:"ordinary",header:{audience_context:"private",local_judgment:"ok",}},model:{current:()=>undefined}};
     const message={role:"user",id:"m",source:{kind:"user"},content:[{type:"text",text:"以前的文件夹放在哪里"}]};
     ctx.hooks.get("agent/inbox/claimed")({agent,message,turn:1});
     const start=performance.now();
@@ -81,17 +81,25 @@ LocalEmbedding.request=request
     const finish=performance.now();
     assert.ok(finish-start<1500,"foreground queued behind prewarm");
     assert.ok(existsSync(hold) && !routes.some(x=>x.method==="embedding.backfill"));
-    for (const method of ["role.manage","turn.prepare","memory.query"])
+    for (const method of ["role.manage","ledger.privacy","turn.prepare","ledger.prepare_cue"])
       assert.ok(routes.some(r=>r.method===method && r.channel==="fg"),method);
+    assert.ok(!routes.some(r=>r.method==="memory.query"));
     for (const method of ["emotion.refresh","embedding.prewarm"])
       assert.ok(routes.some(r=>r.method===method && r.channel==="bg"),method);
     assert.ok(!routes.some(r=>r.channel==="fg" && r.method==="embedding.sync"));
     rmSync(hold);
     await until(()=>routes.some(r=>r.method==="embedding.backfill" && r.channel==="bg"));
     await until(()=>routes.some(r=>r.method==="embedding.sync" && r.channel==="fg"));
+    await until(()=>routes.some(r=>r.method==="ledger.sync_index" && r.channel==="bg"));
     const warm=await fg.call("job.status",worker,{});
     assert.equal(warm.embedding.prewarmed,true);
     await bg.call("job.status",worker,{});
+
+    const emit=event=>ctx.hooks.get("session/event")(agent.session,event);
+    emit({type:"assistant/message",seq:1,data:{message:{role:"assistant",id:"a",content:[{type:"text",text:"收到。"}]}}});
+    emit({type:"turn/end",time:Date.now(),data:{reason:{kind:"completed"}}});
+    await until(()=>routes.some(r=>r.method==="ledger.ingest_turn" && r.channel==="fg"));
+    await until(()=>routes.filter(r=>r.method==="ledger.sync_index" && r.channel==="bg").length>=2);
 
     const oldBg=bg.child, stoppedBg=once(oldBg,"close");
     const pendingFg=fg.call("turn.prepare",control,prepare);

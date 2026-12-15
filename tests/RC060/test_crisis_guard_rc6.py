@@ -23,7 +23,7 @@ class CareGuardTests(unittest.TestCase):
         self.reader = Service(root/"memory.db", root/"roles", clock=lambda: self.now)
         for service in (self.service, self.reader):
             self.addCleanup(service.close)
-        self.owner = dict(role_id="role-a", user_id="user-a", session_id="chat", origin="main")
+        self.owner = dict(role_id="role-a", user_id="user-a", session_id="chat", origin="main",audience_context="private",local_judgment="ok")
 
     def rpc(self, method, context, fields, service=None):
         result = (service or self.service).handle(dict(type="request", contract="1.0", request_id="rc6",

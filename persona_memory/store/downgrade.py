@@ -1,4 +1,4 @@
-"""Create an independently usable v7 or v6 database from a consistent v8–v11 snapshot."""
+"""Create an independently usable v7 or v6 database from a consistent v8–v13 snapshot."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ import tempfile
 from contextlib import closing
 from pathlib import Path
 
-from persona_memory.app.role_catalog import FOUNDATION_TABLES, _fence_role_inserts, _fence_network_links
+from persona_memory.app.role_catalog import FOUNDATION_TABLES, LEDGER_TABLES, _fence_role_inserts, _fence_network_links
 
 
 HOST_COLUMNS = ("sequence", "role", "session", "origin", "turn_id", "event_ref", "text_hash",
@@ -62,13 +62,14 @@ def _restore_v7_links(db, has_catalog):
 
 def _convert(db, target):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    if version not in (8, 9, 10, 11):
-        raise ValueError(f"降级需要 v8 至 v11 源库，当前版本为 v{version}")
+    if version not in (8, 9, 10, 11, 12, 13):
+        raise ValueError(f"降级需要 v8 至 v13 源库，当前版本为 v{version}")
     before = _counts(db)
     pending = [dict(row) for row in db.execute("""SELECT sequence,role,user_id,session AS session_id,
                origin,turn_id,event_ref,state,delivery_status,received_at,user_text,text_hash
                FROM host_events WHERE delivery_status='pending' ORDER BY sequence""")]
     removed = [t for t in FOUNDATION_TABLES if t in before]
+    removed.extend(t for t in reversed(LEDGER_TABLES) if t in before)
     if target == 6:
         removed.extend(("memory_links", "memory_nodes"))
     with db:

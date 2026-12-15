@@ -43,7 +43,7 @@ class RoleManagement(unittest.TestCase):
         self.addCleanup(self.s.close)
 
     def rpc(self,method,p,role="role-a",sid="settings-panel",origin="worker",error=None):
-        ctx={"role_id":role,"session_id":sid,"turn_id":sid+"/turn","origin":origin}
+        ctx={"audience_context":"private","local_judgment":"ok","role_id":role,"session_id":sid,"turn_id":sid+"/turn","origin":origin}
         r=self.s.handle({"type":"request","contract":"1.0","request_id":"probe","method":method,"context":ctx,"payload":p})
         if error:
             self.assertEqual(r["error"]["code"],error);return

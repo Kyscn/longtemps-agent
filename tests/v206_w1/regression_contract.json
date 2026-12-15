@@ -1,0 +1,57 @@
+{
+  "suites": {
+    "DSH": 222,
+    "RC044": 22,
+    "RC050": 35,
+    "RC060": 248,
+    "T01": 19,
+    "T02": 14,
+    "T03": 55,
+    "T04": 71,
+    "T05": 49,
+    "T06": 27,
+    "T08": 29,
+    "T09": 24,
+    "V20": 198,
+    "benchmarks": 13,
+    "evaluation/formal_retrieval_v2": 9,
+    "integration": 197,
+    "v205_bench": 8,
+    "v205_w1": 19,
+    "v205_w2": 45,
+    "v205_w3": 37,
+    "v205_w4": 44
+  },
+  "known": {
+    "RC060": [
+      "test_preferences",
+      "test_preferences_before_refinement",
+      "test_prefetch"
+    ]
+  },
+  "skips": {
+    "V20": [
+      "test_rpc_installed_loopback_embedding"
+    ],
+    "T06": [
+      "test_linked_path_cannot_address_external_file"
+    ]
+  },
+  "replaced": {
+    "v205_w1/test_w1_boundary_and_unseal.test_targeted_local_only": "test_replacements.Replacement.test_targeted_local_only",
+    "v205_w1/test_w1_derived_index.test_preserve_public_vector_without_encoding": "test_replacements.Replacement.test_preserve_public_vector_without_encoding",
+    "v205_w1/test_w1_extraction_boundary.test_no_capture_no_history_leak": "test_replacements.Replacement.test_no_capture_no_history_leak",
+    "v205_w1/test_w1_permission_inputs.test_context_is_required": "test_replacements.Replacement.test_context_is_required",
+    "v205_w1/test_w1_persistent_privacy.test_atomic_metadata": "test_replacements.Replacement.test_atomic_metadata",
+    "v205_w1/test_w1_sticky_session.test_return_to_previous_session": "test_replacements.Replacement.test_return_to_previous_session",
+    "V20/test_v204_w1_privacy_continuation.test_interjection_continuations_all_exits_and_restart": "test_replacements.Replacement.test_interjection_continuations_all_exits_and_restart",
+    "V20/test_v204_w1_privacy_continuation.test_pivot_back_reference_and_session_reset": "test_replacements.Replacement.test_pivot_back_reference_and_session_reset",
+    "V20/test_v204_w1_privacy_continuation.test_tombstone_and_disable_opening": "test_replacements.Replacement.test_tombstone_and_disable_opening",
+    "V20/test_v204_w1_privacy_continuation.test_legacy_source_and_external_reference": "test_replacements.Replacement.test_legacy_source_and_external_reference",
+    "V20/test_v204_w1_privacy_continuation.test_targeted_grant_and_revocation": "test_replacements.Replacement.test_targeted_grant_and_revocation",
+    "V20/test_v204_w1_privacy_continuation.test_self_contained_question_reads_open_memory_without_leaking_private_segment": "test_replacements.Replacement.test_self_contained_question_reads_open_memory_without_leaking_private_segment",
+    "V20/test_v204_w1_privacy_continuation.test_generic_scaffolding_does_not_cross_session_block": "test_replacements.Replacement.test_generic_scaffolding_does_not_cross_session_block",
+    "V20/test_v204_w2_index_recall_pack.test_persistent_index_and_dual_audience": "test_replacements.Replacement.test_persistent_index_and_dual_audience",
+    "V20/test_w1_audience_privacy.test_restriction_does_not_inherit_into_unrelated_or_other_role_turns": "test_replacements.Replacement.test_restriction_does_not_inherit_into_unrelated_or_other_role_turns"
+  }
+}

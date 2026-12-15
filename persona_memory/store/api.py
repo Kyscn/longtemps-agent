@@ -39,10 +39,16 @@ class Store:
         self._db = sqlite3.connect(path, isolation_level=None, check_same_thread=False, timeout=15)
         self._db.row_factory = sqlite3.Row
         self._lock = threading.RLock()
+        from .ledger_index import LedgerIndex
+        self.ledger_index = LedgerIndex(path)
         self._visibility_cache = {}
+        self._governed = {}
         self._writing = False
         self._owner = f"{os.getpid()}:{uuid.uuid4().hex}"
         try:
+            # Set this on every writer before the first UPSERT. Enabling it only
+            # during erasure cannot scrub free space left by earlier revisions.
+            self._db.execute("PRAGMA secure_delete=ON")
             self._db.execute("PRAGMA foreign_keys=ON")
             self._db.execute("PRAGMA busy_timeout=15000")
             if str(path) != ":memory:":
@@ -75,6 +81,10 @@ class Store:
                         words = statement.split()
                         # SQLite has no ADD COLUMN IF NOT EXISTS. A restored version marker
                         # may precede columns already present on the host receipt table.
+                        if (file.name == "013_v2_multidim_schema.sql" and words[:2] == ["ALTER","TABLE"]
+                                and words[5] in {c["name"] for c in db.execute(f"PRAGMA table_info({words[2]})")}):
+                            statement = ""
+                            continue
                         if not (foundation and words[:5] == ["ALTER", "TABLE", "host_events", "ADD", "COLUMN"]
                                 and words[5] in host_columns):
                             db.execute(statement)
@@ -103,6 +113,10 @@ class Store:
                     from persona_memory.app.role_catalog import _fence_role_inserts, _has_table
                     if _has_table(db, "pm_characters"):
                         _fence_role_inserts(db, "private_regression_cases")
+                if file.name in ("012_v2_immutable_ledger.sql", "013_v2_multidim_schema.sql"):
+                    from persona_memory.app.role_catalog import _fence_ledger, _has_table
+                    if _has_table(db, "pm_characters"):
+                        _fence_ledger(db)
                 db.execute(f"PRAGMA user_version={number}")
 
     @staticmethod
@@ -173,18 +187,37 @@ class Store:
                    (role, key, *values.values()))
 
     @contextmanager
-    def _transaction(self, write=False):
+    def _transaction(self, write=False, *, reserve=False, short=False):
         with self._lock:
-            self._db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+            if self._db is None:
+                raise RuntimeError("store is closed")
+            if short or reserve:
+                previous=self._db.execute("PRAGMA busy_timeout").fetchone()[0]
+                self._db.execute("PRAGMA busy_timeout=50")
+                try:
+                    self._db.execute("BEGIN IMMEDIATE" if write or reserve else "BEGIN")
+                finally:
+                    self._db.execute(f"PRAGMA busy_timeout={previous}")
+            else:
+                self._db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             self._writing = write
             try:
                 yield self._db
+                if write:
+                    from ..app.runtime_authority import protect_write
+                    protect_write(self._db)
                 self._db.commit()
             except BaseException:
                 self._db.rollback()
                 raise
             finally:
                 self._writing = False
+
+    def checkpoint_truncate(self):
+        from .index_coordination import checkpoint_until_clean
+        from time import monotonic
+        with self._lock:
+            checkpoint_until_clean(self._db,monotonic()+.65)
 
     def close(self):
         with self._lock:
@@ -193,6 +226,7 @@ class Store:
             self._db.execute("UPDATE exports SET state='pending',lease_until=0,lease_token=NULL,"
                              "lease_owner=NULL WHERE state='leased' AND lease_owner=?", (self._owner,))
             self._db.close()
+            self.ledger_index.close()
             self._db = None
 
     def __enter__(self):
@@ -221,24 +255,51 @@ class Store:
                           (role, collection))
         return {key: json.loads(value) for key, value in rows}
 
+    def _restricted(self, db, role):
+        from .source_governance import version, restrictions
+        from ..app.runtime_authority import generation
+        stamp = (version(db, role), generation(), self._epoch(db,role))
+        previous = self._governed.get(role)
+        if not self._writing and previous and previous[0]==stamp:
+            return previous[1]
+        result = restrictions(db,role) if stamp[0] else (frozenset(),frozenset())
+        if not self._writing:
+            self._governed[role]=(stamp,result)
+        return result
+
+    def _visible_current(self,db,role,collection,key,*,live_only=False):
+        hidden,objects=self._restricted(db,role)
+        if key in hidden or (collection,key) in objects:
+            return None
+        return self._current(db,role,collection,key,live_only=live_only)
+
+    def _visible_records(self,db,role,collection):
+        refs, objects = self._restricted(db,role)
+        rows = self._records(db,role,collection)
+        if not refs: return rows
+        return {k:v for k,v in rows.items() if k not in refs and (collection,k) not in objects}
+
     def records(self, ctx, collection, *, curated=False):
         """Internal controller API. Generic memory enumeration is restricted to active documents."""
         role = _role(ctx)
         _collection(collection)
         with self._transaction() as db:
             if collection == "memories":
+                refs,_ = self._restricted(db,role)
                 rows = db.execute("SELECT key,value FROM active_docs WHERE role=?", (role,))
                 result = {}
                 for key, value in rows:
                     row = json.loads(value)
+                    if key in refs: continue
                     if curated and (row.get("user_record") or row.get("assistant_record")):
                         continue
                     if row.get("assistant_record") or self._enumerable(db, ctx, row):
                         result[key] = row
                 return result
-            return self._records(db, role, collection)
+            return self._visible_records(db, role, collection)
 
     def _enumerable(self, db, ctx, row):
+        if row.get("memory_id") in self._restricted(db,_role(ctx))[0]: return False
         if ctx.get("origin") == "worker" and row.get("assistant_record"):
             return False
         if not row.get("user_record"):
@@ -284,6 +345,7 @@ class Store:
         from persona_memory.app.common import stable_id
         role, user = _role(ctx), ctx["user_id"]
         blocked = set((self._current(db, role, "profiles", "current") or {}).get("revoked_refs", ()))
+        blocked.update(self._restricted(db,role)[0])
         def public_source(key):
             ev = self._current(db, role, "evidence", key) or {}
             return ev if (key not in blocked and ev.get("role_id") == role and ev.get("user_id") == user
@@ -393,7 +455,9 @@ class Store:
                 sql = """SELECT a.key,a.value FROM archive_docs a WHERE a.role=?
                     AND (? IS NULL OR a.key=?) AND instr(lower(a.value),lower(?))>0 ORDER BY a.key"""
                 args = [role,key,key,query]
-            return [(k,json.loads(raw)) for k,raw in db.execute(sql+" LIMIT ? OFFSET ?",(*args,limit,offset))]
+            hidden=self._restricted(db,role)[0]
+            return [(k,json.loads(raw)) for k,raw in db.execute(sql+" LIMIT ? OFFSET ?",(*args,limit,offset))
+                    if k not in hidden]
 
     def active_attachments(self, ctx):
         with self._transaction() as db:
@@ -456,6 +520,9 @@ class Store:
         user = ctx.get("user_id") or "local-user"
         received_at = received_at or ctx.get("at")
         fingerprint = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        # A managed host can revoke during streaming. Until append, the live
+        # event cache owns the text and SQLite only binds its digest.
+        content = None if getattr(self,"managed",False) and not completing else text
         with self._transaction(True) as db:
             row = db.execute("SELECT * FROM host_events WHERE role=? AND session=? AND origin=? "
                              "AND (turn_id=? OR event_ref=?)",(*identity,ctx["turn_id"],ref)).fetchone()
@@ -470,7 +537,7 @@ class Store:
                 if any(row[k] is None for k in ("user_id", "user_text", "received_at")):
                     db.execute("""UPDATE host_events SET user_id=coalesce(user_id,?),user_text=coalesce(user_text,?),
                                   received_at=coalesce(received_at,?) WHERE sequence=?""",
-                               (user, text, received_at, row["sequence"]))
+                               (user, content, received_at, row["sequence"]))
                 return {k:row[k] for k in ("project_id","project_name") if row[k]}
             db.execute("UPDATE host_events SET state='superseded' WHERE role=? AND session=? AND origin=? "
                        "AND state='current'",identity)
@@ -478,7 +545,7 @@ class Store:
                           project_id,project_name,user_id,user_text,received_at,delivery_status,completed_at)
                           VALUES(?,?,?,?,?,?,?,'current',?,?,?,?,?,'pending',NULL)""",
                        (*identity, ctx["turn_id"], ref, fingerprint, ctx["instance_id"], ctx.get("project_id"),
-                        ctx.get("project_name"), user, text, received_at))
+                        ctx.get("project_name"), user, content, received_at))
             return {k:ctx[k] for k in ("project_id","project_name") if ctx.get(k)}
 
     _event_fields = ("sequence,event_ref,turn_id,session AS session_id,origin,user_id,user_text,"
@@ -497,7 +564,9 @@ class Store:
             sql += " AND session=?"
             args.append(session_id)
         with self._transaction() as db:
-            return [dict(row) for row in db.execute(sql + " ORDER BY sequence DESC LIMIT ?", (*args, limit))]
+            hidden=self._restricted(db,role)[0]
+            return [dict(row) for row in db.execute(sql + " ORDER BY sequence DESC LIMIT ?", (*args, limit))
+                    if row["user_text"] is not None and row["event_ref"] not in hidden]
 
     def raw_event(self, ctx, ref):
         with self._transaction() as db:
@@ -506,7 +575,7 @@ class Store:
                                  ORDER BY (session=?) DESC,sequence DESC LIMIT 1""",
                              (_role(ctx), ctx.get("user_id") or "local-user", ctx.get("origin", "main"),
                               ref, ctx.get("session_id"))).fetchone()
-            return dict(row) if row else None
+            return dict(row) if row and ref not in self._restricted(db,_role(ctx))[0] else None
 
     def turn_by_assistant_message(self, ctx, session_id, assistant_message_id):
         role, user = _role(ctx), ctx.get("user_id") or "local-user"
@@ -516,7 +585,7 @@ class Store:
             row = db.execute("""SELECT turn_key FROM reply_basis_index WHERE role=? AND user_id=?
                                 AND session_id=? AND assistant_message_id=?""",
                              (role, user, session_id, assistant_message_id)).fetchone()
-            if row:
+            if row and row["turn_key"] not in self._restricted(db,role)[0]:
                 turn = self._current(db, role, "turns", row["turn_key"], live_only=True)
                 if (turn and turn.get("completed") == 1 and turn.get("origin") == "main"
                         and turn.get("status") != "revoked" and turn.get("user_id") == user
@@ -564,7 +633,7 @@ class Store:
             result = {"role_id": role, "epoch": self._epoch(db, role)}
             for collection in ("profiles", "policies", "bindings", "grants", "batches", "clarifications",
                                "subconscious"):
-                result[collection] = self._records(db, role, collection)
+                result[collection] = self._visible_records(db, role, collection)
             return result
 
     def rpc_receipt(self, ctx, op_id, request_hash):
@@ -631,6 +700,50 @@ class Store:
             db.execute("UPDATE hot_memory_snapshots SET source_epoch=-1,top_memories_json='[]' "
                        "WHERE role=? AND user_id=? AND snapshot_version>0", (role, user))
 
+    @staticmethod
+    def _sequence_key(role, collection, session):
+        return hashlib.sha256(dump([role, collection, session]).encode()).hexdigest()
+
+    def _next_turn_number(self, db, role, collection, session_id):
+        key = self._sequence_key(role, collection, session_id)
+        stored = self._current(db, role, "_turn_sequence", key)
+        high = stored if type(stored) is int and stored > 0 else 0
+        if not high and db.execute(
+                "SELECT 1 FROM operations WHERE role=? AND json_extract(receipt,'$.erased')=1 LIMIT 1",
+                (role,)).fetchone():
+            # Legacy erasure can destroy even the session identity. Reserve a
+            # conservative gap once. The erased maximum is unknowable.
+            high = self._epoch(db, role)
+        for raw, in db.execute("SELECT value FROM versions WHERE role=? AND collection=? "
+                               "AND json_extract(value,'$.session_id')=?", (role, collection, session_id)):
+            row = json.loads(raw)
+            for name in ("turn", "turn_seq"):
+                n = row.get(name)
+                if type(n) is int and n > high:
+                    high = n
+        return high + 1
+
+    def next_turn_number(self, ctx, collection):
+        require(collection in ("turns", "egg_turns"), "invalid turn collection")
+        with self._transaction() as db:
+            return self._next_turn_number(db, _role(ctx), collection, string(ctx.get("session_id"), "session_id"))
+
+    def _reserve_turn(self, db, role, collection, key, item, epoch):
+        value = item["value"]
+        session = string(value.get("session_id"), "session_id")
+        n = self._next_turn_number(db, role, collection, session)
+        require(all(type(value.get(k)) is int and value[k] == n for k in ("turn", "turn_seq")),
+                "turn sequence changed", "conflict")
+        require(not db.execute("SELECT 1 FROM heads WHERE role=? AND collection=? AND key=?",
+                               (role, collection, key)).fetchone() and not db.execute(
+                "SELECT 1 FROM versions WHERE role=? AND collection=? AND key=? LIMIT 1",
+                (role, collection, key)).fetchone(), "turn already exists", "conflict")
+        scope = self._sequence_key(role, collection, session)
+        db.execute("INSERT INTO heads VALUES (?, '_turn_sequence', ?, 1, 0) "
+                   "ON CONFLICT(role,collection,key) DO UPDATE SET revision=revision+1", (role, scope))
+        db.execute("INSERT INTO versions SELECT role,collection,key,revision,?,? FROM heads "
+                   "WHERE role=? AND collection='_turn_sequence' AND key=?", (epoch, dump(n), role, scope))
+
     def commit(self, ctx, changeset):
         role = _role(ctx)
         require(isinstance(changeset, dict), "无效事务")
@@ -659,6 +772,10 @@ class Store:
             require(isinstance(changes, list), "changes 须为数组")
             from .media_family import expand
             exports = list(changeset.get("export_keys", []))
+            if request := changeset.get("annotation_request"):
+                require(self.ledger_index.send_gate.owner==threading.get_ident(),"缺少写入授权","denied")
+                from ..ledger.annotations import append_annotations_tx
+                changes = [*changes,*append_annotations_tx(db,self,ctx,request)]
             changes = expand(self,db,ctx,changes,exports)
             from .utterance_privacy import cascade
             changes = cascade(self, db, role, changes, exports)
@@ -667,6 +784,29 @@ class Store:
                 collection, key = _collection(item.get("collection")), string(item.get("key"), "key")
                 require((collection, key) not in updated, "事务中存在重复写键")
                 previous = self._current(db, role, collection, key)
+                if collection in ("turns", "egg_turns") and item.get("operation") == "upsert":
+                    incoming = item.get("value") or {}
+                    if item.get("create_turn") or (
+                        previous is None and incoming.get("turn_ref") == key
+                        and incoming.get("completed") is True and "turn_seq" in incoming
+                    ):
+                        self._reserve_turn(db, role, collection, key, item, epoch + 1)
+                    elif (previous is not None and previous.get("completed") is True
+                          and previous.get("turn_ref") == key and "turn_seq" in previous):
+                        hidden, objects = self._restricted(db, role)
+                        require(key not in hidden and (collection, key) not in objects,
+                                "turn restricted by governance", "conflict")
+                        require(
+                            all(
+                                k in incoming
+                                and type(incoming[k]) is type(previous[k])
+                                and incoming[k] == previous[k]
+                                for k in ("turn", "turn_seq", "session_id")
+                                if k in previous
+                            )
+                            and incoming.get("turn_ref") == key,
+                            "turn identity changed", "conflict",
+                        )
                 value = self._write(db, ctx, collection, key, item, previous, epoch + 1, changeset)
                 updated[collection, key] = (previous, value)
                 if collection == "memories" and ("graylist" in value or previous and "graylist" in previous):
@@ -749,8 +889,10 @@ class Store:
 
     def _check_evidence(self, db, role, refs):
         require(isinstance(refs, list), "evidence_refs 须为数组")
+        hidden=self._restricted(db,role)[0] if refs else ()
         for ref in refs:
             string(ref, "evidence_ref")
+            require(ref not in hidden, "证据授权已失效", "denied")
             row = db.execute("SELECT 1 FROM heads WHERE role=? AND collection IN ('turns','evidence') "
                              "AND key=? AND retired=0 LIMIT 1", (role, ref)).fetchone()
             require(row, "事务证据尚未登记", "conflict")
@@ -964,6 +1106,11 @@ class Store:
                                "ORDER BY revision DESC LIMIT 1", (role,collection,object_id)).fetchone()
             old_path = prior[0] if prior else None
             new_path = relative_path(kind, object_id, value)
+            if new_path:
+                owner = db.execute("SELECT 1 FROM exports WHERE role=? AND new_path=? COLLATE NOCASE "
+                                   "AND (collection<>? OR object_id<>?) LIMIT 1",
+                                   (role, new_path, collection, object_id)).fetchone()
+                require(not owner, "export path already owned", "conflict")
             job_id = "x-" + uuid.uuid4().hex
             db.execute("INSERT INTO exports(job_id,role,kind,object_id,collection,revision,old_path,new_path)"
                        " VALUES (?,?,?,?,?,?,?,?)",
@@ -1188,14 +1335,16 @@ class Store:
         return project
 
     def _hidden_targets(self, db, role, user):
-        epoch = self._epoch(db, role)
+        from ..app.runtime_authority import generation
+        from .source_governance import version
+        epoch = self._epoch(db, role), version(db,role), generation()
         cached = self._visibility_cache.get((role, user))
         if not self._writing and cached is not None and cached[0] == epoch:
             return cached[1]
         targets = {r["target"] for r in self._records(db, role, "feedback").values()
                    if r.get("user_id", "local-user") == user and (r.get("mute") or r.get("wrong"))}
         targets.update((self._current(db, role, "profiles", "current") or {}).get("revoked_refs", ()))
-        hidden = frozenset(network.affected_ids(db, role, targets))
+        hidden = frozenset(network.affected_ids(db, role, targets)) | self._restricted(db,role)[0]
         # Never publish uncommitted data under the preceding epoch.
         if not self._writing:
             self._visibility_cache[role, user] = (epoch, hidden)
@@ -1622,6 +1771,8 @@ class Store:
                     and row["kind"] == job.get("object_kind") and row["object_id"] == job.get("object_id"),
                     "任务与登记版本不一致", "conflict")
             identity = (row["role"], row["collection"], row["object_id"])
+            if identity[1:] in self._restricted(db,identity[0])[1]:
+                return {"value":None,"revision":row["revision"],"current_revision":None,"obsolete":True}
             version = db.execute("SELECT value FROM versions WHERE role=? AND collection=? AND key=? "
                                  "AND revision=?", (*identity, row["revision"])).fetchone()
             current = db.execute("SELECT revision FROM heads WHERE role=? AND collection=? AND key=?",

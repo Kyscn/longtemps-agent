@@ -71,6 +71,7 @@ export function extractionView(job: any) {
   const messages = job.messages.map((m: any, i: number) => {
     if (i === 1) return {...m, content:JSON.stringify(modelInput)};
     if (i !== 0) return m;
+    m={...m,content:m.content+"\n可选 annotations 数组仅记录本人已完成的活动。source_ref 限本批 W 编号，quote 逐字复制完整子句，重复时附 left_anchor。place、action、time_surface 仅填原话中明确出现的文字。"};
     if (!targets.size) return m;
     return {...m, content:m.content+"\n本请求的旧记录以 target_token 绑定 ID 与当前版本。"
       +"correct、merge、mention、confirm、revoke 只复制该候选的 target_token，省略 target_id、expected_revision；"
@@ -128,6 +129,10 @@ export function extractionView(job: any) {
       if (Array.isArray(row?.association_links)) for (const link of row.association_links) {
         if (link && historical.originals.has(link.previous_ref)) link.previous_ref = historical.originals.get(link.previous_ref);
       }
+    }
+    if(Array.isArray(output?.annotations))for(const item of output.annotations){
+      if(!item || !writable.originals.has(item.source_ref))throw Object.assign(new Error("注解仅限本批可写来源"),{code:"invalid_input"});
+      item.source_ref=writable.originals.get(item.source_ref);
     }
     refs(output?.observations, "ref");
     if (Array.isArray(output?.document_changes)) for (const change of output.document_changes) refs(change?.entries, "ref");

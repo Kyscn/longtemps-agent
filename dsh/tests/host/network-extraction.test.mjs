@@ -134,7 +134,7 @@ test("the attached host reports only a safe routing ID after the selected adapte
         yield {type:"finish",reason:{kind:"stop"}};
       }}
     };
-    const client = {close(){},async call(method,_context,payload){
+    const client = {close(){},async call(method,_context,payload){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
       if(method==="job.prepare" && payload.purpose==="extract" && !claimed){
         claimed=true;
         return {job:{...job,role_id:"role-a"}};
@@ -144,7 +144,7 @@ test("the attached host reports only a safe routing ID after the selected adapte
     }};
     attach(ctx,client,{bgClient:client,workerModel:route,localWorkerModel:route,topics:[]});
     try {
-      const agent={session:{id:"scope",header:{cwd:"F:/synthetic"}},model:{current:()=>route}};
+      const agent={session:{id:"scope",header:{audience_context:"private",local_judgment:"ok",cwd:"F:/synthetic"}},model:{current:()=>route}};
       const result=await commands.get("remember").handler({agent,commandId:"audit",rawInput:""});
       assert.equal(result.kind,"success");
       assert.equal(providerCalls,1);

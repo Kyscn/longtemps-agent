@@ -16,6 +16,7 @@ export function userAttachments(message:any) {
 export async function storeAttachments(client:any,state:any,refs:any[]) {
   const saved=[];
   for (const [index] of refs.entries()) {
+    if(state.locked || state.cancelled || state.abort?.signal.aborted)break;
     // A missing or damaged object must not prevent other attachments or the ordinary reply.
     try {
       const result=await client.call("attachment.capture",state.c,{user_event_ref:state.ref,index});
@@ -88,6 +89,7 @@ async function localTranscript(ctx:any,client:any,state:any,media:any,signal:Abo
   if (!wav || wav.length<44) return;
   const spec=stt.resolve({audio:wav,providerId:provider.id});
   if (spec.provider?.info?.location!=="host-local") return;
+  signal.throwIfAborted();
   const result=await stt.transcribe(spec,signal);
   const text=result?.text?.trim();
   if (text) return {basis:wav.length>=300*32000?"本地语音转写（前五分钟）":"本地语音转写",note:text.slice(0,1800)};

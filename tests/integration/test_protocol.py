@@ -16,7 +16,7 @@ AT = "2026-11-25T10:00:00+08:00"
 
 
 def context(role="role-a", session="main-a", turn="turn-1", origin="main"):
-    return {"role_id":role, "session_id":session, "turn_id":turn, "origin":origin}
+    return {"audience_context":"private","local_judgment":"ok","role_id":role, "session_id":session, "turn_id":turn, "origin":origin}
 
 
 def request(name, method, ctx=None, payload=None):

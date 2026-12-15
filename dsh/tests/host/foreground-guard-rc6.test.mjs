@@ -91,14 +91,14 @@ test("main prompt assembly adds each foreground direction exactly once",async()=
       const hooks=new Map(),sections=[];
       const ctx={on:(name,fn)=>hooks.set(name,fn),systemPrompt:{section(row){sections.push(row);},context(){}},
         tools:{register(){}},commands:{register(){}},logger:{warn(){}},get(){}};
-      const client={async call(name){
+      const client={async call(name){if(name==="ledger.privacy")return {locked:false,restricted_history:false};
         if(name==="session.transition")return {};
         assert.equal(name,"turn.prepare");
         return {roleplay_active:roleplayActive,profile_text:roleplayActive?"我叫珊珊。":"",public_items:[]};
       },close(){}};
       attach(ctx,client,{expressionGuard,topics:[],autoDelayMs:86400000});
       try{
-        const agent={session:{id:"main"}},message={id:"m",role:"user",source:{kind:"user"},content:[{type:"text",text:"早安"}]};
+        const agent={session:{id:"main",header:{audience_context:"private",local_judgment:"ok"}}},message={id:"m",role:"user",source:{kind:"user"},content:[{type:"text",text:"早安"}]};
         hooks.get("agent/inbox/claimed")({agent,message,turn:1});
         const assembled=await hooks.get("system-prompt/assemble")({}, {agent},async()=>({sections,contexts:[]}));
         const text=assembled.sections.map(row=>row.text).join("\n");
@@ -117,10 +117,10 @@ test("host append sends only care ids rendered by the actual context hook",async
     const hooks=new Map(),calls=[];let current;
     const ctx={on:(name,fn)=>hooks.set(name,fn),systemPrompt:{section(){},context(x){current=x.text;}},
       tools:{register(){}},commands:{register(){}},logger:{warn(){}},get(){}};
-    const client={call:async(name,c,p)=>{calls.push([name,p]);return name==="turn.prepare"?
+    const client={call:async(name,c,p)=>{if(name==="ledger.privacy")return {locked:false,restricted_history:false};calls.push([name,p]);return name==="turn.prepare"?
       {hot_memory:{care_state:care,top_memories:[]},care_state:care,public_items:[]}:{};},close(){}};
     attach(ctx,client,{expressionGuard:true,topics:[],autoDelayMs:86400000});
-    const agent={session:{id:"main"}},message={id:"m",role:"user",source:{kind:"user"},content:[{type:"text",text:"早安"}]};
+    const agent={session:{id:"main",header:{audience_context:"private",local_judgment:"ok"}}},message={id:"m",role:"user",source:{kind:"user"},content:[{type:"text",text:"早安"}]};
     hooks.get("agent/inbox/claimed")({agent,message,turn:1});
     await hooks.get("system-prompt/assemble")({}, {agent},async()=>({sections:[],contexts:[]}));
     if(render)assert.match(current({agent}),/【关怀提醒】/u);

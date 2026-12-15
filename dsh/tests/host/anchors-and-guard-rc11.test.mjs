@@ -9,10 +9,10 @@ const lie="你上次跟我说过露营时看见了白鹿。", question="还记�
 function frames(text){return [{type:"block-start",index:0,blockType:"text"},{type:"text-delta",index:0,text},
   {type:"block-end",index:0,block:{type:"text",text}},{type:"finish",reason:{kind:"stop"}}];}
 function harness(options={}){
-  let dynamic,section,index=0,agent={session:{id:"isolated"},model:{current:()=>model}};
+  let dynamic,section,index=0,agent={session:{id:"isolated",header:{audience_context:"private",local_judgment:"ok"}},model:{current:()=>model}};
   const model=options.model??{provider:"cloud",model:"demo"},hooks=new Map(),events=[],sent=[],retries=[],tools=[];
   const prepared={route:"slow",roleplay_active:options.roleplay??true,profile_text:"占位角色",public_items:[],...options.prepared};
-  const client={async call(n,c,p){events.push([n,p]);return n==="turn.prepare"?prepared:n==="memory.query"?{public_items:[]}:{};},close(){}};
+  const client={async call(n,c,p){if(n==="ledger.privacy")return {locked:false,restricted_history:false};events.push([n,p]);return n==="turn.prepare"?prepared:n==="memory.query"?{public_items:[]}:{};},close(){}};
   const ctx={on:(n,fn)=>hooks.set(n,fn),systemPrompt:{section:x=>section=x,context:x=>dynamic=x.text},tools:{register:x=>tools.push(x)},commands:{register(){}},
     llm:{stream:r=>{if(r.purpose==="persona-yellow-retry"){retries.push(r);return options.retry?.(r)??frames("这件事情我记不准。");}
       return hooks.get("llm/stream")(r,()=>frames(options.raw??lie));}}};

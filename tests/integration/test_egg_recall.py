@@ -35,7 +35,7 @@ class EggRecallTest(unittest.TestCase):
                                               "operation":"upsert","value":value}],"evidence_refs":[REF]})
 
     def ctx(self,session,number,origin="main"):
-        return {"role_id":"role","session_id":session,"turn_id":f"{session}/r{number}","origin":origin}
+        return {"audience_context":"private","local_judgment":"ok","role_id":"role","session_id":session,"turn_id":f"{session}/r{number}","origin":origin}
 
     def rpc(self,method,c,p,error=None):
         self.serial += 1

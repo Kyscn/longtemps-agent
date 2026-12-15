@@ -22,7 +22,7 @@ class RpcBridge(unittest.TestCase):
 
         case = json.loads(Path(__file__).with_name("noodle.json").read_text(encoding="utf-8"))
         turn = case["batch"]["writable_turns"][0]
-        main = {"role_id": turn["role_id"], "session_id": turn["session_id"],
+        main = {"audience_context":"private", "local_judgment":"ok", "role_id": turn["role_id"], "session_id": turn["session_id"],
                 "turn_id": "synthetic-12", "origin": "main"}
         worker = dict(main, session_id="worker-synthetic", turn_id="job-1", origin="worker")
         request_numbers = itertools.count()

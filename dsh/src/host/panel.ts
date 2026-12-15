@@ -2,6 +2,7 @@ type PanelActions = {
   read: () => unknown;
   save: (input: Record<string, unknown>) => unknown;
   lab: (input: Record<string, unknown>) => unknown;
+  starGraph?: (input: Record<string, unknown>) => unknown;
   roles?: (input: Record<string, unknown>) => unknown;
   basis?: (input: Record<string, unknown>) => unknown;
   replay?: (input: Record<string, unknown>) => unknown;
@@ -28,6 +29,9 @@ export function attachPanel(ctx: any, actions: PanelActions) {
           const parsed = await request.json();
           if (!parsed || Array.isArray(parsed) || typeof parsed !== "object")
             return json({error:"设置格式有误。"},400);
+          if(["audience_context","local_judgment","runtime","manual"].some(k=>Object.hasOwn(parsed,k)))
+            return json({error:"请求不能指定宿主授权。"},400);
+          delete parsed.origin;
           input = parsed;
         } catch { return json({error:"请求内容无法读取。"},400); }
       }
@@ -41,6 +45,14 @@ export function attachPanel(ctx: any, actions: PanelActions) {
     route("settings", ["GET","POST"], request =>
       handle(request, request.method === "GET" ? () => actions.read() : input => actions.save(input)));
     route("lab", ["POST"], request => handle(request, input => actions.lab(input)));
+    if(actions.starGraph) route("star-graph",["GET","POST"],request=>handle(request,input=>{
+      if (request.method==="GET") {
+        const query=new URL(request.url).searchParams;
+        if (query.has("read_cap")) input.read_cap=query.get("read_cap");
+        if (query.has("seed_entities")) input.seed_entities=query.getAll("seed_entities").flatMap(s=>s.split(","));
+      }
+      return actions.starGraph!(input);
+    }));
     if(actions.basis) route("basis",["POST"], request=>handle(request,input=>actions.basis!(input)));
     if(actions.replay) route("replay",["POST"], request=>handle(request,input=>actions.replay!(input)));
     if(actions.roles) route("roles",["GET","POST"],request=>handle(request,input=>actions.roles!(request.method==="GET"?{action:"list"}:input)));

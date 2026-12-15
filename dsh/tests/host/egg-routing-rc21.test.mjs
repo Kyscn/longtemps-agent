@@ -38,7 +38,10 @@ test("sensitive egg input across modes reaches only the local mock transport",as
       try{
         await h.enter();
         const spoken=await h.speak(text);
-        if(found)assert.deepEqual(h.wire,[{...local,purpose:"egg_reply"}]);
+        if(text.startsWith("api_key=")){
+          assert.match(spoken.text,/凭证/);
+          assert.deepEqual(h.wire,[]);
+        } else if(found)assert.deepEqual(h.wire,[{...local,purpose:"egg_reply"}]);
         else {assert.match(spoken.text,/LOCAL_MODEL_REQUIRED/);assert.deepEqual(h.wire,[]);}
       }finally{await h.close();}
     }

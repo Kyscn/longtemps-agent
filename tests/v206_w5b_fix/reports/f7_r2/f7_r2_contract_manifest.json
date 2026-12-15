@@ -1,0 +1,8 @@
+{
+  "baseline": "e927cc40a9c3e8e377dffe85f1c98ab013dbd78e20c599842c53c213b9ae8ba7",
+  "original_dataset": "217cc3241118945954c538a62f7a6fb76448b29e03763404c310fdb6c99d8aa8",
+  "contracts": {
+    "f7_r2_scoring_amendment.json": "245ff712a481d06337b2d58a31d2acdde0c3255f49a937c9046292a1444f1b6a",
+    "supplemental_negatives_r2.json": "0f1377435976935f7c3fb16d9deb09a4a92da7d49ba594ba8190f085c3778d69"
+  }
+}

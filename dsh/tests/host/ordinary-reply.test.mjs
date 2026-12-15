@@ -139,9 +139,9 @@ test("after persona_query, only current public results can support the final rep
         yield {type:"finish",reason:{kind:"stop"}};
       });
     }}};
-  attach(ctx,{async call(method){if(method==="turn.prepare")return state.prepared;
+  attach(ctx,{async call(method){if(method==="ledger.privacy")return {locked:false,restricted_history:false};if(method==="turn.prepare")return state.prepared;
     return method==="memory.query"?{public_items:[{text:evidence,raw:"NEVER_FORWARD"}],related_memory:"旧码头有青砖桥。"}:{state:"ready"};}},{expressionGuard:true,topics:[]});
-  const agent={session:{id:"main1"}},message={id:"u1",role:"user",source:{kind:"user"},content:[{type:"text",text:state.text}]};
+  const agent={session:{id:"main1",header:{audience_context:"private",local_judgment:"ok"}}},message={id:"u1",role:"user",source:{kind:"user"},content:[{type:"text",text:state.text}]};
   hooks.get("agent/inbox/claimed")({agent,message,turn:1});
   await hooks.get("system-prompt/assemble")({}, {agent},async()=>({sections:[],contexts:[]}));
   await tools.get("persona_query").execute({},{agent});

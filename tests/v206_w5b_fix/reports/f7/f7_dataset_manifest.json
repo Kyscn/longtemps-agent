@@ -1,0 +1,15 @@
+{
+  "sha256": "217cc3241118945954c538a62f7a6fb76448b29e03763404c310fdb6c99d8aa8",
+  "file": "dataset.json",
+  "counts": {
+    "A": 16,
+    "B": 32,
+    "C": 32
+  },
+  "parent": "c6eaff94d726f46d3f3c97b368b580ee4fb76cdf",
+  "production": {
+    "persona_memory": "0252f12043ba8b6d635f3f2db4979adede7b063c0eaa5844968ec8a925b79734",
+    "dsh/src": "e49b296aa3af3d52ea872e5538a5fd48dc737f627df16aa6f383bf9ba7104bc2"
+  },
+  "scoring": "Paired independent stores. Exact proof set and literal quotes, no filler. B witness only. C complete fields. No proof on negatives. Recall >=90% each."
+}

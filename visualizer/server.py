@@ -60,7 +60,7 @@ EDGE_CODE_NAME = {
     6: ("CONFLICTS", "冲突待澄清"),
 }
 
-_SNAPSHOT_LOCK = threading.Lock()
+_SNAPSHOT_LOCK = threading.RLock()
 _REAL_STATE: dict = {"ready": False, "path": None, "mtime": None, "error": None}
 
 
@@ -154,11 +154,8 @@ def _prepare_readonly_snapshot(force_refresh: bool = False) -> tuple[Path | None
 
                 st = open_store(str(tmp))
                 st.close()
-            if snap.exists():
-                try:
-                    snap.unlink()
-                except OSError:
-                    pass
+            if fp != _live_db_fingerprint(live):
+                raise RuntimeError("来源在快照期间更新，请刷新后重试")
             tmp.replace(snap)
             _REAL_STATE.update(ready=True, path=snap, mtime=fp, error=None)
             return snap, None
@@ -693,6 +690,63 @@ def _trace_real(query: str, project_id: str, role_id: str | None, user_id: str |
         st.close()
 
 
+def _trusted_private():
+    return os.environ.get("LONGTEMPS_VISUALIZER_AUDIENCE")=="private" and os.environ.get("LONGTEMPS_VISUALIZER_JUDGMENT","ok")=="ok"
+
+
+def _v2_star_graph(qs):
+    _ensure_rc27_import()
+    from contextlib import closing, contextmanager
+    from persona_memory.app.common import safe_component
+    from persona_memory.ledger import LedgerStore, ClaimInput, RawSpanInput
+    from persona_memory.ledger.rpc import graph_payload
+    if set(qs)-{"source","role","seed","cap","refresh"} or any(len(v)!=1 for v in qs.values()):
+        raise ValueError("无效查询参数")
+    p={k:v[0] for k,v in qs.items()}
+    source=p.get("source","real")
+    if source not in ("real","demo") or p.get("refresh","0") not in ("0","1"):raise ValueError("无效来源或刷新参数")
+    role=p.get("role")
+    if role is not None and not safe_component(role):raise ValueError("角色无效")
+    cap=int(p.get("cap",128))
+    seeds=p["seed"].split(",") if "seed" in p else None
+    if seeds and (len(seeds)>128 or any(not s.strip() or len(s)>256 for s in seeds)):raise ValueError("线索无效")
+    now=int(time.time())
+    def payload(ledger,roles):
+        selected=role or next(iter(roles),"")
+        data=graph_payload(ledger,selected,now,now,cap,seeds,audience_context="private" if _trusted_private() else None)
+        nodes=data["nodes"];n=sum(node["kind"]=="event" for node in nodes)
+        return dict(**data,source=source,mode="v2_star_graph",engine_version="2.0.0-m3a",role_id=selected,roles=roles,
+                    stats=dict(nodes=len(nodes),links=len(data["links"]),event_nodes=n,hub_nodes=len(nodes)-n),
+                    empty_notice="" if nodes else "目前没有可以展示的记忆。")
+    if source=="demo":
+        with LedgerStore(":memory:") as ledger:
+            text="我去过社区书展。"
+            event=ClaimInput(quote=text,modality="occurred",predicate_class="media_event",value_type="activity",
+                value_text="社区书展",value_key="社区书展",entity_key="社区书展",claim_kind="user_assertion",
+                polarity="affirm",epistemic="asserted",stance="literal")
+            ledger.ingest_span("demo",RawSpanInput("demo.1","demo",text,1,"demo"),[event])
+            return payload(ledger,["demo"])
+    with _SNAPSHOT_LOCK:
+        snap,error=_prepare_readonly_snapshot(p.get("refresh")=="1")
+        if not snap:
+            if error and "未检测" not in error:raise ValueError("快照不可用")
+            with LedgerStore(":memory:") as ledger:return payload(ledger,[])
+        with closing(sqlite3.connect(_sqlite_ro_uri(snap),uri=True)) as db:
+            db.row_factory=sqlite3.Row
+            db.execute("PRAGMA query_only=ON")
+            db.execute("BEGIN")
+            class Snapshot:
+                @contextmanager
+                def _transaction(self,write=False):
+                    if write:raise ValueError("只读快照")
+                    yield db
+            tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "v2_watermarks" not in tables or db.execute("PRAGMA user_version").fetchone()[0]<13:
+                with LedgerStore(":memory:") as ledger:return payload(ledger,[])
+            roles=sorted({r[0] for r in db.execute("SELECT role FROM roles UNION SELECT role FROM v2_watermarks")})
+            return payload(LedgerStore.from_store(Snapshot()),roles)
+
+
 class WidgetHandler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:
         return  # Keep terminal clean
@@ -726,9 +780,19 @@ class WidgetHandler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             self._send_file(WEB_DIR / "index.html", "text/html; charset=utf-8")
             return
+        if path=="/api/v2/star-graph" and not _trusted_private():
+            self._send_json({"error":"未取得本机独处授权"},403)
+            return
+        if path == "/api/v2/star-graph":
+            try:
+                self._send_json(_v2_star_graph(parse_qs(parsed.query,keep_blank_values=True,strict_parsing=True)))
+            except (ValueError,TypeError):
+                self._send_json({"error":"星图查询无效"},400)
+            return
         if path == "/api/meta":
-            live = _find_live_db()
+            live = _find_live_db() if _trusted_private() else None
             self._send_json({
+                "v2_star_graph_endpoint":"/api/v2/star-graph",
                 "sources": [
                     {"id": "demo", "label": "演示记忆网（18 节点全机制）", "available": True},
                     {
@@ -748,6 +812,9 @@ class WidgetHandler(BaseHTTPRequestHandler):
             role_id = (qs.get("role") or [None])[0]
             user_id = (qs.get("user") or [None])[0]
             refresh = (qs.get("refresh") or ["0"])[0] == "1"
+            if source=="real" and not _trusted_private():
+                self._send_json({"error":"未取得本机独处授权"},403)
+                return
             if source == "real":
                 data = _load_real_graph(role_id=role_id, refresh=refresh, user_id=user_id)
                 status = 200 if "error" not in data else 400
@@ -779,6 +846,9 @@ class WidgetHandler(BaseHTTPRequestHandler):
         role_id = body.get("role_id")
         user_id = body.get("user_id")
 
+        if source=="real" and not _trusted_private():
+            self._send_json({"error":"未取得本机独处授权"},403)
+            return
         if source == "real":
             project_id = "" if raw_project_id in (None, "", "default") else str(raw_project_id)
             data = _trace_real(query, project_id, role_id, user_id=user_id)
@@ -792,7 +862,7 @@ class WidgetHandler(BaseHTTPRequestHandler):
 def main() -> None:
     global _EXPLICIT_DB_PATH
     parser = argparse.ArgumentParser(description="Longtemps Read-Only Memory Network Visualizer")
-    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--host", choices=("127.0.0.1","localhost"), default="127.0.0.1")
     parser.add_argument("--port", type=int, default=18765)
     parser.add_argument(
         "--db",
@@ -810,7 +880,7 @@ def main() -> None:
             print(f"Error: {err}", file=sys.stderr, flush=True)
             raise SystemExit(2)
 
-    server = ThreadingHTTPServer((args.host, args.port), WidgetHandler)
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), WidgetHandler)
     print(f"Longtemps Visualizer (READ-ONLY) listening on http://{args.host}:{args.port}", flush=True)
     if _EXPLICIT_DB_PATH is not None:
         print(f"Local DB target (read-only snapshot mode): {_EXPLICIT_DB_PATH}", flush=True)

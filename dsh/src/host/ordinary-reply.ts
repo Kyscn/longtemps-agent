@@ -64,8 +64,12 @@ function conflictsWithMood(text:string,labels:string[],state:any) {
 const asksMood=(t:string)=> /(?:你|您)(?:的|现在|今天|真的|还|是不是|是否|此刻|这会儿|仍然|有没有|很|又|觉得|感到){0,6}(?:心情|情绪|生气|愤怒|开心|高兴|伤心|难过|担心|害怕|失落|平静|紧张)|^(?:现在|今天)?(?:心情|情绪)(?:如何|怎样|怎么样)/u.test(t)&&
   !/(?:以前|通常|小时候|总是|容易|假如|想象|编个)/u.test(t);
 const fictional=/^(?:(?:今天|现在|这次|接下来|那就|那|好呀|好|麻烦|请|可以|能不能|能|给我|帮我|我们|你|想听|我想听|我想看|用.{1,14}口吻|来)[，,\s]*)*(?:编(?:写|一|个|段|则)|写(?:一|个|段|则|篇)|讲(?:一|个|段|则)|想象(?:一下|一个)|假设(?:一个|一段)|即兴(?:编|写|演)|创作|续写|虚构一).{0,24}(?:故事|小剧场|场景|小说|童话|虚构|片段|对白|独白|情节|剧本|画面)|^(?:please )?(?:write|invent|tell me|imagine) (?:a |an )?(?:fictional |short )?(?:story|scene|tale)\b/iu;
+// Fiction can still require real personal facts, even when the story comes first.
+export function usesPersonalHistory(text:string) {
+  return /(?:我|咱们|我们)(?:的|自己|们|俩|本人|曾经|之前|以前|过去|上次|确实|实际|真实|真的|真正|亲自|曾|原来|都|一起|亲身)*(?:去过|到过|做过|说过|提过|讲过|经历过|真实经历|过往|往事|聊天记录|旅行记录)|(?:按|根据|结合|基于|照着|用|取材于).{0,16}(?:我|咱们|我们).{0,18}(?:以前|曾经|上次|真实|实际|回忆|经历|记录|历史|原话)|(?:以前|之前|上次|曾经|真实|实际).{0,10}(?:我|咱们|我们).{0,12}(?:去过|说过|做过|聊过|经历)|(?:based on|using|about).{0,36}(?:my real|our past|our history|I (?:actually |really )?(?:visited|went|said|did))/iu.test(text);
+}
 export function wantsFiction(text:string) {
-  return fictional.test(text.trim()) && !/(?:不要|别|停止|别再|是不是|是否|有没有|了吗|过吗|did I|don't)\s*(?:.{0,10}编|.{0,8}虚构|[？?]|$)/iu.test(text);
+  return fictional.test(text.trim()) && !usesPersonalHistory(text) && !/(?:不要|别|停止|别再|是不是|是否|有没有|了吗|过吗|did I|don't)\s*(?:.{0,10}编|.{0,8}虚构|[？?]|$)/iu.test(text);
 }
 function risky(text:string,personalQuestion:boolean) {
   const prose=text.replace(/`[^`\n]*`/gu,"").trim();
@@ -120,6 +124,11 @@ function split(text:string,complete:boolean,code:{open:boolean},personalQuestion
 const publicItems=(result:any)=>Array.isArray(result?.public_items)?result.public_items:[];
 // The recent-detail receipt contains one public user turn. Scope any statement
 // about missing information to that turn, and only when its meal clause is exhaustive.
+export function ledgerSources(state:any) {
+  return [state.ledgerCue,state.toolCue].filter(c=>c?.mode==="SURFACED_WITH_PROOF" &&
+    Array.isArray(c.proof_ids) && c.proof_ids.length && c.text && c.evidence_status!=="NO_CONFIRMED_RECORD")
+    .map(c=>({id:"ledger/"+JSON.stringify(c.proof_ids),text:c.text}));
+}
 export function auditSources(state:any) {
   const sources:Source[]=[];
   function add(id:string,value:any) {
@@ -141,6 +150,7 @@ export function auditSources(state:any) {
   for(const [i,cause] of (state.prepared.emotion_causes??[]).slice(0,2).entries()) {
     if(cause.quote) add("emotion_cause["+i+"].user_sentence",cause.quote);
   }
+  for(const source of ledgerSources(state))add(source.id,source.text);
   from(state.prepared,"prepared");
   for(const [i,result] of (state.auditQueries??[]).slice(-3).entries())from(result,"query"+i);
   const said=state.text?.trim()??"";

@@ -1,3 +1,4 @@
+import { resolveTrustedPermissions } from "./permissions.ts";
 // Schedule the next qualitative change, including catch-up when DSH reopens or wakes.
 export function moodClock(client:any, enabledRole:()=>string|undefined) {
   let timer:ReturnType<typeof setTimeout>|undefined, generation=0, stopped=false;
@@ -10,7 +11,7 @@ export function moodClock(client:any, enabledRole:()=>string|undefined) {
     const ticket=++generation, role=enabledRole();
     if (!role || stopped) return;
     try {
-      const view=await client.call("emotion.refresh",{role_id:role,session_id:"mood-clock",turn_id:"tick",origin:"worker"},{});
+      const view=await client.call("emotion.refresh",{...resolveTrustedPermissions(),role_id:role,session_id:"mood-clock",turn_id:"tick",origin:"worker"},{});
       if (stopped || ticket!==generation || enabledRole()!==role || !view.next_change_at) return;
       const due=Date.parse(view.next_change_at);
       if (Number.isFinite(due)) schedule(Math.max(100,due-Date.now()+50));

@@ -11,13 +11,13 @@ function job(){
 }
 function host(config,catalog,current=cloud,localOnlyMode=true){
   const commands=new Map(),hooks=new Map(),wire=[],listed=[],streams=[];
-  const main={session:{id:"main",header:{cwd:"project"}},model:{current:()=>cloud}};
+  const main={session:{id:"main",header:{audience_context:"private",local_judgment:"ok",cwd:"project"}},model:{current:()=>cloud}};
   let child,selection=current;
   const ctx={
     on(name,fn,opts){if(name==="llm/stream"){if(opts?.prepend)streams.unshift(fn);else streams.push(fn);}else hooks.set(name,fn);},
     get(){},commands:{register(d){commands.set(d.name,d);}},tools:{register(){}},systemPrompt:{section(){},context(){}},
     agents:{get(){return child;},async resume(){throw Error("new");},async create(){child={
-      session:{id:sid,header:{cwd:"project"}},model:{current:()=>selection,select(v){selection=v;}}};return {agent:child};}},
+      session:{id:sid,header:{audience_context:"private",local_judgment:"ok",cwd:"project"}},model:{current:()=>selection,select(v){selection=v;}}};return {agent:child};}},
     llm:{listProviders:()=>[{id:cloud.provider},{id:"ollama"}],async listModels(provider){listed.push(provider);assert.equal(provider,"ollama");return catalog;},
       stream(request){
         const next=i=>i<streams.length?streams[i](request,()=>next(i+1)):(async function*(){
@@ -29,7 +29,7 @@ function host(config,catalog,current=cloud,localOnlyMode=true){
         return next(0);
       }}
   };
-  const client={close(){},async call(method){
+  const client={close(){},async call(method){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="session.egg")return {egg_session_id:sid};
     if(method==="turn.prepare")return {egg_job:job()};
     return {};

@@ -2,6 +2,10 @@ const cloud = new Set(["openai","deepseek","anthropic","gemini","google","azure"
 const local = new Set(["ollama","local","llama.cpp","lmstudio"]);
 const sensitive = /sk-[a-z0-9_-]{8,}|AIza[0-9a-z_-]{16,}|ghp_[a-z0-9]{16,}|AKIA[0-9a-z]{12,}|\bBearer\s+[a-z0-9._-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|\.env\b|\.credentials\.ya?ml\b|credentials\.json\b|\bid_rsa\b|(?:api_key|secret_key|access_token|password)["']?\s*[:=]\s*\S+/i;
 
+export function credentialValue(text:string) {
+  return /sk-[a-z0-9_-]{8,}|AIza[0-9a-z_-]{16,}|ghp_[a-z0-9]{16,}|AKIA[0-9a-z]{12,}|\bBearer\s+[a-z0-9._-]{8,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:api_key|secret_key|access_token|password)["']?\s*[:=]\s*\S+/i.test(text);
+}
+
 function loopback(address: unknown) {
   if (typeof address!=="string" || !address.trim()) return false;
   try {

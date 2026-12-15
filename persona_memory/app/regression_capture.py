@@ -67,11 +67,11 @@ def build_case(s, c, turn, target, forbidden, attribution):
                 record["card"] = {k:card[k] for k in ("memory_id","body","revision","source","evidence_refs") if k in card}
                 refs.update(card.get("evidence_refs", ()))
             for ref in refs:
-                evidence = s.store._current(db,c["role_id"],"evidence",ref) or {}
+                evidence = s.store._visible_current(db,c["role_id"],"evidence",ref) or {}
                 sensitive |= restricted(evidence)
                 if evidence.get("session_id"):
                     source_turn = stable_id("turn", evidence["session_id"], ref)
-                    sensitive |= restricted(s.store._current(db,c["role_id"],"turns",source_turn) or {})
+                    sensitive |= restricted(s.store._visible_current(db,c["role_id"],"turns",source_turn) or {})
             basis.append(record)
     payload = dict(query_text=turn.get("user_text",""), assistant_text=turn.get("assistant_text","")[:400],
                    attribution=attribution, target_id=target, forbidden_card_ids=expected["forbidden_card_ids"],
@@ -92,7 +92,7 @@ def stage(s, c, turn, target, feedback, edits, wrong, changed_cards):
             mid = flag["target"]
             if edit["collection"] != "feedback" or mid == turn["turn_ref"]:
                 continue
-            card = s.store._current(db, c["role_id"], "memories", mid)
+            card = s.store._visible_current(db, c["role_id"], "memories", mid)
             if not card or owner(card) != c["user_id"]:
                 continue
             if wrong:
@@ -148,6 +148,9 @@ def case_list(s, c, p):
                           "ORDER BY created_at,case_id", (c["role_id"],c["user_id"],status))
         cases = []
         for row in rows:
+            hidden=s.store._restricted(db,c["role_id"])[0]
+            if row["turn_ref"] in hidden or row["target_id"] in hidden:
+                continue
             data = dict(row)
             data.update(json.loads(data.pop("payload_json")))
             cases.append(data)
@@ -156,24 +159,25 @@ def case_list(s, c, p):
 
 @contextmanager
 def read_view(s):
-    """Use one consistent SQLite read snapshot. SQLite itself rejects any accidental write."""
-    with s.store._transaction() as db:
-        previous = db.execute("PRAGMA query_only").fetchone()[0]
+    """Detach a consistent read-only snapshot before replay or embedding."""
+    from contextlib import closing
+    with closing(sqlite3.connect(":memory:",isolation_level=None)) as db:
+        db.row_factory=sqlite3.Row
+        with s.store._lock:
+            s.store._db.backup(db)
         db.execute("PRAGMA query_only=ON")
-        try:
-            view = copy(s)
-            view.store = copy(s.store)
-            view.store._visibility_cache = {}
-            view.store.read_only = True
-            def transaction(write=False):
-                require(not write, "回归重放必须只读")
-                return nullcontext(db)
-            view.store._transaction = transaction
-            view.embedding = copy(s.embedding)
-            view.events, view.recall_jobs, view.last_trace = {}, {}, {}
-            yield view
-        finally:
-            db.execute("PRAGMA query_only=" + str(previous))
+        view=copy(s)
+        view.store=copy(s.store)
+        view.store._db=db
+        view.store._visibility_cache={}
+        view.store.read_only=True
+        def transaction(write=False):
+            require(not write,"回归重放必须只读")
+            return nullcontext(db)
+        view.store._transaction=transaction
+        view.embedding=copy(s.embedding)
+        view.events,view.recall_jobs,view.last_trace={}, {}, []
+        yield view
 
 
 def _replay_case(view, c, case):

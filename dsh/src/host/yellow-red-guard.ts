@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { askingAboutPast, acuteCare, hasRecall } from "./expression.ts";
-import { storageReceipt } from "./ordinary-reply.ts";
+import { storageReceipt, ledgerSources } from "./ordinary-reply.ts";
 import { cleanProtocolStream } from "./protocol-text.ts";
 
 const steps=[
@@ -19,17 +19,28 @@ function invented(text:string,state:any) {
     const i=clause.search(assertion);
     if(i<0 || /[？?]|(?:吗|么)[。！]?$|是否|是不是|有没有|记不清|记不准|不确定|想不起|没(?:有)?(?:听|见|查)|不能确认|无法确认/u.test(clause))return false;
     const claim=clause.slice(i).trim();
+    // A web recommendation or an assistant suggestion cannot support "you said".
+    if(ledgerSources(state).some(source=>source.text.split(/\s*(?=\[)/u).some((part:string)=>
+        !/^\[(?:外部|助手|讨论对象)/u.test(part) &&
+        Array.from(claim.slice(assertion.exec(claim)?.[0].length??0).matchAll(/(?=(..))/gu))
+          .some(m=>part.includes(m[1])))))return false;
     return !state.text?.split(/[。！!\n]/u).some((v:string)=>!/[？?]|是不是|有没有|是否/u.test(v) && v.includes(claim));
   });
 }
 const meaningful=(text:string)=>!!text.replace(/[\s\p{P}]/gu,"").replace(/^(?:嗯|唔|好的?|好呀|我想想)$/u,"");
+// A single recalled detail is not evidence for an exhaustive tally. Stop
+// before the unsupported total and its dependent list leave the sentence guard.
+function unsupportedTotal(text:string,quotes:string[]) {
+  const total=/(?:一共|总共|合计|共计|总计|共有|只有)(?:去过|去了|完成了|有)?\s*([0-9零一二两三四五六七八九十百千]+\s*(?:处|个地方|个地点|次|场|种|站|趟|回))/u.exec(text.normalize("NFKC"));
+  return total && !quotes.some(q=>q.normalize("NFKC").includes(total[1]));
+}
 export async function* yellowRedStream(stream:any,state:any,options:any) {
   const {count,local,config,request}=options;
   if(!state.guardCounted){state.guardCounted=true;count("guard_turns");}
   const witnesses=options.witnesses??[],care=acuteCare(state);
   const cleaned=(input:any)=>cleanProtocolStream(input,witnesses,care,count,true);
   const blocks=new Map<number,any>();
-  let prefix="";
+  let prefix="",cutList=false;
   function block(index:number){
     if(!blocks.has(index))blocks.set(index,{tail:"",code:false,visible:"",pending:false,frames:[]});
     return blocks.get(index);
@@ -77,6 +88,14 @@ export async function* yellowRedStream(stream:any,state:any,options:any) {
   }
   function* unit(b:any,index:number,text:string,literal:boolean) {
     if(!text)return;
+    if(cutList){yield* original(b,text,false);return;}
+    if(!literal && options.tallyQuotes && unsupportedTotal(text,options.tallyQuotes)){
+      cutList=true;b.pending=false;count("red_cards");
+      yield* original(b,text,false);
+      const quote=options.tallyQuotes[0];
+      yield* visible(b,index,quote?"你提过「"+quote+"」。总数我还拿不准。":"总数我还拿不准。");
+      return;
+    }
     if(!literal && state.prepared.verified_answer?.kind==="identifier" && state.prepared.verified_answer.value && /(?:查不到|记不清|没有记录)/u.test(text))count("false_refusals");
     const receipt=!literal && storageReceipt(text,state);
     if(receipt){

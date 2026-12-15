@@ -31,7 +31,7 @@ function host(options={}){
   const calls=[],sent=[],hooks=new Map(),streams=[],commands=new Map(),finished=new Set();
   const begun=Promise.withResolvers();
   const flags=()=>({enabled:options.enabled!==false,eggEnabled:true,localOnlyMode:options.localOnly===true});
-  function client(side){return {close(){},async call(method,c,p){
+  function client(side){return {close(){},async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     calls.push({side,method,c,p});
     if(method==="turn.prepare" && c.origin==="egg")return {egg_job:isolated("egg_reply",p.user_text,c.session_id)};
     if(method==="turn.prepare")return {public_items:[],emotion_review_required:!!options.affect,
@@ -77,7 +77,7 @@ function host(options={}){
   attach(ctx,client("fg"),{bgClient:client("bg"),topics:[],settings:{flags},cloudWorkerModel:cloud,
     workerModel:{provider:"anthropic",model:"fallback"},localWorkerModel:Object.hasOwn(options,"local")?options.local:local,autoDelayMs:30000});
   async function begin(sid,n,text,files=[]){
-    const agent={session:{id:sid,header:{cwd:"F:/合成项目"}},model:{current:()=>current}};
+    const agent={session:{id:sid,header:{audience_context:"private",local_judgment:"ok",cwd:"F:/合成项目"}},model:{current:()=>current}};
     const msg={role:"user",id:"m"+n,source:{kind:"user"},content:[{type:"text",text},...files]};
     const signal=new AbortController().signal;
     if(!sid.startsWith("egg-")){
@@ -169,7 +169,10 @@ test("private foreground and tasks A and B stop at the verified local provider",
     const h=host({...options,affect:true,extract:true});
     try{
       (await h.begin(name,1,input)).end();await h.flush(name);
-      for(const p of ["front","extract","persona-memory:affect-review"])assert.ok(h.sent.some(x=>x.purpose===p),p);
+      if(name==="synthetic-key"){
+        assert.deepEqual(h.sent.map(x=>x.purpose),["front"]);
+        assert.ok(!h.calls.some(x=>JSON.stringify(x.p).includes(secret)));
+      } else for(const p of ["front","extract","persona-memory:affect-review"])assert.ok(h.sent.some(x=>x.purpose===p),p);
       assert.ok(h.sent.every(x=>x.local));result[name]={local:h.sent.length,external:h.sent.filter(x=>!x.local).length};
     }finally{await h.close();}
   }
@@ -299,7 +302,7 @@ async function privacyRouteTurn({selected, defaultModel, localModel=local, local
     logger:{warn(message){warnings.push(message);}},llm:{}
   };
   function client(side) {
-    return {close(){},async call(method,c,p){
+    return {close(){},async call(method,c,p){if(method==="ledger.privacy")return {locked:false,restricted_history:false};
       calls.push({side,method,p});
       if(method==="turn.prepare" && c.origin==="egg")return {egg_job:isolated("egg_reply",p.user_text,c.session_id)};
       if(method==="turn.prepare")return {public_items:[],emotion_review_required:jobs,
@@ -343,7 +346,7 @@ async function privacyRouteTurn({selected, defaultModel, localModel=local, local
     cloudWorkerModel:cloud,autoDelayMs:30000});
   try {
     const sid=egg?"egg-route-probe":"route-probe";
-    const agent={session:{id:sid},model:{current:()=>selected}};
+    const agent={session:{id:sid,header:{audience_context:"private",local_judgment:"ok"}},model:{current:()=>selected}};
     const signal=new AbortController().signal;
     const msg={role:"user",id:"m1",source:{kind:"user"},content:[{type:"text",text}]};
     if(!egg){

@@ -51,7 +51,7 @@ function characterFixture(active = true, contexts = [], prepared = {}, llm, role
   };
   let useNickname = true;
   const calls = [];
-  const client = {async call(method) {
+  const client = {async call(method) {if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     calls.push(method);
     if (method === "turn.prepare") return {
       roleplay_active:active, profile_text:(active ? "我叫沈棠。" : "") + (useNickname ? "称呼用户为小松。" : ""),
@@ -85,11 +85,11 @@ test("daily speech uses the ordinary model with authorized records and hides def
   const ev={kind:"speech",status:"found",render_mode:"conversational",records:[row]};
   const f=characterFixture(true,[],{verified_answer:ev,conversation_recall:"下午说过小猫咪叫咕噜。",
     public_items:[{text:"小猫咪叫咕噜。",source_project:"default-workspace"}]});
-  const agent={session:{id:"daily"}};f.claim(agent,"我今天下午和你说过话吗");await f.assemble(agent);
+  const agent={session:{id:"daily",header:{audience_context:"private",local_judgment:"ok"}}};f.claim(agent,"我今天下午和你说过话吗");await f.assemble(agent);
   assert.match(f.context(agent),/14:09/);assert.doesNotMatch(f.context(agent),/default-workspace/);
   const many=Array.from({length:4},(_,i)=>({...row,summary:"此处是摘要".repeat(14),user_sentence:"这一条的完整原话".repeat(16)+i}));
   const long=characterFixture(true,[],{verified_answer:{...ev,records:many},conversation_recall:"重复回执不入模"});
-  const second={session:{id:"daily-long"}};long.claim(second,"今天聊啥了");await long.assemble(second);
+  const second={session:{id:"daily-long",header:{audience_context:"private",local_judgment:"ok"}}};long.claim(second,"今天聊啥了");await long.assemble(second);
   const material=long.context(second).split("\n").filter(s=>s.startsWith('{"时间"')).join("\n");
   assert.ok(material.length>0 && Buffer.byteLength(material,"utf8")<=600);
   assert.doesNotMatch(long.context(second),/重复回执不入模/);
@@ -103,7 +103,7 @@ test("daily speech uses the ordinary model with authorized records and hides def
 test("the first prompt preserves the service's speaker label exactly once along with its project", async()=>{
   const text="〔助手发言〕我把白绳放在窗边。";
   const f=characterFixture(true,[],{public_items:[{text,speaker:"assistant",source_project:"绳结课"}]});
-  const agent={session:{id:"speaker-prompt"}};
+  const agent={session:{id:"speaker-prompt",header:{audience_context:"private",local_judgment:"ok"}}};
   f.claim(agent,"这句话是谁说的？");
   await f.assemble(agent);
   assert.equal(f.context(agent),"〔项目：绳结课〕"+text);
@@ -117,7 +117,7 @@ test("empty prefetch gives a short factual boundary; evidence, verified answers 
     ["verified",{public_items:[],verified_answer:field},"编号是什么？",false],
   ]) {
     const f=characterFixture(true,[],prepared);
-    const agent={session:{id}};
+    const agent={session:{id,header:{audience_context:"private",local_judgment:"ok"}}};
     f.claim(agent,text);
     await f.assemble(agent);
     assert.equal(f.context(agent).includes("查无依据就直说查不到"),expectBoundary,id);
@@ -128,7 +128,7 @@ test("a mood question can use its verified cue across chats without exposing a f
   const cause={label:"委屈",quote:"你个笨猫",at:"2026-12-01T14:04:19Z",ref:"internal-ref",
     session_id:"earlier-thread",turn_href:"private/turn.md",memory_links:[{href:"private/memory.md"}]};
   const f=characterFixture(true,[],{emotion_text:"有点委屈",emotion_causes:[cause]});
-  const agent={session:{id:"current-thread"}};
+  const agent={session:{id:"current-thread",header:{audience_context:"private",local_judgment:"ok"}}};
   f.claim(agent,"想和我聊聊你的心情吗？");
   await f.assemble(agent);
   assert.match(f.context(agent),/你个笨猫.*另一段对话/u);
@@ -143,7 +143,7 @@ test("a carried feeling leaves the first-turn factual recall and grounded memory
   const f=characterFixture(true,[],{emotion_text:"委屈（明显），延续自之前，本轮没有触发这项感受。",
     public_items:[{text:"有一只可爱的小猫咪，叫做“咕噜”。还有一只可爱的小狗狗，叫做“呼呼”。"}],
     emotion_causes:[{label:"委屈",quote:"走廊里摆着一盆兰花",session_id:"early-chat"}]});
-  const agent={session:{id:"new-chat"}};
+  const agent={session:{id:"new-chat",header:{audience_context:"private",local_judgment:"ok"}}};
   f.claim(agent,question);
   await f.assemble(agent);
   const prompt=f.context(agent);
@@ -159,7 +159,7 @@ test("an old ordinary thread cannot prepare, query or generate as the newly sele
   const roles={active:()=>"role-new",async bind(session,id,messageId){
     bound.push([session.id,id,messageId]);throw new Error("这段聊天属于另一个角色");
   }};
-  const f=characterFixture(true,[],{},undefined,roles),agent={session:{id:"old-main"}};
+  const f=characterFixture(true,[],{},undefined,roles),agent={session:{id:"old-main",header:{audience_context:"private",local_judgment:"ok"}}};
   f.claim(agent,"你还记得我说过什么吗？");
   await assert.rejects(f.assemble(agent),/另一个角色/);
   assert.deepEqual(bound,[["old-main","role-new","1"]]);
@@ -177,7 +177,7 @@ test("ordinary recalls are voiced by the current model; only a strict value bypa
       yield {type:"text-delta",text:JSON.stringify({address:"小松",lines:[line]})};
       yield {type:"finish",reason:{kind:"stop"}};
     }};
-    const f=characterFixture(true,[],{verified_answer:answer},llm),agent={session:{id:"native-main"}};
+    const f=characterFixture(true,[],{verified_answer:answer},llm),agent={session:{id:"native-main",header:{audience_context:"private",local_judgment:"ok"}}};
     const message=f.claim(agent,answer.strict?"只报编号":"还记得吗？");
     const signal=new AbortController().signal;
     await f.assemble(agent);
@@ -258,7 +258,7 @@ test("a verified first-person sentence keeps its speaker and punctuation; an ord
 });
 
 test("first request and tool continuation use the published character and keep runtime material separate", async () => {
-  const f = characterFixture(), agent = {session:{id:"main"}};
+  const f = characterFixture(), agent = {session:{id:"main",header:{audience_context:"private",local_judgment:"ok"}}};
   const message = f.claim(agent,"你好啊，给我讲讲你自己吧");
   const first = await f.assemble(agent);
   assert.deepEqual(first.sections.slice(0,-1), f.remaining);
@@ -281,7 +281,7 @@ test("first request and tool continuation use the published character and keep r
 });
 
 test("without a published role the host identity survives, and isolated agents never inherit a main character", async () => {
-  const f = characterFixture(false), main = {session:{id:"main"}};
+  const f = characterFixture(false), main = {session:{id:"main",header:{audience_context:"private",local_judgment:"ok"}}};
   f.claim(main,"你好");
   assert.deepEqual(await f.assemble(main),f.assembly);
   assert.match(f.context(main),/称呼用户为小松/);
@@ -299,7 +299,7 @@ test("self-introduction uses the character's name while the required root-agent 
   const routing = {name:"subagent:identity", interpolate:false,
     text:'You are the root agent. Your name is "lead".\n\nUse list_agents({}) to find agents.'};
   const cwd = {name:"working-directory",text:"The working directory is /fixture."};
-  const active = characterFixture(true,[routing,cwd]), agent = {session:{id:"main"}};
+  const active = characterFixture(true,[routing,cwd]), agent = {session:{id:"main",header:{audience_context:"private",local_judgment:"ok"}}};
   active.claim(agent,"你好啊，给我讲讲你自己");
   const assembly = await active.assemble(agent);
   assert.equal(assembly.contexts[0],routing);
@@ -316,7 +316,7 @@ test("self-introduction uses the character's name while the required root-agent 
 
 test("resuming a pre-publication session resets the provider prefix only when the role changes", async () => {
   let previousText = "You are a coding agent powered by the model.";
-  const session = {id:"resumed",surface:{nodes:[1,2]},eventAt:seq => seq === 1
+  const session = {id:"resumed",header:{audience_context:"private",local_judgment:"ok"},surface:{nodes:[1,2]},eventAt:seq => seq === 1
     ? {type:"request/header"} : {type:"system/message",data:{message:{content:[{type:"text",text:previousText}]}}}};
   const agent = {session};
   async function prepare(f, turn) {
@@ -468,13 +468,13 @@ test("manual commands share one run and show a safe stage-specific rejection", a
     get:key=>key==="agentDefaultModel" ? {currentSelection:()=>({model:"default-m",provider:"test"})} : undefined,
     llm:{async *stream(r){attempts.push(r);yield {type:"text-delta",text:'{}'};
       yield {type:"finish",reason:{kind:"stop"}};}}};
-  const client={async call(method,c,p) {
+  const client={async call(method,c,p) {if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="job.prepare") return {job:p.purpose==="profile" ? {job_id:"p",purpose:"profile",
       role_id:c.role_id,messages:[{role:"user",content:"PRIVATE_FIXTURE"}]}:null};
     if(method==="job.complete") throw Object.assign(new Error("PRIVATE_ERROR"),{code:"invalid_input",diagnostic:"PRIVATE_DIAGNOSTIC"});
   }};
   attach(ctx,client,{topics:[]});
-  const invoke=commandId=>commands.get("remember").handler({agent:{session:{id:"test"},model:{current:()=>undefined}},commandId});
+  const invoke=commandId=>commands.get("remember").handler({agent:{session:{id:"test",header:{audience_context:"private",local_judgment:"ok"}},model:{current:()=>undefined}},commandId});
   const [one,two]=await Promise.all([invoke("1"),invoke("2")]);
   assert.equal(one.kind,"error");
   assert.deepEqual(one,two);
@@ -487,7 +487,7 @@ test("manual commands share one run and show a safe stage-specific rejection", a
 
 test("a secondary validation error still publishes a previously accepted manuscript", async () => {
   let accepted=false, published=false;
-  const client={async call(method,c,p) {
+  const client={async call(method,c,p) {if(method==="ledger.privacy")return {locked:false,restricted_history:false};
     if(method==="job.prepare") {
       const job={job_id:accepted?"secondary":"first",purpose:"profile",role_id:"r",messages:[]};
       return {job:p.purpose==="profile" ? job : null};

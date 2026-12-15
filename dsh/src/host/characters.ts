@@ -1,3 +1,4 @@
+import { validateSwitches,resolveTrustedPermissions } from "./permissions.ts";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -23,8 +24,8 @@ function hasHistory(session:any,messageId?:string) {
   }
   return false;
 }
-export async function characters(client:any,data:string,initial:string) {
-  const admin={role_id:initial,session_id:"settings-panel",turn_id:"roles",origin:"worker"};
+export async function characters(client:any,data:string,initial:string,authority?:any) {
+  const admin={...resolveTrustedPermissions(),role_id:initial,session_id:"settings-panel",turn_id:"roles",origin:"worker"};
   const call=(input:any)=>client.call("role.manage",admin,input);
   let catalog=await call({action:"list"});
   function updateCatalog(value:any) {
@@ -36,24 +37,53 @@ export async function characters(client:any,data:string,initial:string) {
   const globalPath=resolve(data,"plugin-control","switches.json");
   if(!existsSync(globalPath)){
     const {enabled,eggEnabled}=createSettings(data,initial).flags();
-    replace(globalPath,JSON.stringify({enabled,eggEnabled}));
+    replace(globalPath,JSON.stringify({enabled,eggEnabled,privacyMode:false}));
   }
-  const globalFlags=()=>JSON.parse(readFileSync(globalPath,"utf8"));
+  let failed=false;
+  const globalFlags=()=>{
+    try {
+      const source=JSON.parse(readFileSync(globalPath,"utf8"));
+      validateSwitches(source);
+      return {enabled:source.enabled??true,eggEnabled:source.eggEnabled??true,privacyMode:source.privacyMode??false};
+    } catch {return {enabled:false,eggEnabled:false,privacyMode:true};}
+  };
+  const flagsFor=(role:string)=>{
+    const base=createSettings(data,role).flags();
+    const f={...base,...globalFlags()};
+    return failed || base.corrupt ? {...f,privacyMode:true,enabled:false,localOnlyMode:true,autoConsolidate:false} : f;
+  };
   const settings={
-    flags:()=>({...createSettings(data,active()).flags(),...globalFlags()}),
+    flagsFor,flags:()=>flagsFor(active()),
     read:()=>{
-      const base=createSettings(data,active()).read(),flags=globalFlags();
+      const base=createSettings(data,active()).read(),flags=flagsFor(active());
       const version=createHash("sha256").update(JSON.stringify([active(),base.version,flags])).digest("hex");
       return {...base,...flags,roleId:active(),version};
     },
     save:(input:any)=>{
       const view=settings.read(), inner=createSettings(data,active());
       if(input.version!==view.version || input.roleId && input.roleId!==active()) throw conflict("角色或设置已变更，请刷新后再保存。");
-      const saved=inner.save({...input,version:inner.read().version});
-      replace(globalPath,JSON.stringify({enabled:saved.enabled,eggEnabled:saved.eggEnabled}));
+      validateSwitches(input);
+      const desired={...view,...input};
+      const {enabled,eggEnabled,privacyMode}=desired;
+      const strict={...desired,enabled:enabled && view.enabled,privacyMode:privacyMode || view.privacyMode,
+        autoConsolidate:desired.autoConsolidate && view.autoConsolidate,
+        localOnlyMode:desired.localOnlyMode || view.localOnlyMode};
+      try {
+        authority?.configure(active(),strict);
+        inner.save({...desired,version:inner.read().version});
+        replace(globalPath,JSON.stringify({enabled,eggEnabled,privacyMode}));
+        failed=false;
+        authority?.configure(active(),desired);
+      } catch(error) {
+        failed=true;
+        authority?.configure(active(),flagsFor(active()));
+        throw error;
+      }
       return settings.read();
     },
   };
+  for(const role of catalog.roles??[])authority?.configure(role.id,flagsFor(role.id));
+  authority?.configure(active(),settings.flags());
   const backupPaths=new Set<string>();
   async function action(input:any) {
     if(input.action==="openBackup") {
@@ -63,7 +93,11 @@ export async function characters(client:any,data:string,initial:string) {
     if(!["list","create","switch","warn","delete","backup","folder"].includes(input.action)) throw new Error("未知角色操作。");
     try {
       const value=await call(input);
-      if(value.roles) return {...updateCatalog(value)};
+      if(value.roles) {
+        updateCatalog(value);
+        authority?.configure(active(),settings.flags());
+        return {...catalog};
+      }
       if(input.action==="folder") await openFolder(value.path);
       if(input.action==="backup") backupPaths.add(value.path);
       return value;

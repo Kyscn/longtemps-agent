@@ -52,7 +52,7 @@ test("a freely published reply is tracked by the real SQLite service only for it
     args:["-B","-m","persona_memory","serve","--db",join(root,"db.sqlite3"),"--workspace",join(root,"roles")]});
   const hooks=new Map();
   const ctx={on:(n,h)=>hooks.set(n,h),systemPrompt:{section(){},context(){}},commands:{register(){}},tools:{register(){}}};
-  const agent={session:{id:"expression-basis"}};
+  const agent={session:{id:"expression-basis",header:{audience_context:"private",local_judgment:"ok"}}};
   const message={id:"m",role:"user",source:{kind:"user"},content:[{type:"text",text:"你好"}]};
   try{
     attach(ctx,{call:(n,c,p)=>n==="job.prepare"?Promise.resolve({job:null}):service.call(n,c,p),close(){}},{topics:[],expressionGuard:false});
@@ -62,7 +62,7 @@ test("a freely published reply is tracked by the real SQLite service only for it
     hooks.get("session/event")(agent.session,{type:"turn/end",time:Date.now(),data:{reason:{kind:"completed"}}});
     await hooks.get("session/flush")(agent.session);
     const query={session:agent.session.id,message:"answer"};
-    const c={role_id:"role-a",session_id:"check",turn_id:"check/1",origin:"worker"};
+    const c={audience_context:"private",local_judgment:"ok",role_id:"role-a",session_id:"check",turn_id:"check/1",origin:"worker"};
     assert.equal((await service.call("reply.basis",c,query)).tracked,true);
     assert.equal((await service.call("reply.basis",{...c,role_id:"role-b"},query)).tracked,false);
   }finally{
@@ -77,11 +77,11 @@ test("unguarded main stream keeps the exact provider frames, tools and appended 
   const ctx={on:(k,f)=>hooks.set(k,f),systemPrompt:{section(){},context(x){current=x.text;}},
     tools:{register(t){tools.push(t);}},commands:{register(){}},llm:{stream(){throw Error("unexpected second model call");}}};
   const a={ready:true,roleplay_active:true,profile_text:"珊珊 · 馆员",public_items:[],verified_answer:{kind:"identifier",subject:"展览",field:"编号",value:"0042"}};
-  const client={async call(k,c,p){calls.push([k,p]); if(k==="turn.prepare")return a;
+  const client={async call(k,c,p){if(k==="ledger.privacy")return {locked:false,restricted_history:false};calls.push([k,p]); if(k==="turn.prepare")return a;
     if(k==="memory.query")return {public_items:[{text:"合法资料",speaker:"user",source_project:"default-workspace"}],raw:"PRIVATE"};
     return {state:"ready"};},close(){}};
   attach(ctx,client,{topics:["饮食"],autoDelayMs:100000});
-  const agent={session:{id:"same"},ctx:{tools:{restrict(v){allowed.push(v);return ()=>{};}}}};
+  const agent={session:{id:"same",header:{audience_context:"private",local_judgment:"ok"}},ctx:{tools:{restrict(v){allowed.push(v);return ()=>{};}}}};
   hooks.get("agent/created")({agent});
   assert.deepEqual(allowed,[{allow:["persona_query","persona_action"]}]);
   const message={id:"1",role:"user",source:{kind:"user"},content:[{type:"text",text:"编号是什么？"}]};

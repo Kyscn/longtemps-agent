@@ -125,7 +125,7 @@ def settle_nonwritable(s,c,p,pending):
             batch_id = stable_id("batch",session,refs)
             job = make({"batch_id":batch_id,"role_id":c["role_id"],"session_id":session,"purpose":"extract",
                         "expected_epoch":snap["epoch"]+1,"writable_turns":quiet}, [], snap["policy"])
-            register(s,c,snap,job,{"session_id":session,"batch_id":batch_id,"settlement":"no_user_statement",
+            register(s,c,snap,job,{"session_id":session,"batch_id":batch_id,"settlement":"no_user_statement","manual_run":extract_retry.manual_run(c,p),
                                     "extract_fingerprint":extract_retry.fingerprint()})
             complete(s,c,{"job_id":job["job_id"],"op_id":"settle-"+job["job_id"],"output":{"proposals":[]}})
 
@@ -471,7 +471,11 @@ def prepare(s,c,p):
                         "worker_user":c["user_id"],"settlement":"source_projection_changed"}) for key,b in obsolete]
             s.commit(c,stable_id("profile-sources",snap["epoch"],[key for key,_ in obsolete]),snap,changes)
             snap=profile_snapshot(s,c,s.snapshot(c))
+    from .runtime_authority import generation
+    lease=generation()
     for b in snap["batches"].values():
+        if lease is not None and b.get("authority")!=lease:
+            continue
         if b.get("rescue") or p.get("reason")=="rescue":
             continue
         if (b.get("status")=="prepared" and b.get("purpose")==purpose and
@@ -480,7 +484,7 @@ def prepare(s,c,p):
                 b.get("worker_user","local-user")==c["user_id"] and
                 (not p.get("profile_kind") or b.get("profile_kind")==p["profile_kind"]) and
                 (not p.get("source_session_id") or b.get("session_id")==p["source_session_id"])):
-            if purpose=="extract" and (b.get("extract_fingerprint") != extract_retry.fingerprint()
+            if purpose=="extract" and (b.get("permission_version")!=c.get("governance",0) or b.get("extract_fingerprint") != extract_retry.fingerprint()
                     or b.get("manual_run") != extract_retry.manual_run(c,p)):
                 continue
             if purpose=="profile" and b.get("profile_kind")=="habit" and b.get("habit_protocol") != (
@@ -530,8 +534,18 @@ def prepare(s,c,p):
 def register(s,c,snap,job,meta):
     row = {**meta,"status":"prepared","purpose":job["purpose"],"job":job,"source_refs":job["source_refs"],
            "at":c["at"],"worker_session":c["session_id"],"worker_user":c["user_id"]}
+    from .runtime_authority import generation
+    lease=generation()
+    if lease is not None:
+        row["authority"]=lease
+    if job["purpose"]=="extract":
+        from ..ledger.annotations import bind_job
+        bind_job(row,c)
     key = job["job_id"]
     changes = [change("batches",key,row)]
+    if job["purpose"]=="extract":
+        from ..ledger.annotations import pending_coverage
+        changes.extend(pending_coverage(s.store,c,row))
     if meta.get("rescue"):
         failure_key = extract_retry.key_for(c,job["source_refs"])
         old = snap["batches"][failure_key]
@@ -729,6 +743,9 @@ def complete(s,c,p):
     snap = profile_snapshot(s,c,s.snapshot(c))
     reg = snap["batches"].get(p["job_id"])
     require(reg and reg.get("status")=="prepared","没有这个待处理任务","conflict")
+    from .runtime_authority import generation
+    lease=generation()
+    require(lease is None or reg.get("authority")==lease,"任务授权已失效","denied")
     job = reg["job"]
     require(reg.get("worker_session")==c["session_id"] and reg.get("worker_user","local-user")==c["user_id"],
             "工作会话与领取者不符","denied")
@@ -738,6 +755,7 @@ def complete(s,c,p):
     network_links=[]
     completion={"state":"complete","epoch":0}
     downgrade_count=0
+    annotation_request=None
     if job["purpose"]=="profile":
         data = json.loads(p["output"]) if isinstance(p["output"],str) else p["output"]
         require(not stale_profile_sources(reg,snap),"人设来源已变更","conflict")
@@ -761,6 +779,8 @@ def complete(s,c,p):
             for r in lookup_registered(s,c,snap,reg["grant_ids"]):
                 snap["memories"][r["memory"]["memory_id"]] = r["memory"]
         data = _output(p["output"],with_files=job["purpose"]=="extract")
+        data=dict(data)
+        annotations=data.pop("annotations",[])
         note_requests = []
         if isinstance(data,dict) and "document_changes" in data:
             require(job["purpose"]=="extract","只有公开记忆整理任务可以提交工作笔记")
@@ -789,6 +809,14 @@ def complete(s,c,p):
         if job["purpose"]=="extract":
             rejected=items.get("rejected_proposals",[])
             downgrade_count=len(items.get("downgrades",[]))
+            failed=set()
+            for err in rejected:
+                rejected_item=data["proposals"][err["index"]]
+                rejected_refs=rejected_item.get("evidence_refs") if isinstance(rejected_item,dict) else None
+                if isinstance(rejected_refs,list):
+                    failed.update(ref for ref in rejected_refs if isinstance(ref,str) and ref in job["source_refs"])
+            annotation_request=dict(job_id=job["job_id"],annotations=annotations,
+                                    rejected=sorted(failed or (job["source_refs"] if rejected else [])))
             completion.update(validator_downgrades=downgrade_count,rejected_proposals=len(rejected),
                               validation_kind="semantic_rejected" if rejected and not items["proposals"] else "complete")
         audit = {"kind":"proposal_audit","job_id":job["job_id"],"source_refs":job["source_refs"],"validated":items}
@@ -815,7 +843,8 @@ def complete(s,c,p):
             changes.append(change("subconscious",rid,note))
             exports.append({"object_kind":"subconscious","object_id":rid})
     result=s.commit(c,p["op_id"],snap,changes,refs=refs,exports=exports,checks=checks,
-                    result=completion,network_links=network_links,validator_downgrades=downgrade_count)
+                    result=completion,network_links=network_links,validator_downgrades=downgrade_count,
+                    annotation_request=annotation_request)
     # Empty semantic rejections advance the queue without republishing role state.
     if completion.get("validation_kind")!="semantic_rejected" or any(w["collection"]!="batches" for w in changes):
         from .hot_memory import refresh_snapshot
