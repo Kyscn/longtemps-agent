@@ -1,40 +1,63 @@
-# Longtemps v3 · 前瞻记忆
+# Longtemps v3 · Prospective Memory for AI Agents
 
-**换一个模型，接着昨天的故事。**
+**Switch models and pick up yesterday’s story.**
 
-这份研究预览把一段对话的原话和一条面向未来的便签分开保存。便签帮读手找到入口，原话留作核验。即使关掉服务再重新打开，仍能从便签追溯到原句。
+[Download v3](https://github.com/Kyscn/longtemps-agent/releases/download/v3-research-preview/Longtemps-v3-Research-Preview.zip) · [Browse v3 source](https://github.com/Kyscn/longtemps-agent/tree/research/v3) · [Release notes](https://github.com/Kyscn/longtemps-agent/releases/tag/v3-research-preview) · [简体中文](README_zh.md)
 
-## 先试一次
+Yesterday you said, “Next time I go out, remind me to bring the blue notebook.” Today you say, “I’m heading out.” How can an agent find yesterday’s request when today’s message says nothing about a notebook?
 
-在解压后的目录用 Windows PowerShell 和 Python 3.12 及以上版本运行（已在 Python 3.14 上完成全量复验）。仅依赖标准库，不需要模型、账号或 API 密钥。
+Longtemps stores the original words alongside a cue for future use. The writer can leave a hint like “When the user is leaving home, check what they need to bring.” That cue is a **prospective memory**. The reader can follow the cue back to the exact request, even after a model switch, as long as the new session has permission to read it.
+
+## Run the demo
+
+**Windows · Python 3.12+ · Standard library only · No API key**
+
+Open PowerShell at the root of this branch or in the extracted ZIP folder containing [`demo.py`](demo.py).
 
 ```powershell
 python -B -X utf8 -I -S demo.py
 ```
 
-示例在临时库中写下「下次出门，提醒我带上蓝色笔记本。」，关闭服务，再打开同一个库。你会看到一条前瞻便签和它指向的原话。运行结束后临时库自动清理。也可以改 [demo.py](demo.py) 里的示例句再试。
+The demo saves the notebook request in a temporary SQLite database, closes the service and opens the same store in a new session. It follows the cue back to the original sentence, checks for an exact match, removes the temporary database and prints `PASS`.
 
-默认使用 [模拟模型](runtime/rt/models.py)。示例里的写手只给原句加上「回查」前缀。服务重开、存储与溯源都实际执行。示例不发送提醒，也没有测试真实模型的理解能力。
+The demo prints its results in Chinese. To try your own request, edit `SENTENCE` in `demo.py`.
 
-## 复验
+The [scripted writer](runtime/rt/models.py) adds a “look up” prefix to the original text. This exercise tests persistence and source tracing. The reader is also scripted, so the demo doesn’t interpret “I’m heading out” or send a reminder.
 
-在解压目录运行下列命令。第一条检查 11 组行为，第二条在独立副本里复核行为、故障、变异和审计记录。测试只使用本机回环通信及临时存储。直接运行验收脚本时请保留参数，勿在 runtime 内新建数据库或缓存文件。
+<details>
+<summary>Clone v3 with Git and run the demo</summary>
+
+```powershell
+git clone --single-branch --branch research/v3 https://github.com/Kyscn/longtemps-agent.git longtemps-v3
+cd longtemps-v3
+python -B -X utf8 -I -S demo.py
+```
+
+</details>
+
+## From a cue back to the source
+
+| Question | How v3 handles it |
+|---|---|
+| Can a model’s note establish a fact about the user? | The [memory engine](runtime/engine/ledger_views.py) accepts only original records and user-confirmed decisions as evidence for claims about the user. |
+| What did the reply cite? | [Source tracing](runtime/rt/inspector.py) separates sources cited for a span of text from material the model only saw. You can open the source and judge whether it supports the claim. |
+| What survives a model switch? | [Model switching](runtime/rt/service.py) keeps the store, clears the old model context and issues a new session. The [handoff test](runtime/tests/faults.py) checks that a local-only record stays hidden from a simulated external model. |
+
+The [API contract](runtime/contracts/runtime/api_v1.json) covers loading a role, running a turn, inspecting memory, tracing sources, correcting or revoking records, and switching models. See the [Python service](runtime/rt/service.py) and the [reader and writer prompts](runtime/contracts/prompts/v3_prompts.json) for implementation details.
+
+## Reproduce the offline checks
+
+Run these commands from the same folder. Keep files under `runtime/` unchanged, including their line endings. The manifest checks the exact bytes.
 
 ```powershell
 python -B -X utf8 -I -S runtime/run_runtime.py verify
 python -B -X utf8 -I -S runtime/run_runtime.py reproduce
 ```
 
-- [运行时服务](runtime/rt/service.py) 提供角色加载、对话、查看记忆、来源追溯、更正与撤权、切换模型六种操作。
-- [接口契约](runtime/contracts/runtime/api_v1.json) 给出输入、返回值和错误格式。[完整复验说明](runtime/runs/offline/reproducibility.md) 列出各项测试和覆盖边界。
-- 此处的删除检查覆盖受管数据库和索引，无法证明备份、客户端副本或磁盘未分配空间已擦除。
-- 这是独立的离线开发者样例。现有 v2 用户可继续使用原插件。本包没有日用客户端、线上服务或真实模型接入。
-- 公开副本使用两个通用测试角色，重新生成了文件校验清单。RT.1 为运行时编号，3.2.0 是内部引擎版本。验收表 G00 指上游独立审查，本包不自签该项。
+`verify` runs 11 behavior suites. `reproduce` works in a separate copy and checks the recorded [fault injection results](runtime/runs/offline/fault_injection_results.json), [mutation tests](runtime/runs/offline/mutation_results.json) and [SQLite audit](runtime/runs/offline/audit.json). See the [reproduction guide](runtime/runs/offline/reproducibility.md) for details.
 
-## English
+## v2 and the DSH plugin
 
-Longtemps v3 is an offline research preview of prospective memory. A note points to a source record so a future reader can check what was actually said. Use the commands above with Python 3.12+ on Windows (verified on Python 3.14). The first example writes a note, restarts the service, and traces the stored note back to the original sentence. The temporary store is removed on exit.
-
-The model is a scripted stand-in. Storage, access checks and provenance use the real runtime. This package includes no live model connector, scheduled notifications or chat UI. The tests use the standard library, local SQLite databases and loopback HTTP. The public copy uses generic role fixtures and its own integrity manifest.
+Longtemps v3 is a standalone offline research runtime. For the DSH plugin, host integration guide and v2 evaluations, see the [v2.0.0 documentation](https://github.com/Kyscn/longtemps-agent/blob/v2.0.0/README.md) and [plugin downloads](https://github.com/Kyscn/longtemps-agent/releases/tag/v2.0.0).
 
 [MIT License](LICENSE)
