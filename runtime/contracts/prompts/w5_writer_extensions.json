@@ -1,0 +1,5 @@
+{
+    "remaining_slots_hint": "当前可用便签槽位为{remaining}。",
+    "abstain_v1": "低价值或重复信息可返回[]。",
+    "explicit_supersede": "更正时可用supersedes指定本次查到的一条同类旧便签ref，每条限替换一次。须引用当前原句，旧便签不可作证。"
+}

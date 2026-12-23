@@ -1,0 +1,74 @@
+{
+  "characters/library_ref/defaults.json": {
+    "sha256": "59e7aeec86879ba1cd72243c40deee5f8749a8e58eb144dec87717eeb137004e",
+    "size": 24
+  },
+  "characters/library_ref/manifest.json": {
+    "sha256": "7b34af7766d110b0351158ab193083bb295d2f1047e48e2e9161b421b9f5258a",
+    "size": 46
+  },
+  "characters/library_ref/persona.md": {
+    "sha256": "91b44cf083a0c21908d1bd45e2a6c345fbe647598d078f35c5e3364bf3540201",
+    "size": 88
+  },
+  "characters/library_ref/style.json": {
+    "sha256": "262d6d16167a53fece1529fee1ee359bcdb858e86755fe533446cde14eae671d",
+    "size": 44
+  },
+  "characters/neutral_ref/defaults.json": {
+    "sha256": "59e7aeec86879ba1cd72243c40deee5f8749a8e58eb144dec87717eeb137004e",
+    "size": 24
+  },
+  "characters/neutral_ref/manifest.json": {
+    "sha256": "716338451ec8ea223b1ece1376d2b6ac1829334016e428254eeec857ddcd44c7",
+    "size": 46
+  },
+  "characters/neutral_ref/persona.md": {
+    "sha256": "de98000be562306e4207dac4eef93f25aee95820f9fe50f83c2e268a548c9fdf",
+    "size": 59
+  },
+  "characters/neutral_ref/style.json": {
+    "sha256": "be2863bff6a1aa5918eaef1575a7982c051645b48c4552b4b6bd2e97339c291e",
+    "size": 45
+  },
+  "contracts/engine/resource_limits.json": {
+    "sha256": "bd2d702b567cf8eca676773b9b41316343094746deb6c70f95a12048273cefdb",
+    "size": 691
+  },
+  "contracts/prompts/v3_prompts.json": {
+    "sha256": "ceb0ec14c1b8c318eb42a35a542151cd2345d43bd9e563c8a4cc30c3a1b88288",
+    "size": 3564
+  },
+  "contracts/prompts/w5_writer_extensions.json": {
+    "sha256": "59d2c8ca224f0ba598cdb1a3f87cea5fbe82f11a7f225a2874425a56567a7a30",
+    "size": 311
+  },
+  "engine/erasure.py": {
+    "sha256": "7be1549ae5533e88d6a4323390a118709f6e185a6ca0acdcd837a6f22c3bba34",
+    "size": 11128
+  },
+  "engine/ledger_views.py": {
+    "sha256": "974be3cf1be4c170c92dbe9999ec8d1ad9187a095680344304caea01f2bd81b1",
+    "size": 5496
+  },
+  "engine/operations.py": {
+    "sha256": "ee83e34437d4f51c7d92564d5fda292964c0856631f75def36f4c72f2cc13297",
+    "size": 2397
+  },
+  "engine/public_api.py": {
+    "sha256": "ff848dc65c2c40dcb448d0ac5256ac3219df7365687a9c5a5824039ec7d74b58",
+    "size": 10257
+  },
+  "engine/schema_v3.py": {
+    "sha256": "a0fdd8ef319bdc3e462940362e8c44b3b27cadc95b12f7fc7020e2f69d001518",
+    "size": 5938
+  },
+  "engine/world_state.py": {
+    "sha256": "5b309519694d469054a84fb7f57608a3418c3931dd9019fc09b94b9706c6483e",
+    "size": 5648
+  },
+  "engine/write_session.py": {
+    "sha256": "31e1b99cdab5ca11139d230662083f3c693004acf53ae801b94fc0da1bd07fc0",
+    "size": 10771
+  }
+}

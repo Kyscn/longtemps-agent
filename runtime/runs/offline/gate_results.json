@@ -1,0 +1,96 @@
+{
+  "cost_cny": 0,
+  "gates": {
+    "G00": {
+      "name": "guardian",
+      "status": "BLOCKED_PENDING_GUARDIAN_CHECK"
+    },
+    "G01": {
+      "name": "upstream",
+      "status": "PASS"
+    },
+    "G02": {
+      "name": "binding",
+      "status": "PASS"
+    },
+    "G03": {
+      "name": "interfaces",
+      "status": "PASS"
+    },
+    "G04": {
+      "name": "recent",
+      "status": "PASS"
+    },
+    "G05": {
+      "name": "protocol",
+      "status": "PASS"
+    },
+    "G06": {
+      "name": "delivery",
+      "status": "PASS"
+    },
+    "G07": {
+      "name": "disabled",
+      "status": "PASS"
+    },
+    "G08": {
+      "name": "inspector",
+      "status": "PASS"
+    },
+    "G09": {
+      "name": "B0",
+      "status": "PASS"
+    },
+    "G10": {
+      "name": "rights",
+      "status": "PASS"
+    },
+    "G11": {
+      "name": "access",
+      "status": "PASS"
+    },
+    "G12": {
+      "name": "erase",
+      "status": "PASS"
+    },
+    "G13": {
+      "name": "swap",
+      "status": "PASS"
+    },
+    "G14": {
+      "name": "serial",
+      "status": "PASS"
+    },
+    "G15": {
+      "name": "HTTP",
+      "status": "PASS"
+    },
+    "G16": {
+      "name": "faults",
+      "status": "PASS"
+    },
+    "G17": {
+      "name": "audit_mutation",
+      "status": "PASS"
+    },
+    "G18": {
+      "name": "reproduction",
+      "status": "PASS"
+    }
+  },
+  "guardian_trees_checked_by_executor": 0,
+  "public_requests": 0,
+  "real_key_reads": 0,
+  "regressions": {
+    "P1-01": "tests.contract.public_boundaries",
+    "P2-01": "tests.transport.isolated_replay",
+    "P2-02": [
+      "tests.contract.contract",
+      "tests.contract.public_boundaries",
+      "tests.transport.http"
+    ],
+    "P2-03": "tests.faults.erasure"
+  },
+  "release": "Longtemps-v3-Research-Preview",
+  "scope": "RT.1 B0 offline mock only"
+}

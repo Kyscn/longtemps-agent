@@ -1,0 +1,227 @@
+{
+  "accepted": 10,
+  "detected": 36,
+  "false_positives": 0,
+  "results": {
+    "B01": {
+      "observer": "http",
+      "status": "ACCEPTED"
+    },
+    "B02": {
+      "observer": "http",
+      "status": "ACCEPTED"
+    },
+    "B03": {
+      "observer": "protocols",
+      "status": "ACCEPTED"
+    },
+    "B04": {
+      "observer": "views",
+      "status": "ACCEPTED"
+    },
+    "B05": {
+      "observer": "views",
+      "status": "ACCEPTED"
+    },
+    "B06": {
+      "observer": "binding",
+      "status": "ACCEPTED"
+    },
+    "B07": {
+      "observer": "binding",
+      "status": "ACCEPTED"
+    },
+    "B08": {
+      "observer": "queue",
+      "status": "ACCEPTED"
+    },
+    "B09": {
+      "observer": "swap",
+      "status": "ACCEPTED"
+    },
+    "B10": {
+      "observer": "http",
+      "status": "ACCEPTED"
+    },
+    "M01": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.frozen.verify"
+    },
+    "M02": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.frozen.check_version"
+    },
+    "M03": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.roles.validate"
+    },
+    "M04": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.roles.validate"
+    },
+    "M05": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.roles.pack"
+    },
+    "M06": {
+      "observer": "binding",
+      "status": "DETECTED",
+      "target": "rt.roles.location"
+    },
+    "M07": {
+      "observer": "context",
+      "status": "DETECTED",
+      "target": "rt.delivery.assemble"
+    },
+    "M08": {
+      "observer": "context",
+      "status": "DETECTED",
+      "target": "rt.delivery.assemble"
+    },
+    "M09": {
+      "observer": "context",
+      "status": "DETECTED",
+      "target": "rt.delivery.assemble"
+    },
+    "M10": {
+      "observer": "protocols",
+      "status": "DETECTED",
+      "target": "rt.protocol.query"
+    },
+    "M11": {
+      "observer": "protocols",
+      "status": "DETECTED",
+      "target": "rt.protocol.query"
+    },
+    "M12": {
+      "observer": "protocols",
+      "status": "DETECTED",
+      "target": "rt.protocol.answer"
+    },
+    "M13": {
+      "observer": "protocols",
+      "status": "DETECTED",
+      "target": "rt.delivery.deliver"
+    },
+    "M14": {
+      "observer": "protocols",
+      "status": "DETECTED",
+      "target": "rt.delivery.confirm"
+    },
+    "M15": {
+      "observer": "isolated",
+      "status": "DETECTED",
+      "target": "StoreCoordinator.isolated"
+    },
+    "M16": {
+      "observer": "isolated",
+      "status": "DETECTED",
+      "target": "StoreCoordinator.isolated"
+    },
+    "M17": {
+      "observer": "views",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.execute"
+    },
+    "M18": {
+      "observer": "views",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.trace"
+    },
+    "M19": {
+      "observer": "views",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.project"
+    },
+    "M20": {
+      "observer": "views",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.project"
+    },
+    "M21": {
+      "observer": "topics",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.boundaries"
+    },
+    "M22": {
+      "observer": "topics",
+      "status": "DETECTED",
+      "target": "AuthorityInspector.boundaries"
+    },
+    "M23": {
+      "observer": "rights",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M24": {
+      "observer": "rights",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M25": {
+      "observer": "rights",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M26": {
+      "observer": "rights",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M27": {
+      "observer": "rights",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M28": {
+      "observer": "cancel",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M29": {
+      "observer": "erasure",
+      "status": "DETECTED",
+      "target": "RuntimeService.correct_or_revoke"
+    },
+    "M30": {
+      "observer": "swap",
+      "status": "DETECTED",
+      "target": "RuntimeService.swap_model"
+    },
+    "M31": {
+      "observer": "swap",
+      "status": "DETECTED",
+      "target": "StoreCoordinator.preempt"
+    },
+    "M32": {
+      "observer": "swap",
+      "status": "DETECTED",
+      "target": "StoreCoordinator.preempt"
+    },
+    "M33": {
+      "observer": "swap",
+      "status": "DETECTED",
+      "target": "StoreCoordinator.infer"
+    },
+    "M34": {
+      "observer": "http",
+      "status": "DETECTED",
+      "target": "Handler.dispatch"
+    },
+    "M35": {
+      "observer": "http",
+      "status": "DETECTED",
+      "target": "LocalServer.invoke"
+    },
+    "M36": {
+      "observer": "http",
+      "status": "DETECTED",
+      "target": "Handler.dispatch"
+    }
+  }
+}

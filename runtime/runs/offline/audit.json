@@ -1,0 +1,47 @@
+{
+  "databases": {
+    "authority.db": {
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "mode": "ro",
+      "query_only": true
+    },
+    "generation-0.db": {
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "mode": "ro",
+      "query_only": true
+    },
+    "runtime.db": {
+      "foreign_key_check": [],
+      "integrity_check": "ok",
+      "mode": "ro",
+      "query_only": true
+    }
+  },
+  "erasure": {
+    "byte_hits": 0,
+    "closure": {
+      "cue": 2,
+      "raw": 1,
+      "reply": 1
+    },
+    "databases_scanned": 3,
+    "index_generations": 1,
+    "live_receipts": 0,
+    "marker_hits": {
+      "anchor": 0,
+      "indirect_cue": 0,
+      "raw": 0,
+      "reply": 0
+    },
+    "reply_tombstones": 1
+  },
+  "frozen": {
+    "engine": "3.2.0",
+    "engine_sha256": "6cef4434f63c1381d21a1cdd39f7d8f0fc0bf6ebe309a23fe0d34ec26baa9d17",
+    "format": 32,
+    "prompt_sha256": "ceb0ec14c1b8c318eb42a35a542151cd2345d43bd9e563c8a4cc30c3a1b88288"
+  },
+  "runtime_body_hits": 0
+}

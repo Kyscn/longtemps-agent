@@ -1,0 +1,36 @@
+{
+  "ACTIVE": 12,
+  "per": "owner/role/branch/type/kind",
+  "Q0": "12, reject on full",
+  "Q1": "12 with explicit supersession and expiry",
+  "Q2": {
+    "single": 6,
+    "joint": 6
+  },
+  "read": {
+    "rounds": 3,
+    "query": 64,
+    "items": 12,
+    "bytes": 4096
+  },
+  "read_during_write": {
+    "rounds": 2,
+    "queries_per_round": 1,
+    "query": 64,
+    "items": 3,
+    "total_bytes": 4096
+  },
+  "anchors": {
+    "count": 4,
+    "each": 12,
+    "total": 32
+  },
+  "batch": 6,
+  "proposal_chars": 256,
+  "ttl_max": 31536000,
+  "partition": "Q2 single = 1 exposed node, joint = multiple exposed nodes",
+  "claims": 32,
+  "refs": 12,
+  "claims_bytes": 16384,
+  "refs_bytes": 1024
+}
